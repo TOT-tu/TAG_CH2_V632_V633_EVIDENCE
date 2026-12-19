@@ -1,0 +1,35 @@
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    FRONTIER_EXPLORATION_SOURCE_REVISION_OVERRIDE
+
+
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_planner_action_executor.cpp: In member function ‘void tag_ch2::ros_adapter::PlannerActionExecutor::on_goal_response(uint64_t, bool)’:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_planner_action_executor.cpp:440:101: warning: missing initializer for member ‘tag_ch2::ros_adapter::PlannerExecutionResult::raw_action_terminal’ [-Wmissing-field-initializers]
+  440 |         "late goal response rejected after client timeout", elapsed_since_submission(), std::nullopt},
+      |                                                                                                     ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_planner_action_executor.cpp: In member function ‘void tag_ch2::ros_adapter::PlannerActionExecutor::handle_lifecycle_event(const tag_ch2::ros_adapter::LifecycleEvent&, std::chrono::_V2::steady_clock::time_point)’:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_planner_action_executor.cpp:532:49: warning: missing initializer for member ‘tag_ch2::ros_adapter::PlannerExecutionResult::raw_action_terminal’ [-Wmissing-field-initializers]
+  532 |         elapsed_since_submission(), std::nullopt},
+      |                                                 ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp: In lambda function:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp:525:34: warning: missing initializer for member ‘tag_ch2::ros_adapter::RealRosCurrencyDiagnostic::session_id’ [-Wmissing-field-initializers]
+  525 |         std::move(full), decision};
+      |                                  ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp: In member function ‘tag_ch2::OracleQueryResponse tag_ch2::ros_adapter::RealRosDecisionOracle::make_response(const std::shared_ptr<QueryExchange>&, tag_ch2::SteadyTimePoint)’:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp:1111:29: warning: missing initializer for member ‘tag_ch2::ros_adapter::RealRosQueryDiagnostic::source_identity’ [-Wmissing-field-initializers]
+ 1111 |       SteadyDuration::zero()};
+      |                             ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp:1111:29: warning: missing initializer for member ‘tag_ch2::ros_adapter::RealRosQueryDiagnostic::edge’ [-Wmissing-field-initializers]
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp:1180:25: warning: missing initializer for member ‘tag_ch2::ros_adapter::RealRosQueryDiagnostic::source_identity’ [-Wmissing-field-initializers]
+ 1180 |       admission_duration};
+      |                         ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp:1180:25: warning: missing initializer for member ‘tag_ch2::ros_adapter::RealRosQueryDiagnostic::edge’ [-Wmissing-field-initializers]
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_single_edge_query.cpp: In constructor ‘tag_ch2::ros_adapter::BoundedEdgeQuery::BoundedEdgeQuery()’:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_single_edge_query.cpp:245:96: warning: missing initializer for member ‘tag_ch2::ros_adapter::PlannerActionExecutorConfig::submission_counter’ [-Wmissing-field-initializers]
+  245 |       PlannerActionExecutorConfig{server_wait_timeout_s_, query_deadline_s_, cleanup_timeout_s_},
+      |                                                                                                ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_controlled_query_probe.cpp: In member function ‘int {anonymous}::Probe::run()’:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_controlled_query_probe.cpp:75:99: warning: missing initializer for member ‘tag_ch2::ros_adapter::PlannerActionExecutorConfig::submission_counter’ [-Wmissing-field-initializers]
+   75 |           get_parameter("query_seconds").as_double(), get_parameter("cleanup_seconds").as_double()},
+      |                                                                                                   ^

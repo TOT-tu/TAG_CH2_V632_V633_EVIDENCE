@@ -1,0 +1,45 @@
+# Isolated real Docker timeout test. Run in a new directory with SOURCE and DRILL_ID set.
+set -eo pipefail
+: "${SOURCE:?}" "${DRILL_ID:?}"
+[[ "$DRILL_ID" =~ ^[1-9][0-9]*$ ]]
+evidence="$PWD/timeout_$DRILL_ID"
+container="tag_ch2_timeout_$DRILL_ID"
+test -z "$(docker ps -q)"
+test -z "$(docker ps -aq --filter name=$container)"
+test -z "$(git -C "$SOURCE" status --porcelain)"
+image=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59
+test "$(docker image inspect autonomous-exploration-benchmark:jazzy-harmonic --format '{{.Id}}')" = "$image"
+wrapper=$SOURCE/scripts/e2/run_ch2_formal_bookstore.sh
+# Use unchanged production blocks for Docker timeout, attach and failure cleanup.
+sed -n '/^docker() {/p; /^cleanup_owned() {/,/^}/p' "$wrapper" >"$evidence.functions"
+sed -n '/^trap .*INTERRUPTED/,/^if \[\[ "$mode" == --readiness-only \]\]; then/{ /^if \[\[ "$mode" == --readiness-only \]\]; then/!p; }' "$wrapper" >"$evidence.supervision"
+grep -q 'cleanup_owned "\$phase"' "$evidence.supervision"
+test "$(grep -c 'formal_attach.py' "$evidence.supervision")" = 1
+mkdir -p scripts/e2
+# The only supervisor difference is the test deadline.
+sed 's/^ATTACH_SECONDS = 2100$/ATTACH_SECONDS = 3/' "$SOURCE/scripts/e2/formal_attach.py" >scripts/e2/formal_attach.py
+grep -qx 'ATTACH_SECONDS = 3' scripts/e2/formal_attach.py
+source "$evidence.functions"
+python3 "$SOURCE/scripts/c4/check_and_reserve_run_identity.py" --run-id "$DRILL_ID" --episode-id "V632_TIMEOUT_$DRILL_ID" --output "$evidence" >"$evidence.identity.json"
+container_id=$(docker create --name "$container" --network none --runtime runc --shm-size 1g --entrypoint /bin/sh "$image" -c 'trap "exit 0" TERM; echo DRILL_ONLY; while :; do sleep 1; done')
+inspect_rc=0
+docker inspect "$container_id" >"$evidence.container_prestart_state.json"
+source "$evidence.supervision"
+test "$run_rc" = 78
+test "$remove_rc" = 0
+test "$absent_verified" = true
+test -s "$evidence.blocked"
+test "$(cat "$evidence.stop.log")" = "$container_id"
+python3 - "$evidence" "$container_id" <<'PY'
+import json,sys
+p,cid=sys.argv[1:]
+read=lambda k:json.load(open(p+'.'+k+'.json'))
+a=read('attach')
+assert a['reason']=='TIMEOUT' and 3<=a['elapsed_s']<10 and a['container_id']==cid
+b=read('before_stop')[0]; e=read('container_state')[0]
+assert b['Id']==e['Id']==cid and b['State']['Running'] and e['State']['Status']=='exited'
+assert e['Config']['Entrypoint']==['/bin/sh'] and e['HostConfig']['NetworkMode']=='none'
+assert open(p+'.container.log').read().strip()=='DRILL_ONLY'
+print(a)
+PY
+cat "$evidence.cleanup.txt" "$evidence.blocked"

@@ -1,0 +1,685 @@
+spawn_robot.launch.py started (pid=263, world=corridor, x=-8.11, y=0.31, z=0.10, yaw=0.00). Waiting 5 seconds...
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-19-16-01-59-884043-e4328815e020-263
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [268]
+[INFO] [create-2]: process started with pid [269]
+[INFO] [parameter_bridge-3]: process started with pid [270]
+[INFO] [image_bridge-4]: process started with pid [271]
+[INFO] [relay-5]: process started with pid [272]
+[INFO] [robot_state_publisher-6]: process started with pid [274]
+[INFO] [ekf_node-7]: process started with pid [275]
+[relay-5] [WARN] [1797696120.424946173] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[relay-5] [WARN] [1797696120.424968475] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot_state_publisher-6] [WARN] [1797696120.429973792] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot_state_publisher-6] [WARN] [1797696120.429998408] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[create-2] [WARN] [1797696120.447436302] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[create-2] [WARN] [1797696120.447452462] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[ekf_node-7] [WARN] [1797696120.448308007] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[ekf_node-7] [WARN] [1797696120.448332132] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[parameter_bridge-3] [WARN] [1797696120.468090415] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[parameter_bridge-3] [WARN] [1797696120.468120512] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot_state_publisher-6] [INFO] [1797696120.471599759] [robot_state_publisher]: Robot initialized
+[image_bridge-4] [WARN] [1797696120.475096398] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[image_bridge-4] [WARN] [1797696120.475123840] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[create-2] [INFO] [1797696120.480646604] [ros_gz_sim]: Requesting list of world names.
+[ekf_node-7] [INFO] [1797696120.495149177] [ekf_filter_node]: Waiting for clock to start...
+[gazebo-1] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[gazebo-1] pci id for fd 30: 10de:1f95, driver (null)
+[gazebo-1] pci id for fd 32: 10de:1f95, driver (null)
+[gazebo-1] pci id for fd 33: 10de:1f95, driver (null)
+[gazebo-1] glx: failed to create dri3 screen
+[gazebo-1] failed to load driver: nvidia-drm
+[create-2] [INFO] [1797696121.164107342] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-2] [INFO] [1797696121.176461189] [ros_gz_sim]: Entity creation successful.
+[gazebo-1] failed to create drawable
+[gazebo-1] failed to create drawable
+[INFO] [create-2]: process has finished cleanly [pid 269]
+[parameter_bridge-3] [INFO] [1797696121.497352912] [ros_gz_bridge]: Creating GZ->ROS Bridge: [clock (gz.msgs.Clock) -> clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797696121.587623449] [ros_gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797696121.591543638] [ros_gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797696121.594427250] [ros_gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797696121.595578633] [ros_gz_bridge]: Creating GZ->ROS Bridge: [camera/camera_info (gz.msgs.CameraInfo) -> camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797696121.596677267] [ros_gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797696121.597660693] [ros_gz_bridge]: Creating GZ->ROS Bridge: [scan/points (gz.msgs.PointCloudPacked) -> scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797696121.598738698] [ros_gz_bridge]: Creating GZ->ROS Bridge: [imu (gz.msgs.IMU) -> imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[gazebo-1] failed to create drawable
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="navsat"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="gpu_lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="gpu_lidar"]/lidar/frame_id:<urdf-string>:L0]: XML Element[frame_id], child of element[lidar], not defined in SDF. Copying[frame_id] as children of [lidar].
+[ekf_node-7] [INFO] [1797696122.740502730] [ekf_filter_node]: Detected a initial_estimate_covariance parameter with length 15. Assuming diagonal values specified.
+[gazebo-1] pci id for fd 39: 10de:1f95, driver (null)
+[gazebo-1] pci id for fd 40: 10de:1f95, driver (null)
+[gazebo-1] pci id for fd 41: 10de:1f95, driver (null)
+[gazebo-1] glx: failed to create dri3 screen
+[gazebo-1] failed to load driver: nvidia-drm
+[gazebo-1] failed to create drawable
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="navsat"]/gz_frame_id:<data-string>:L143]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L179]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="gpu_lidar"]/lidar/frame_id:<data-string>:L204]: XML Element[frame_id], child of element[lidar], not defined in SDF. Copying[frame_id] as children of [lidar].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="gpu_lidar"]/gz_frame_id:<data-string>:L209]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+navigation_with_slam.launch.py started (pid=567).
+frontier_path_tracker.py started (pid=568).
+All processes are running. Press Ctrl+C to stop all.
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-19-16-02-04-944546-e4328815e020-567
+[INFO] [launch]: Default logging verbosity is set to INFO
+[WARN] [1797696125.017998149] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797696125.018039607] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[WARN] [1797696125.253219149] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797696125.253243726] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[INFO] [rviz2-1]: process started with pid [601]
+[INFO] [async_slam_toolbox_node-2]: process started with pid [602]
+[INFO] [controller_server-3]: process started with pid [603]
+[INFO] [smoother_server-4]: process started with pid [604]
+[INFO] [planner_server-5]: process started with pid [605]
+[INFO] [route_server-6]: process started with pid [606]
+[INFO] [behavior_server-7]: process started with pid [607]
+[INFO] [bt_navigator-8]: process started with pid [608]
+[INFO] [waypoint_follower-9]: process started with pid [609]
+[INFO] [velocity_smoother-10]: process started with pid [610]
+[INFO] [collision_monitor-11]: process started with pid [611]
+[INFO] [opennav_docking-12]: process started with pid [612]
+[INFO] [lifecycle_manager-13]: process started with pid [613]
+[behavior_server-7] [WARN] [1797696125.387495512] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[behavior_server-7] [WARN] [1797696125.388188871] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[async_slam_toolbox_node-2] [WARN] [1797696125.388751192] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[async_slam_toolbox_node-2] [WARN] [1797696125.388772242] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[bt_navigator-8] [WARN] [1797696125.390947246] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[bt_navigator-8] [WARN] [1797696125.390970771] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[lifecycle_manager-13] [WARN] [1797696125.396233252] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[waypoint_follower-9] [WARN] [1797696125.396890473] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[waypoint_follower-9] [WARN] [1797696125.396918937] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[lifecycle_manager-13] [WARN] [1797696125.397363125] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[planner_server-5] [WARN] [1797696125.415046979] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[planner_server-5] [WARN] [1797696125.415086684] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[velocity_smoother-10] [WARN] [1797696125.421805283] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[collision_monitor-11] [WARN] [1797696125.424308588] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[collision_monitor-11] [WARN] [1797696125.424333655] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[velocity_smoother-10] [WARN] [1797696125.425583293] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[smoother_server-4] [WARN] [1797696125.432982558] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[smoother_server-4] [WARN] [1797696125.433014047] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[INFO] [1797696125.436038365] [frontier_path_tracker]: Frontier path tracker enabled: frame='map', base='base_footprint', default_package='frontier_exploration_ros2_mrtsp', active_package_topic='/explore/path_tracker/active_package', initial_pose_topic='/explore/path_tracker/initial_pose', reset_topic='/explore/reset_traveled_path', rate=5.00 Hz
+[opennav_docking-12] [WARN] [1797696125.436749116] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[opennav_docking-12] [WARN] [1797696125.436970273] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[route_server-6] [WARN] [1797696125.452755915] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[route_server-6] [WARN] [1797696125.452787454] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[waypoint_follower-9] [INFO] [1797696125.458395699] [waypoint_follower]: 
+[waypoint_follower-9] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-9] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-3] [WARN] [1797696125.459720519] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[controller_server-3] [WARN] [1797696125.459747470] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[waypoint_follower-9] [INFO] [1797696125.460672255] [waypoint_follower]: Creating
+[behavior_server-7] [INFO] [1797696125.472654869] [behavior_server]: 
+[behavior_server-7] 	behavior_server lifecycle node launched. 
+[behavior_server-7] 	Waiting on external lifecycle transitions to activate
+[behavior_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[rviz2-1] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[async_slam_toolbox_node-2] [INFO] [1797696125.491486609] [slam_toolbox]: Node using stack size 40000000
+[rviz2-1] [WARN] [1797696125.493979694] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[rviz2-1] [WARN] [1797696125.494008659] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[async_slam_toolbox_node-2] [INFO] [1797696125.594723152] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-2] [INFO] [1797696125.616711931] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-2] [INFO] [1797696125.621824259] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[collision_monitor-11] [INFO] [1797696125.621919719] [collision_monitor]: 
+[collision_monitor-11] 	collision_monitor lifecycle node launched. 
+[collision_monitor-11] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-5] [INFO] [1797696125.630744774] [planner_server]: 
+[planner_server-5] 	planner_server lifecycle node launched. 
+[planner_server-5] 	Waiting on external lifecycle transitions to activate
+[planner_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-5] [INFO] [1797696125.652601784] [planner_server]: Creating
+[opennav_docking-12] [INFO] [1797696125.673131819] [docking_server]: 
+[opennav_docking-12] 	docking_server lifecycle node launched. 
+[opennav_docking-12] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-12] [INFO] [1797696125.673525772] [docking_server]: Creating docking_server
+[route_server-6] [INFO] [1797696125.695666417] [route_server]: 
+[route_server-6] 	route_server lifecycle node launched. 
+[route_server-6] 	Waiting on external lifecycle transitions to activate
+[route_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-13] [INFO] [1797696125.708010915] [lifecycle_manager_navigation]: Creating
+[smoother_server-4] [INFO] [1797696125.711770971] [smoother_server]: 
+[smoother_server-4] 	smoother_server lifecycle node launched. 
+[smoother_server-4] 	Waiting on external lifecycle transitions to activate
+[smoother_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1797696125.713091142] [bt_navigator]: 
+[bt_navigator-8] 	bt_navigator lifecycle node launched. 
+[bt_navigator-8] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1797696125.718905095] [bt_navigator]: Creating
+[smoother_server-4] [INFO] [1797696125.719189000] [smoother_server]: Creating smoother server
+[velocity_smoother-10] [INFO] [1797696125.726216814] [velocity_smoother]: 
+[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-13] [INFO] [1797696125.727939915] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-3] [INFO] [1797696125.729478038] [controller_server]: 
+[controller_server-3] 	controller_server lifecycle node launched. 
+[controller_server-3] 	Waiting on external lifecycle transitions to activate
+[controller_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-3] [INFO] [1797696125.750621952] [controller_server]: Creating controller server
+[planner_server-5] [INFO] [1797696125.784580861] [global_costmap.global_costmap]: 
+[planner_server-5] 	global_costmap lifecycle node launched. 
+[planner_server-5] 	Waiting on external lifecycle transitions to activate
+[planner_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-5] [INFO] [1797696125.785820330] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-2] [INFO] [1797696125.798556156] [slam_toolbox]: Activating
+[rviz2-1] pci id for fd 32: 10de:1f95, driver (null)
+[controller_server-3] [INFO] [1797696125.824598765] [local_costmap.local_costmap]: 
+[controller_server-3] 	local_costmap lifecycle node launched. 
+[controller_server-3] 	Waiting on external lifecycle transitions to activate
+[controller_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[rviz2-1] pci id for fd 33: 10de:1f95, driver (null)
+[rviz2-1] pci id for fd 34: 10de:1f95, driver (null)
+[rviz2-1] glx: failed to create dri3 screen
+[rviz2-1] failed to load driver: nvidia-drm
+[controller_server-3] [INFO] [1797696125.829174861] [local_costmap.local_costmap]: Creating Costmap
+[async_slam_toolbox_node-2] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-2] [WARN] [1797696125.832302885] [slam_toolbox]: maximum laser range setting (15.0 m) exceeds the capabilities of the used Lidar (10.0 m)
+[async_slam_toolbox_node-2] Registering sensor: [Custom Described Lidar]
+[rviz2-1] pci id for fd 34: 10de:1f95, driver (null)
+[rviz2-1] pci id for fd 35: 10de:1f95, driver (null)
+[rviz2-1] pci id for fd 36: 10de:1f95, driver (null)
+[rviz2-1] glx: failed to create dri3 screen
+[rviz2-1] failed to load driver: nvidia-drm
+[rviz2-1] [INFO] [1797696125.942904337] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-1] [INFO] [1797696125.943026608] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[rviz2-1] [INFO] [1797696125.985702357] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-1] [ERROR] [1797696126.083973847] [rviz2]: PluginlibFactory: The plugin for class 'rviz_imu_plugin/Imu' failed to load. Error: According to the loaded plugin descriptions the class rviz_imu_plugin/Imu with base class type rviz_common::Display does not exist. Declared types are  nav2_rviz_plugins/ParticleCloud rviz_default_plugins/AccelStamped rviz_default_plugins/Axes rviz_default_plugins/Camera rviz_default_plugins/CameraInfo rviz_default_plugins/DepthCloud rviz_default_plugins/Effort rviz_default_plugins/FluidPressure rviz_default_plugins/Grid rviz_default_plugins/GridCells rviz_default_plugins/Illuminance rviz_default_plugins/Image rviz_default_plugins/InteractiveMarkers rviz_default_plugins/LaserScan rviz_default_plugins/Map rviz_default_plugins/Marker rviz_default_plugins/MarkerArray rviz_default_plugins/Odometry rviz_default_plugins/Path rviz_default_plugins/PointCloud rviz_default_plugins/PointCloud2 rviz_default_plugins/PointStamped rviz_default_plugins/Polygon rviz_default_plugins/Pose rviz_default_plugins/PoseArray rviz_default_plugins/PoseWithCovariance rviz_default_plugins/Range rviz_default_plugins/RelativeHumidity rviz_default_plugins/RobotModel rviz_default_plugins/TF rviz_default_plugins/Temperature rviz_default_plugins/TwistStamped rviz_default_plugins/Wrench
+[lifecycle_manager-13] [INFO] [1797696126.682968015] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-13] [INFO] [1797696126.683021826] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-3] [INFO] [1797696126.685545700] [controller_server]: Configuring controller interface
+[controller_server-3] [INFO] [1797696126.685582259] [controller_server]: getting progress checker plugins..
+[controller_server-3] [INFO] [1797696126.686255299] [controller_server]: getting goal checker plugins..
+[controller_server-3] [INFO] [1797696126.686375065] [controller_server]: Controller frequency set to 12.5000Hz
+[controller_server-3] [INFO] [1797696126.686433094] [local_costmap.local_costmap]: Configuring
+[rviz2-1] [INFO] [1797696126.694179714] [rviz2]: Trying to create a map of size 206 x 148 using 1 swatches
+[controller_server-3] [INFO] [1797696126.710054643] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[rviz2-1] [ERROR] [1797696126.711463993] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-1] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-1]  GLSL link result : 
+[rviz2-1] active samplers with a different type refer to the same texture image unit
+[controller_server-3] [INFO] [1797696126.719969915] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-3] [INFO] [1797696126.739783217] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-3] [INFO] [1797696126.739841086] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-3] [INFO] [1797696126.742666779] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-3] [INFO] [1797696126.769610187] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-3] [INFO] [1797696126.770538349] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-3] [INFO] [1797696126.771489624] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-3] [INFO] [1797696126.772572598] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-3] [INFO] [1797696126.777113918] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-3] [INFO] [1797696126.781117303] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-3] [INFO] [1797696126.783727820] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-3] [INFO] [1797696126.783778065] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-3] [INFO] [1797696126.784166117] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.011811 weights. Critic will collision check based on footprint cost.
+[controller_server-3] [INFO] [1797696126.784207124] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-3] [INFO] [1797696126.784379009] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-3] [INFO] [1797696126.784393186] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-3] [INFO] [1797696126.785244903] [controller_server]: GoalAngleCritic instantiated with 1 power, 2.800000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-3] [INFO] [1797696126.785292312] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-3] [INFO] [1797696126.786575013] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 8.000000 weight
+[controller_server-3] [INFO] [1797696126.786619347] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-3] [INFO] [1797696126.786960270] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-3] [INFO] [1797696126.787275174] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-3] [INFO] [1797696126.787306303] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-3] [INFO] [1797696126.787539073] [controller_server]: PreferForwardCritic instantiated with 1 power and 8.000000 weight.
+[controller_server-3] [INFO] [1797696126.787564651] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-3] [INFO] [1797696126.789433688] [controller_server]: Optimizer reset
+[controller_server-3] [INFO] [1797696126.795802047] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-3] [INFO] [1797696126.795923917] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-13] [INFO] [1797696126.815681934] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-4] [INFO] [1797696126.816630374] [smoother_server]: Configuring smoother server
+[smoother_server-4] [INFO] [1797696126.845617338] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-4] [INFO] [1797696126.847561678] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-13] [INFO] [1797696126.865151293] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-5] [INFO] [1797696126.865372330] [planner_server]: Configuring
+[planner_server-5] [INFO] [1797696126.865404080] [global_costmap.global_costmap]: Configuring
+[planner_server-5] [INFO] [1797696126.887220462] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-5] [INFO] [1797696126.894650204] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-5] [INFO] [1797696126.897140864] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-5] [INFO] [1797696126.897391237] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-5] [INFO] [1797696126.899917695] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-5] [INFO] [1797696126.905892831] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-5] [INFO] [1797696126.905945530] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-5] [INFO] [1797696126.907084941] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-5] [INFO] [1797696126.948827838] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-5] [INFO] [1797696126.948913340] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-5] [INFO] [1797696126.949135649] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 206 X 148 at 0.050000 m/pix
+[planner_server-5] [INFO] [1797696126.950096933] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-13] [INFO] [1797696126.971586759] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-6] [INFO] [1797696126.972795851] [route_server]: Configuring
+[route_server-6] [INFO] [1797696127.038181616] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-6] [INFO] [1797696127.038247080] [route_server]: Configuring geojson graph file loader
+[route_server-6] [INFO] [1797696127.038256538] [route_server]: No graph file provided to load yet.
+[route_server-6] [INFO] [1797696127.042576280] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-6] [INFO] [1797696127.042640952] [route_server]: Configuring distance scorer.
+[route_server-6] [INFO] [1797696127.043002304] [route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-6] [INFO] [1797696127.043040546] [route_server]: Configuring adjust edges scorer.
+[route_server-6] [INFO] [1797696127.052893119] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-6] [INFO] [1797696127.052941501] [route_server]: Configuring Adjust speed limit operation.
+[route_server-6] [INFO] [1797696127.054946945] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-6] [INFO] [1797696127.054995457] [route_server]: Configuring Rerouting service operation.
+[lifecycle_manager-13] [INFO] [1797696127.061044072] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-7] [INFO] [1797696127.062202959] [behavior_server]: Configuring
+[behavior_server-7] [INFO] [1797696127.072730506] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-7] [INFO] [1797696127.074298215] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-7] [INFO] [1797696127.075785722] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-7] [INFO] [1797696127.077300460] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-7] [INFO] [1797696127.079638372] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-7] [INFO] [1797696127.095510245] [behavior_server]: Configuring spin
+[behavior_server-7] [INFO] [1797696127.110762960] [behavior_server]: Configuring backup
+[behavior_server-7] [INFO] [1797696127.127883168] [behavior_server]: Configuring drive_on_heading
+[behavior_server-7] [INFO] [1797696127.144904651] [behavior_server]: Configuring assisted_teleop
+[behavior_server-7] [INFO] [1797696127.162139807] [behavior_server]: Configuring wait
+[lifecycle_manager-13] [INFO] [1797696127.172378409] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1797696127.172937504] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-13] [INFO] [1797696127.183546565] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-11] [INFO] [1797696127.184177095] [collision_monitor]: Configuring
+[collision_monitor-11] [INFO] [1797696127.193471595] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-11] [INFO] [1797696127.197535835] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-11] [INFO] [1797696127.197728489] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-11] [INFO] [1797696127.202988225] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[lifecycle_manager-13] [INFO] [1797696127.226173409] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1797696127.226466342] [bt_navigator]: Configuring
+[bt_navigator-8] [INFO] [1797696127.239098301] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-8] [INFO] [1797696127.379764181] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-13] [INFO] [1797696127.432178055] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1797696127.432580324] [waypoint_follower]: Configuring
+[waypoint_follower-9] [INFO] [1797696127.830002959] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-13] [INFO] [1797696127.834682911] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[opennav_docking-12] [INFO] [1797696127.835310435] [docking_server]: Configuring docking_server
+[opennav_docking-12] [INFO] [1797696127.835367793] [docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-12] [INFO] [1797696127.897998618] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-12] [WARN] [1797696127.912424322] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-12] [INFO] [1797696127.912488653] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-13] [INFO] [1797696127.914727028] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-3] [INFO] [1797696127.915077810] [controller_server]: Activating
+[controller_server-3] [INFO] [1797696127.915120891] [local_costmap.local_costmap]: Activating
+[controller_server-3] [INFO] [1797696127.915134957] [local_costmap.local_costmap]: Checking transform
+[controller_server-3] [INFO] [1797696127.915301131] [local_costmap.local_costmap]: start
+[controller_server-3] [WARN] [1797696128.018616684] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-3] [INFO] [1797696128.019071884] [controller_server]: Optimizer reset
+[controller_server-3] [INFO] [1797696128.019295846] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-3] [INFO] [1797696128.019323088] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696128.133364058] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-13] [INFO] [1797696128.133448207] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-4] [INFO] [1797696128.133944754] [smoother_server]: Activating
+[smoother_server-4] [INFO] [1797696128.133991051] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696128.243364403] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-13] [INFO] [1797696128.243410630] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-5] [INFO] [1797696128.243737317] [planner_server]: Activating
+[planner_server-5] [INFO] [1797696128.243766342] [global_costmap.global_costmap]: Activating
+[planner_server-5] [INFO] [1797696128.243773575] [global_costmap.global_costmap]: Checking transform
+[planner_server-5] [INFO] [1797696128.243910734] [global_costmap.global_costmap]: start
+[planner_server-5] [INFO] [1797696128.594920176] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-5] [INFO] [1797696128.596294870] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696128.704812016] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-13] [INFO] [1797696128.704888170] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-6] [INFO] [1797696128.705328701] [route_server]: Activating
+[route_server-6] [INFO] [1797696128.705532866] [route_server]: Creating bond (route_server) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696128.813812745] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-13] [INFO] [1797696128.813896914] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-7] [INFO] [1797696128.814855833] [behavior_server]: Activating
+[behavior_server-7] [INFO] [1797696128.814905277] [behavior_server]: Activating spin
+[behavior_server-7] [INFO] [1797696128.814918131] [behavior_server]: Activating backup
+[behavior_server-7] [INFO] [1797696128.814926386] [behavior_server]: Activating drive_on_heading
+[behavior_server-7] [INFO] [1797696128.814934111] [behavior_server]: Activating assisted_teleop
+[behavior_server-7] [INFO] [1797696128.814941455] [behavior_server]: Activating wait
+[behavior_server-7] [INFO] [1797696128.814954710] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696128.926927297] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-13] [INFO] [1797696128.926980738] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1797696128.927383187] [velocity_smoother]: Activating
+[velocity_smoother-10] [INFO] [1797696128.927454983] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696129.039108126] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-13] [INFO] [1797696129.039178809] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-11] [INFO] [1797696129.039635100] [collision_monitor]: Activating
+[collision_monitor-11] [INFO] [1797696129.039678753] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696129.155195934] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-13] [INFO] [1797696129.155290553] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1797696129.156086866] [bt_navigator]: Activating
+[bt_navigator-8] [INFO] [1797696129.302235993] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696129.417080315] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-13] [INFO] [1797696129.417151890] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1797696129.417551424] [waypoint_follower]: Activating
+[waypoint_follower-9] [INFO] [1797696129.417603492] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696129.530135150] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-13] [INFO] [1797696129.530197718] [lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[opennav_docking-12] [INFO] [1797696129.530756512] [docking_server]: Activating docking_server
+[opennav_docking-12] [INFO] [1797696129.554216153] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696129.665639620] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[lifecycle_manager-13] [INFO] [1797696129.665703189] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-13] [INFO] [1797696129.665713960] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[async_slam_toolbox_node-2] [INFO] [1797696151.746024696] [slam_toolbox]: Message Filter dropping message: frame 'scan_link' at time 27.250 for reason 'discarding message because the queue is full'
+[controller_server-3] [INFO] [1797696177.426511720] [local_costmap.local_costmap]: Message Filter dropping message: frame 'scan_link' at time 52.950 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-8] [INFO] [1797696180.373465591] [bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (1.83, -0.41)
+[controller_server-3] [INFO] [1797696180.396926530] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-3] [WARN] [1797696180.396987254] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-3] [WARN] [1797696180.397001651] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[parameter_bridge-3] [INFO] [1797696180.459559036] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[rviz2-1] [INFO] [1797696181.069152992] [rviz2]: Trying to create a map of size 211 x 150 using 1 swatches
+[planner_server-5] [INFO] [1797696181.244369858] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 211 X 150 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696181.360496588] [rviz2]: Trying to create a map of size 211 x 153 using 1 swatches
+[controller_server-3] [INFO] [1797696181.437135406] [controller_server]: Passing new path to controller.
+[planner_server-5] [INFO] [1797696181.577406934] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 211 X 153 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696181.673272218] [rviz2]: Trying to create a map of size 214 x 156 using 1 swatches
+[planner_server-5] [INFO] [1797696181.910773963] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 214 X 156 at 0.050000 m/pix
+[planner_server-5] [INFO] [1797696182.244935731] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 221 X 172 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696182.251846769] [rviz2]: Trying to create a map of size 221 x 172 using 1 swatches
+[controller_server-3] [INFO] [1797696182.477944748] [controller_server]: Passing new path to controller.
+[rviz2-1] [INFO] [1797696182.569313361] [rviz2]: Trying to create a map of size 225 x 187 using 1 swatches
+[planner_server-5] [INFO] [1797696182.577386230] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 225 X 187 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696182.860937466] [rviz2]: Trying to create a map of size 232 x 203 using 1 swatches
+[planner_server-5] [INFO] [1797696182.911037773] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 232 X 203 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696183.176469415] [rviz2]: Trying to create a map of size 232 x 208 using 1 swatches
+[planner_server-5] [INFO] [1797696183.244063348] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 232 X 208 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696183.466223856] [rviz2]: Trying to create a map of size 237 x 212 using 1 swatches
+[controller_server-3] [INFO] [1797696183.517141792] [controller_server]: Passing new path to controller.
+[planner_server-5] [INFO] [1797696183.577861305] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 237 X 212 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696183.782545929] [rviz2]: Trying to create a map of size 239 x 216 using 1 swatches
+[planner_server-5] [INFO] [1797696183.910759466] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 239 X 216 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696184.089290555] [rviz2]: Trying to create a map of size 239 x 221 using 1 swatches
+[controller_server-3] [INFO] [1797696184.237276721] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-3] [INFO] [1797696184.237328098] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-8] [INFO] [1797696184.238522088] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-3] [INFO] [1797696184.238576681] [controller_server]: Optimizer reset
+[bt_navigator-8] [INFO] [1797696184.238808548] [bt_navigator]: Goal canceled
+[planner_server-5] [INFO] [1797696184.244064967] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 239 X 221 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696184.442485786] [rviz2]: Trying to create a map of size 240 x 224 using 1 swatches
+[planner_server-5] [INFO] [1797696184.577755721] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 240 X 224 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696184.651334533] [rviz2]: Trying to create a map of size 240 x 227 using 1 swatches
+[planner_server-5] [INFO] [1797696184.910760392] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 240 X 227 at 0.050000 m/pix
+[planner_server-5] [ERROR] [1797696186.018754994] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-5] [WARN] [1797696186.018925336] [planner_server]: GridBased plugin failed to plan from (3.31, 5.36) to (4.01, 2.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-5] [WARN] [1797696186.018940374] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-5] [ERROR] [1797696186.070403142] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-5] [WARN] [1797696186.070553425] [planner_server]: GridBased plugin failed to plan from (3.31, 5.36) to (3.81, -3.59): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-5] [WARN] [1797696186.070568614] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-5] [ERROR] [1797696186.118773280] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-5] [WARN] [1797696186.118968508] [planner_server]: GridBased plugin failed to plan from (3.31, 5.36) to (5.81, 0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-5] [WARN] [1797696186.118993936] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-8] [INFO] [1797696186.171045794] [bt_navigator]: Begin navigating from current location (1.76, -0.43) to (5.81, 0.51)
+[controller_server-3] [INFO] [1797696186.192921059] [controller_server]: Received a goal, begin computing control effort.
+[rviz2-1] [INFO] [1797696187.052453446] [rviz2]: Trying to create a map of size 247 x 232 using 1 swatches
+[controller_server-3] [INFO] [1797696187.233614911] [controller_server]: Passing new path to controller.
+[planner_server-5] [INFO] [1797696187.244934879] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 247 X 232 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696187.371365678] [rviz2]: Trying to create a map of size 249 x 236 using 1 swatches
+[planner_server-5] [INFO] [1797696187.577379399] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 249 X 236 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696187.661557833] [rviz2]: Trying to create a map of size 249 x 246 using 1 swatches
+[planner_server-5] [INFO] [1797696187.910761456] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 249 X 246 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696187.951941590] [rviz2]: Trying to create a map of size 256 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696188.244117667] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 256 X 259 at 0.050000 m/pix
+[controller_server-3] [INFO] [1797696188.273138529] [controller_server]: Passing new path to controller.
+[rviz2-1] [INFO] [1797696188.867313665] [rviz2]: Trying to create a map of size 263 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696188.910721376] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 263 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696189.152885616] [rviz2]: Trying to create a map of size 266 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696189.244657508] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 266 X 259 at 0.050000 m/pix
+[controller_server-3] [INFO] [1797696189.313139580] [controller_server]: Passing new path to controller.
+[rviz2-1] [INFO] [1797696189.476211586] [rviz2]: Trying to create a map of size 270 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696189.578208260] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 270 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696189.760385247] [rviz2]: Trying to create a map of size 276 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696189.910740202] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 276 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696190.051815665] [rviz2]: Trying to create a map of size 279 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696190.244710647] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 279 X 259 at 0.050000 m/pix
+[controller_server-3] [INFO] [1797696190.353155342] [controller_server]: Passing new path to controller.
+[rviz2-1] [INFO] [1797696190.368791113] [rviz2]: Trying to create a map of size 286 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696190.577383013] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 286 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696190.660530054] [rviz2]: Trying to create a map of size 290 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696190.910728557] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 290 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696190.977797113] [rviz2]: Trying to create a map of size 298 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696191.244093419] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 299 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696191.265646804] [rviz2]: Trying to create a map of size 299 x 259 using 1 swatches
+[controller_server-3] [INFO] [1797696191.313124071] [controller_server]: Passing new path to controller.
+[rviz2-1] [INFO] [1797696191.552503703] [rviz2]: Trying to create a map of size 303 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696191.577425687] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 303 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696191.872841979] [rviz2]: Trying to create a map of size 313 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696191.911157828] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 313 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696192.188195894] [rviz2]: Trying to create a map of size 315 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696192.244099111] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 315 X 259 at 0.050000 m/pix
+[controller_server-3] [INFO] [1797696192.353664220] [controller_server]: Passing new path to controller.
+[rviz2-1] [INFO] [1797696192.456639909] [rviz2]: Trying to create a map of size 316 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696192.577385230] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 316 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696192.751537072] [rviz2]: Trying to create a map of size 318 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696192.910840659] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 318 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696193.069592683] [rviz2]: Trying to create a map of size 321 x 259 using 1 swatches
+[controller_server-3] [INFO] [1797696193.074834903] [controller_server]: Reached the goal!
+[controller_server-3] [INFO] [1797696193.075208037] [controller_server]: Optimizer reset
+[bt_navigator-8] [INFO] [1797696193.101595190] [bt_navigator]: Goal succeeded
+[planner_server-5] [INFO] [1797696193.244079751] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 321 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696193.359633413] [rviz2]: Trying to create a map of size 323 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696193.577410834] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 323 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696193.680678700] [rviz2]: Trying to create a map of size 326 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696193.911390870] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 326 X 259 at 0.050000 m/pix
+[bt_navigator-8] [INFO] [1797696194.847984626] [bt_navigator]: Begin navigating from current location (5.73, 0.47) to (8.16, -3.25)
+[controller_server-3] [INFO] [1797696194.939749127] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-3] [INFO] [1797696195.980341757] [controller_server]: Passing new path to controller.
+[rviz2-1] [INFO] [1797696196.708398324] [rviz2]: Trying to create a map of size 330 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696196.910739380] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 330 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696196.971126489] [rviz2]: Trying to create a map of size 333 x 259 using 1 swatches
+[controller_server-3] [INFO] [1797696197.020273164] [controller_server]: Passing new path to controller.
+[planner_server-5] [INFO] [1797696197.244206476] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 333 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696197.575499032] [rviz2]: Trying to create a map of size 335 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696197.577615721] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 335 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696197.865326782] [rviz2]: Trying to create a map of size 339 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696197.910744598] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 339 X 259 at 0.050000 m/pix
+[controller_server-3] [INFO] [1797696198.059984789] [controller_server]: Passing new path to controller.
+[rviz2-1] [INFO] [1797696198.194677351] [rviz2]: Trying to create a map of size 342 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696198.244385311] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 342 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696198.475892810] [rviz2]: Trying to create a map of size 348 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696198.577386755] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 348 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696198.759588714] [rviz2]: Trying to create a map of size 352 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696198.910701661] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 352 X 259 at 0.050000 m/pix
+[controller_server-3] [INFO] [1797696199.099972047] [controller_server]: Passing new path to controller.
+[planner_server-5] [INFO] [1797696199.244048769] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 352 X 259 at 0.050000 m/pix
+[rviz2-1] [INFO] [1797696199.368595146] [rviz2]: Trying to create a map of size 359 x 259 using 1 swatches
+[planner_server-5] [INFO] [1797696199.578600274] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 359 X 259 at 0.050000 m/pix
+[controller_server-3] [INFO] [1797696200.059979594] [controller_server]: Passing new path to controller.
+[planner_server-5] [INFO] [1797696200.244078365] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 359 X 259 at 0.050000 m/pix
+[controller_server-3] [INFO] [1797696201.100012649] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696202.139973561] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [ERROR] [1797696202.258610127] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-8] [INFO] [1797696202.258759709] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-8] [INFO] [1797696202.258918128] [bt_navigator]: Goal canceled
+[controller_server-3] [INFO] [1797696202.300048326] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-3] [INFO] [1797696202.300104452] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-3] [INFO] [1797696202.300336299] [controller_server]: Optimizer reset
+[bt_navigator-8] [INFO] [1797696203.320595934] [bt_navigator]: Begin navigating from current location (8.14, -3.06) to (12.76, -2.61)
+[controller_server-3] [INFO] [1797696203.341635021] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-3] [INFO] [1797696204.381781836] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696205.421795073] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696206.461856304] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696207.501792394] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696208.461787788] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696209.501803229] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696210.541790470] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696211.581787565] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696212.541780606] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696213.581788673] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696214.621784451] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696215.261788214] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-3] [INFO] [1797696215.261853217] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-8] [INFO] [1797696215.262228774] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-8] [INFO] [1797696215.262388806] [bt_navigator]: Goal canceled
+[controller_server-3] [INFO] [1797696215.264331847] [controller_server]: Optimizer reset
+[bt_navigator-8] [INFO] [1797696215.918779080] [bt_navigator]: Begin navigating from current location (12.64, -2.34) to (13.26, 2.04)
+[controller_server-3] [INFO] [1797696215.940270781] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-3] [INFO] [1797696216.980503195] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696218.020483569] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696219.060642133] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696220.100471943] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696221.140482798] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696222.180502847] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696223.140603520] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696223.940578154] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-3] [INFO] [1797696223.940645561] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-8] [INFO] [1797696223.940979801] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-3] [INFO] [1797696223.941098264] [controller_server]: Optimizer reset
+[bt_navigator-8] [INFO] [1797696223.941200607] [bt_navigator]: Goal canceled
+[bt_navigator-8] [INFO] [1797696224.146589519] [bt_navigator]: Begin navigating from current location (13.65, 1.28) to (3.51, 2.14)
+[controller_server-3] [INFO] [1797696224.167408928] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-3] [INFO] [1797696225.207603133] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696226.247596625] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696227.287647211] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696228.327586572] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696229.287767898] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696230.327686865] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696231.368263266] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696232.407596000] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696233.447948601] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696234.407909787] [controller_server]: Passing new path to controller.
+[async_slam_toolbox_node-2] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-2] W20261219 16:03:54.460845   811 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[planner_server-5] [INFO] [1797696234.577409127] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 359 X 259 at 0.050000 m/pix
+[controller_server-3] [INFO] [1797696235.447586259] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696236.487589012] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696237.529235336] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696238.569348559] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696239.607779130] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696240.567577844] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696241.608591374] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696242.647582823] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696243.687936263] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696244.647581658] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696245.687598620] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696246.247572532] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-3] [INFO] [1797696246.247622456] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-8] [INFO] [1797696246.248092831] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-3] [INFO] [1797696246.248130262] [controller_server]: Optimizer reset
+[bt_navigator-8] [INFO] [1797696246.248294832] [bt_navigator]: Goal canceled
+[bt_navigator-8] [INFO] [1797696246.415447389] [bt_navigator]: Begin navigating from current location (3.65, 2.43) to (-0.00, 0.00)
+[controller_server-3] [INFO] [1797696246.436453866] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-3] [INFO] [1797696247.476637144] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696248.516647643] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696249.556647430] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696250.596656781] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696251.556929514] [controller_server]: Passing new path to controller.
+[async_slam_toolbox_node-2] W20261219 16:04:12.577124   602 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[controller_server-3] [INFO] [1797696252.596642834] [controller_server]: Passing new path to controller.
+[planner_server-5] [INFO] [1797696252.910726764] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 359 X 259 at 0.050000 m/pix
+[controller_server-3] [INFO] [1797696253.637004353] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696254.676751071] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696255.636993327] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696256.676780038] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696257.716639993] [controller_server]: Passing new path to controller.
+[controller_server-3] [INFO] [1797696257.876680415] [controller_server]: Reached the goal!
+[controller_server-3] [INFO] [1797696257.876943460] [controller_server]: Optimizer reset
+[bt_navigator-8] [INFO] [1797696257.906220671] [bt_navigator]: Goal succeeded
+[rviz2-1] [INFO] [1797696259.154337848] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[opennav_docking-12] [INFO] [1797696259.154413310] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[opennav_docking-12] [INFO] [1797696259.154505714] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[opennav_docking-12] [INFO] [1797696259.154577649] [docking_server]: Deactivating docking_server
+[bt_navigator-8] [INFO] [1797696259.154411537] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-8] [INFO] [1797696259.154476639] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-8] [INFO] [1797696259.154564425] [bt_navigator]: Deactivating
+[bt_navigator-8] [INFO] [1797696259.154591075] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[collision_monitor-11] [INFO] [1797696259.154453035] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[relay-5] [INFO] [1797696259.155229857] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-11] [INFO] [1797696259.154521313] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-11] [INFO] [1797696259.154611814] [collision_monitor]: Deactivating
+[collision_monitor-11] [INFO] [1797696259.154629768] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[planner_server-5] [INFO] [1797696259.154459597] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-5] [INFO] [1797696259.154510303] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-5] [INFO] [1797696259.154603939] [planner_server]: Deactivating
+[planner_server-5] [INFO] [1797696259.154635318] [global_costmap.global_costmap]: Deactivating
+[controller_server-3] [INFO] [1797696259.154489964] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-3] [INFO] [1797696259.154550098] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-3] [INFO] [1797696259.154603628] [controller_server]: Deactivating
+[controller_server-3] [INFO] [1797696259.154636791] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-3] [INFO] [1797696259.154652210] [local_costmap.local_costmap]: Deactivating
+[smoother_server-4] [INFO] [1797696259.154528096] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-4] [INFO] [1797696259.154600573] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-4] [INFO] [1797696259.154663271] [smoother_server]: Deactivating
+[smoother_server-4] [INFO] [1797696259.154681285] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797696259.154640979] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-13] [INFO] [1797696259.154723494] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-13] [INFO] [1797696259.154762377] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[parameter_bridge-3] [INFO] [1797696259.156021368] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-6] [INFO] [1797696259.157213692] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-7] [INFO] [1797696259.157302740] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[image_bridge-4] [INFO] [1797696259.157467240] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-7] [INFO] [1797696259.154755715] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-7] [INFO] [1797696259.154840885] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-7] [INFO] [1797696259.154918942] [behavior_server]: Deactivating
+[behavior_server-7] [INFO] [1797696259.154949349] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[velocity_smoother-10] [INFO] [1797696259.154870230] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-10] [INFO] [1797696259.154971912] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-10] [INFO] [1797696259.155026895] [velocity_smoother]: Deactivating
+[velocity_smoother-10] [INFO] [1797696259.155050079] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[waypoint_follower-9] [INFO] [1797696259.155258922] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-9] [INFO] [1797696259.155378357] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-9] [INFO] [1797696259.155443540] [waypoint_follower]: Deactivating
+[waypoint_follower-9] [INFO] [1797696259.155479187] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[route_server-6] [INFO] [1797696259.155847751] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[route_server-6] [INFO] [1797696259.155969540] [route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[async_slam_toolbox_node-2] [INFO] [1797696259.156755460] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[route_server-6] [INFO] [1797696259.157451199] [route_server]: Deactivating
+[route_server-6] [INFO] [1797696259.157814674] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[bt_navigator-8] [INFO] [1797696259.164961328] [bt_navigator]: Cleaning up
+[collision_monitor-11] [INFO] [1797696259.165367363] [collision_monitor]: Cleaning up
+[collision_monitor-11] [INFO] [1797696259.165406947] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[collision_monitor-11] [INFO] [1797696259.165419080] [collision_monitor]: [scan]: Destroying Scan
+[behavior_server-7] [INFO] [1797696259.166543106] [behavior_server]: Cleaning up
+[smoother_server-4] [INFO] [1797696259.170613830] [smoother_server]: Cleaning up
+[velocity_smoother-10] [INFO] [1797696259.175419508] [velocity_smoother]: Cleaning up
+[waypoint_follower-9] [INFO] [1797696259.175818719] [waypoint_follower]: Cleaning up
+[async_slam_toolbox_node-2] Unregistering sensor: Custom Described Lidar
+[velocity_smoother-10] [INFO] [1797696259.176709887] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[route_server-6] [INFO] [1797696259.179082764] [route_server]: Cleaning up
+[image_bridge-4] [FATAL] [1797696259.187627100] [ros_gz_image]: Call to publish() on an invalid image_transport::Publisher
+[behavior_server-7] [INFO] [1797696259.204863511] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[velocity_smoother-10] [INFO] [1797696259.205068016] [velocity_smoother]: Destroying
+[opennav_docking-12] [INFO] [1797696259.216618221] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[collision_monitor-11] [INFO] [1797696259.220273002] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[opennav_docking-12] [INFO] [1797696259.230236169] [docking_server]: Cleaning up docking_server
+[smoother_server-4] [INFO] [1797696259.236350019] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[planner_server-5] [INFO] [1797696259.247281029] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-5] [INFO] [1797696259.247344368] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[controller_server-3] [INFO] [1797696259.251136798] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[planner_server-5] [INFO] [1797696259.257688092] [planner_server]: Cleaning up
+[smoother_server-4] [INFO] [1797696259.266483280] [smoother_server]: Destroying
+[controller_server-3] [INFO] [1797696259.272434253] [controller_server]: Cleaning up
+[controller_server-3] [INFO] [1797696259.273604877] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-3] [INFO] [1797696259.273823880] [local_costmap.local_costmap]: Cleaning up
+[waypoint_follower-9] [INFO] [1797696259.291249166] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[collision_monitor-11] [INFO] [1797696259.294797967] [collision_monitor]: Destroying
+[waypoint_follower-9] [INFO] [1797696259.300076645] [waypoint_follower]: Destroying
+[route_server-6] [INFO] [1797696259.318376507] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 270]
+[opennav_docking-12] [INFO] [1797696259.328662462] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[route_server-6] [INFO] [1797696259.364935332] [route_server]: Destroying
+[planner_server-5] [INFO] [1797696259.365526765] [global_costmap.global_costmap]: Cleaning up
+[INFO] [robot_state_publisher-6]: process has finished cleanly [pid 274]
+[opennav_docking-12] [INFO] [1797696259.383575014] [docking_server]: Destroying
+[INFO] [relay-5]: process has finished cleanly [pid 272]
+[planner_server-5] [INFO] [1797696259.410701724] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-5] [INFO] [1797696259.410906310] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[behavior_server-7] [INFO] [1797696259.415253033] [behavior_server]: Destroying
+[controller_server-3] [INFO] [1797696259.457266189] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [image_bridge-4]: process has finished cleanly [pid 271]
+[INFO] [velocity_smoother-10]: process has finished cleanly [pid 610]
+[controller_server-3] [INFO] [1797696259.467943281] [local_costmap.local_costmap]: Destroying
+[planner_server-5] [INFO] [1797696259.476012513] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-5] [INFO] [1797696259.484063019] [global_costmap.global_costmap]: Destroying
+[INFO] [ekf_node-7]: process has finished cleanly [pid 275]
+[controller_server-3] [INFO] [1797696259.499263937] [controller_server]: Destroying
+[INFO] [collision_monitor-11]: process has finished cleanly [pid 611]
+[INFO] [smoother_server-4]: process has finished cleanly [pid 604]
+[planner_server-5] [INFO] [1797696259.518585072] [planner_server]: Destroying
+[INFO] [waypoint_follower-9]: process has finished cleanly [pid 609]
+[lifecycle_manager-13] [INFO] [1797696259.523601106] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[bt_navigator-8] [INFO] [1797696259.542869642] [bt_navigator]: Completed Cleaning up
+[bt_navigator-8] [INFO] [1797696259.542954091] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [async_slam_toolbox_node-2]: process has finished cleanly [pid 602]
+[INFO] [route_server-6]: process has finished cleanly [pid 606]
+[bt_navigator-8] [INFO] [1797696259.559658870] [bt_navigator]: Destroying
+[INFO] [opennav_docking-12]: process has finished cleanly [pid 612]
+[INFO] [behavior_server-7]: process has finished cleanly [pid 607]
+[INFO] [controller_server-3]: process has finished cleanly [pid 603]
+[INFO] [lifecycle_manager-13]: process has finished cleanly [pid 613]
+[INFO] [planner_server-5]: process has finished cleanly [pid 605]
+[INFO] [bt_navigator-8]: process has finished cleanly [pid 608]
+[INFO] [gazebo-1]: process has finished cleanly [pid 268]
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
+[INFO] [rviz2-1]: process has finished cleanly [pid 601]

@@ -1,0 +1,29 @@
+docker() { timeout -k 5 45 docker "$@"; }
+cleanup_owned() {
+  local phase=$1 log=$2 listing line id name state extra owned=false
+  remove_rc=125 absent_rc=0 absent_verified=false
+  if listing=$(docker ps -a --no-trunc --format '{{.ID}} {{.Names}} {{.State}}'); then
+    printf '%s\n' "$listing" >"$evidence.before_remove.txt"
+    while read -r id name state extra; do
+      if [[ "$id" == "$container_id" && "$name" == "$container" && -z "$extra" ]]; then
+        if [[ "$state" == created || ( "$phase" == finished && "$state" == exited ) ]]; then owned=true; fi
+      fi
+    done <<<"$listing"
+  fi
+  if [[ "$owned" == true && "$phase" != conflict ]]; then
+    if docker rm "$container_id" >"$log" 2>&1; then remove_rc=0; else remove_rc=$?; fi
+    if docker inspect "$container_id" >"$evidence.after_remove.log" 2>&1; then absent_rc=0; else absent_rc=$?; fi
+    if listing=$(docker ps -a --no-trunc --format '{{.ID}} {{.Names}} {{.State}}'); then
+      printf '%s\n' "$listing" >"$evidence.after_remove.txt"
+      if [[ "$absent_rc" == 1 ]]; then absent_verified=true; fi
+      while read -r id name state extra; do
+        [[ -z "$id" ]] && continue
+        if [[ ! "$id" =~ ^[0-9a-f]{64}$ || -z "$name" || -z "$state" || -n "$extra" || "$id" == "$container_id" || "$name" == "$container" ]]; then
+          absent_verified=false
+        fi
+      done <<<"$listing"
+    fi
+  fi
+  printf 'run_exit=%s remove_exit=%s absent_exit=%s\n' "$run_rc" "$remove_rc" "$absent_rc" >"$evidence.cleanup.txt"
+  printf 'id=%s phase=%s inspect_exit=%s absent_verified=%s\n' "$container_id" "$phase" "$inspect_rc" "$absent_verified" >>"$evidence.cleanup.txt"
+}

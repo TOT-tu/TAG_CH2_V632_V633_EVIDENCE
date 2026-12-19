@@ -1,0 +1,28 @@
+from pathlib import Path
+p=Path('audit.py')
+s=p.read_text().replace("assert 'run_exit=0 remove_exit=0 absent_exit=1' in outer_cleanup and 'absent_verified=true' in outer_cleanup\nassert not p.with_suffix('.blocked').exists() and outer('attach')['client_exit']==0", """assert 'remove_exit=0 absent_exit=1' in outer_cleanup and 'absent_verified=true' in outer_cleanup
+state, = outer('container_state')
+assert state['Id']==outer('attach')['container_id'] and state['State']['Status']=='exited'
+assert state['Id']==p.with_suffix('.container_remove.log').read_text().strip()
+assert outer('attach')['reason']=='RETURNED'
+timeout = 'exploration_termination=TIME_LIMIT_REACHED' in cleanup
+if timeout:
+    assert 'exploration_complete=false' in cleanup
+    assert inner('runtime_stop_trigger')['reason']=='TIME_LIMIT_REACHED'
+    assert native and 'oracle_cleanup=NOT_APPLICABLE' in cleanup
+    assert outer('attach')['client_exit']!=0 and 'HOLD' in p.with_suffix('.blocked').read_text()
+else:
+    assert not p.with_suffix('.blocked').exists() and outer('attach')['client_exit']==0""")
+s=s.replace("coverage = outer('coverage_evaluation')", """if timeout:
+    assert admission['episode_final_admission']=='NOT_GRANTED'
+    assert inner('runner_invocation_status')['runner_exit_code']==0
+    assert inner('metric_finalization_status')['metric_finalization_status']=='NOT_ADMITTED'
+    assert len(goals)==2 and len(ends)==2
+    print('HOLD',admission['rejection_reasons'])
+    raise SystemExit(2)
+coverage = outer('coverage_evaluation')""")
+s=s.replace("log = (e/'frontier_explorer.log').read_text()", """log = (e/'frontier_explorer.log').read_text()
+events = [json.loads(line) for line in (e/'metrics/episode_boundary_events.jsonl').read_text().splitlines()]
+assert sum(event['event']=='EXPLORATION_STARTED' for event in events)==1
+assert all(event['episode_id']==identity['episode_id'] for event in events)""")
+p.write_text(s)

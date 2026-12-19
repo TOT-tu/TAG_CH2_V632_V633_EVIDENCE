@@ -1,0 +1,693 @@
+diff --git a/docs/chapter2/V6.32.md b/docs/chapter2/V6.32.md
+new file mode 100644
+index 0000000..12d4dea
+--- /dev/null
++++ b/docs/chapter2/V6.32.md
+@@ -0,0 +1,52 @@
++# V6.32 双仓冻结部署与六起点无 Start 工程验收
++
++2026-12-19 · REPORT_SUMMARY · 真实 ROS 2 Jazzy 与 Gazebo Harmonic，正式 0/60。范围仅限工程就绪。按用户指定，完整证据保存在本机，公开仓仅存轻量核验材料。完整原件远程回读 NOT_RUN。
++
++## 运行身份和复核
++
++- Algorithm 运行源码 20fdf19a10792aff3863586f9547315d4221648f，Explorer 7ac8e64a7c7f2700f58458b893b94057d1e5cf09。两仓同分支 feature/ch2-v6-clean-rolling-exploration。运行前与 GitHub 核对，隔离克隆构建，运行包装器挂载同 SHA 的干净 Explorer 开发仓。后续文档提交不改变部署身份。
++- 本机根目录 ~/TAG_CH2_V632，source 与 explorer 为冻结副本，deploy 为新部署。沿用 87012 环境和已验证的 Jazzy 镜像 sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59。宿主、容器均核实 CMAKE_BUILD_PARALLEL_LEVEL=2 和 MAKEFLAGS=-j2，colcon build --executor sequential，最大并发 2。直接构建须 cmake --build <目录> --parallel 2，不同时执行多套构建。三包 Debug 无 NDEBUG，BUILD_TESTING=OFF，保留缺失字段初始化等警告。此次验证部署，不重复算法回归。
++- 共用 runc、bridge、1 GiB shm、ROS_DOMAIN_ID 223、ROS_LOCALHOST_ONLY 0、DISPLAY :0、只读图形认证、llvmpipe。与旧 215/221 域隔离。CONFIGURED_RMW 未显式指定，ACTUAL_RMW 由各运行容器只读探针直接查询。宿主证据用户 1000:1000，容器内 root。运行前检查创建、转交和回读权限。
++- 真实入口 scripts/e2/run_ch2_formal_bookstore.sh 经 capture_e2_runner.py、run_e2_experiment.sh 到 scripts/e1/run_e1_online.sh。按 [六点表](v632/results.tsv) 各行传入 --readiness-only --deployment "$D/deploy" --run-id "$id" --repetition 1 --scene "$scene" --start "$alias" --evidence "$D/runs/${alias}J_$id" --algorithm full_plancost --seed "$seed"。仅供追溯，已登记身份不可重用。种子为独立工程身份，实际向仿真施种 NOT_VERIFIED。
++- G0–G5 逐点独立验证。G6 永不授权，G7 探索不适用。G8 核对无 Start、无目标、观察器刷盘、进程终止和容器删除。未发送应用 Stop。process_cleanup_summary 的 oracle_cleanup 保留 NOT_VERIFIED，独立 oracle_cleanup_status.json 用于核对 Oracle 空闲。
++- 同一仿真就绪后在容器内执行 [只读探针](v632/probe.py) 和 [进程核查](v632/maps)，分别保留同名前缀 .probe.json 和 .maps。读取参数、传感器及进程，不发送运动、导航或规划命令。
++
++## B1 桌体与近障
++
++新 B1 实测世界坐标约 (−4.691258, 5.670998, 0.113381)。前方 DeskB_01_002 碰撞网格的水平外包框距加垫车体 0.473 m，再扣 0.04 m 附加余量后净距 0.433 m。转动余量 0.403 m。激光最近有效点距加垫轮廓 1.200 m，局部图值 100 的最近栅格中心距轮廓 1.185 m。
++
++两类数字衡量的几何对象不同。用 [桌体复算](v632/desk.py) 读取原始 DAE，碰撞文件为 polylist，在内存中三角化后按世界高度约 0.263 m 取水平截面。桌体碰撞及可视截面距机器人中心约 1.754 和 1.785 m，完整外包框仅 0.748 m。该近似忽略微小俯仰和横滚，未将最近回波归属到具体桌子。仍保留保守净距。只读快照按 base_link 投影，前向条带半宽 0.20 m，NA 表示条带内未观测到相应点。网格中心距离有分辨率误差，扫描和局部图未严格同步。无运动证据，不据此认定起步成功或给出实际最大通行距离。
++
++## 验收矩阵
++
++下表是 STRUCTURED_TEST_RESULT。工程检查为 REAL_ROS_VERIFIED，超时为真实 Docker 加隔离测试负载。运行根 D 为 ~/TAG_CH2_V632，V 指向本报告同目录下 v632 的绝对路径。以下复查只读取现场文件。
++
++|项目|生产入口、命令与原件|实际断言和结果|
++|---|---|---|
++|双仓冻结与构建|bash build，build.log、deployment.sha256、install.sha256|PASS，三包成功，五项部署摘要复核，15 个安装 launch/YAML 同源码逐字节一致|
++|G0–G2|bash pre，environment.log、各点 runtime_environment_comparison.json|PASS，图形探测、包前缀、两场景世界摘要和挂载都通过。预检与构建相互独立|
++|六点 G3–G4|本机 bash run B0 及 bash next B0 B1 B2 C0 C1 C2，E1 persistent_lifecycle_gate_summary 与 environment_readiness 两份原件|PASS，87014–87019 逐次 INITIAL_WAIT 和 FINAL_CONFIRMATION 成功。稳定间隔 11.99–14.85 s。两轮均有推进时钟、新鲜有效 scan、占据图、全局与局部图、全局 raw、三段 TF、四个 ACTIVE 和两个 Action 服务|
++|G5 节点加载|各点 tag_ch2_process_identity、explorer_process_identity、.maps、prestart_parameter_readback 与 [编译依赖摘录](v632/headers.txt)|PASS，运行进程 /proc/<pid>/exe 摘要与部署一致，映射 libtf2.so。nlohmann_json 3.11.3 为头文件库，由 CMakeCache 和对象依赖核对。只验实际加载，未触发规划和完整算法路径|
++|位姿与车体|read_gazebo_entity_pose、.probe.json、[复算](v632/nearby.py)|PASS，六点两份 Gazebo 原始流摘要与实际读回相符。Bookstore 误差约 3.38 mm，Corridor 约 0.066 mm。全局及局部车体半长宽 0.22/0.19 m、加垫 0.01 m、分辨率 0.05 m。六次局部快照加垫车体内栅格中心最大值均 0|
++|G6–G8|prestart_start_gate_audit、episode_request、readiness_final、cleanup.txt、双层索引|PASS，J 模式 M=4、K=3、16/450/150，自动启动、旧路径、基线回退关闭。无授权和尝试时间。六次均 READY_NO_START，独立登记与计划键唯一，进程闭合、容器删除，清理确认到下次创建 22.44–22.74 s|
++|外层超时|87020，[演练脚本](v632/drill)、[原件复查输出](v632/timeout.txt)|PASS，3.008 s 触发 TIMEOUT，监督返回 78，先置 HOLD，核实运行中身份再 stop，退出后按 ID 删除及回查。未启动 ROS|
++|本地完整性|sha256sum -c runs.sha256 key.sha256，python3 "$V/audit.py"|PASS，本地 635 项校验，双层索引有摘要的条目逐字节复算，详见 [关键证据](v632/evidence.tsv)|
++
++计数为一次编译、一次无仿真环境预检、六次独立 Benchmark、一次额外隔离超时容器。Explorer Start、规划提交、导航目标、额外参考查询、工程探索和正式探索均为 0。实际 RMW 六点均 rmw_fastrtps_cpp。无真实仿真重试。
++
++## 超时边界与异常
++
++在独立空目录执行 SOURCE="$D/source" DRILL_ID=87020 bash "$V/drill"。测试夹具从冻结包装器提取原始监督与清理段，仅在测试副本把 2100 s 缩为 3 s。相同真实镜像禁网，只运行可终止的 shell，未通过完整仿真入口注入超时。生产上限和代码未改。该演练验证外层超时和清理，不能证明探索中断后的应用 Stop 或动作终态。保留 .blocked 中的 UNKNOWN，不用于批次恢复。首轮夹具在事后把 stop.log 全文当作单一 ID，因 Docker 的 --time 弃用警告而失败。修正为精确匹配 ID 行、排除 stop_exit 错误并复核前后状态，对同一份原件离线重验通过，未再开容器。
++
++六次 benchmark.log 均有图形驱动告警，保持 llvmpipe。C1 出现一次 SLAM GetState 响应发送超时，两轮实际状态均 ACTIVE。六次 RViz -11，B0 和 C1 的 parameter_bridge -6，均记录于关闭信号后。六次 control_session.log 均出现 rcl_shutdown already called，e1_control_session.py 的 finally 仍会调用 shutdown。进程消失和清理门禁通过，退出并非无异常。未证明与启动间隔的因果关系，未修改第三方组件或生产代码。试运行重点区分运行中崩溃与退出异常。正式实验仍需验证真实执行适配、运动、ROI 配准和方法合同。
++
++## 复核范围
++
++本次部署使用 [构建命令](v632/build) 和 [预检命令](v632/verify)，仅供冻结身份及新目录复现。复核现有原件时在 D 目录运行 python3 "$V/audit.py"、PYTHONPATH=source python3 "$V/desk.py"、sha256sum -c "$V/deployment.sha256" "$V/install.sha256"。首版日期解析不支持纳秒，复核时按微秒截取。桌体 polylist 不能用仅接受 triangles 的解析器直接读取，已在临时副本转换。headers.txt 是编译依赖 VERBATIM_EXCERPT，desk.txt、timeout.txt 为复核输出，原件与详细日志留在 D。运行入口及其源码、构建注册、两仓配置均来自 Git，读回和复核脚本随报告提交。本机 build、pre、run、next 仅封装上述命令及现场编号，外部镜像、Benchmark、部署和原始日志不入库。
++
++- RUNTIME_DEPENDENCY_GIT_COVERAGE: PASS
++- ACCEPTANCE_EVIDENCE_INTEGRITY: PASS（本机工程范围）
++- CORE_READINESS_EVIDENCE_COMPLETE: PASS（本机）
++- FULL_DIAGNOSTIC_EVIDENCE_COMPLETE: PASS（本次无 Start 范围，本机）
++- REMOTE_RAW_READBACK: NOT_RUN（用户指定）
++- Skill 核对仓内 .agents/skills/tag-ch2-delivery/SKILL.md 与用户同名入口解析到同一路径，实际读取，三个策略标记存在，SHA-256 为 1f5869bfe21f08498673e081fb62416ffa93b826e05d0a3b28a773772c2007f2。
+diff --git a/docs/chapter2/v632/audit.py b/docs/chapter2/v632/audit.py
+new file mode 100644
+index 0000000..018cd56
+--- /dev/null
++++ b/docs/chapter2/v632/audit.py
+@@ -0,0 +1,92 @@
++"""Run in the local evidence root after completing the six no-Start gates."""
++import csv, json, hashlib, re, subprocess, sys
++from pathlib import Path
++from datetime import datetime
++
++def read(p):
++    return json.loads(p.read_bytes())
++
++def digest(p):
++    return hashlib.sha256(p.read_bytes()).hexdigest()
++
++def run(*args):
++    return subprocess.check_output(args,text=True).strip()
++
++def stamp(text):
++    return datetime.fromisoformat(re.sub(r"([.][0-9]{6})[0-9]+",r"\1",text))
++
++if not __debug__:
++    raise RuntimeError("Run with assertions enabled")
++scripts=Path(__file__).resolve().parent
++
++seen=set()
++prev=None
++out=csv.writer(sys.stdout,delimiter='\t',lineterminator='\n')
++out.writerow('alias id seed plan_key scene status pose_mm yaw_rad stable_s scan_valid global_raw_valid scan_gap_m lethal_center_gap_m scan_forward_gap_m lethal_forward_gap_m inside_peak elapsed_s after_confirm_s shutdown_exits control_shutdown_error'.split())
++for alias in 'B0 B1 B2 C0 C1 C2'.split():
++    p,=[d for d in Path('runs').glob(alias+'J_*') if d.is_dir()]
++    e=p/'episode'
++    def outer(k): return read(p.with_suffix('.'+k+'.json'))
++    def inner(k): return read(e/(k+'.json'))
++    ident=outer('identity_manifest')
++    rid=str(ident['run_id'])
++    assert ident['start_alias']==alias and p.name==alias+'J_'+rid
++    assert ident['plan_key'] not in seen
++    seen.add(ident['plan_key'])
++    assert outer('identity')['entry']['plan_key']==ident['plan_key']
++    assert outer('spawn_override_manifest')['configuration_sha256']==ident['start_config_sha256']
++    assert outer('attach')['client_exit']==0 and outer('attach')['reason']=='RETURNED'
++    assert not p.with_suffix('.blocked').exists()
++    state,=outer('container_state')
++    assert state['State']['ExitCode']==0 and not state['State']['Running']
++    assert outer('attach')['container_id']==state['Id']
++    gap='NA'
++    if prev:
++        gap=round((stamp(state['Created'].replace('Z','+00:00'))-prev).total_seconds(),3)
++        assert gap>=20
++    prev=stamp(Path(p.name+'.confirmed').read_text().strip().replace(',','.'))
++    req=inner('episode_request')
++    assert req['real_ros_start_count']==req['real_action_submission_count']==0
++    assert not (e/'explorer_start.log').exists()
++    assert inner('control_service_identity')['count']==1
++    assert inner('nav_diagnostic/observer_shutdown')['flush_complete']
++    gate=inner("persistent_lifecycle_gate_summary")
++    assert gate["rounds"][-1]["passed"] and gate["rounds"][-1]["phase"]=="FINAL_CONFIRMATION"
++    assert gate["run_id"]==ident["episode_id"]
++    for suffix in ("","_stable"):
++        ready=inner("environment_readiness"+suffix)
++        assert set(ready["samples"])=={"scan","occupancy","global_costmap","global_raw","local_costmap"}
++        assert set(ready["transforms"])=={"map_to_base","map_to_odom","odom_to_base"}
++        assert set(ready["lifecycle_states"])=={"planner_server","controller_server","bt_navigator","slam_toolbox"}
++    pose=inner('gazebo_initial_entity_pose')
++    for k in ['world_sha256','start_config_sha256','start_pose_sha256','episode_id','start_alias']:
++        assert pose[k]==ident[k]
++    for side in ['first','second']:
++        assert pose['raw_'+side+'_sha256']==digest(e/('gazebo_initial_entity_pose.json.raw_'+side+'.jsonstream'))
++    final=outer("readiness_final")
++    assert final["status"]=="READY_NO_START" and final["explorer_start_sent"] is False
++    assert all(final["checks"].values()) and all(final["outer_cleanup_checks"].values())
++    assert "cold idle" in (e/"frontier_explorer.log").read_text()
++    for root in p,e:
++        files=read(root/"critical_evidence_index.json")["files"]
++        assert files
++        for key,meta in files.items():
++            if meta.get("sha256"):
++                assert digest(root/key)==meta["sha256"],key
++    run('python3',str(scripts/'gate.py'),rid,p.name)
++    run('bash',str(scripts/'checkmaps'),p.name)
++    nearby=json.loads(run('python3',str(scripts/'nearby.py'),p.name))
++    a,b=nearby['/scan'],nearby['/local_costmap/costmap']
++    s=inner('environment_readiness_stable')
++    log=(e/'benchmark.log').read_text(errors='replace')
++    errors=[]
++    for m in re.finditer(r'\[ERROR\] \[([^]]+)\]: process has died .*?exit code (-?\d+)',log):
++        assert '['+m[1]+']' in log[:m.start()]
++        errors.append(m[1]+'='+m[2])
++    rc='rcl_shutdown already called' in (e/'control_session.log').read_text()
++    def fmt(v):return 'NA' if v is None else round(v,4)
++    out.writerow([alias,rid,ident['seed'],ident['plan_key'],ident['scene_id'],outer('readiness_final')['status'],
++        fmt(1000*pose['position_error_m']),pose['yaw_error_rad'],fmt((s['checked_ns']-inner('environment_readiness')['checked_ns'])/1e9),
++        s['samples']['scan']['valid'],s['samples']['global_raw']['valid'],fmt(a['nearest_padded']),fmt(b['nearest_padded']),
++        fmt(a['forward_gap']),fmt(b['forward_gap']),nearby['peak_inside'],fmt(outer('attach')['elapsed_s']),gap,','.join(errors) or 'none',rc])
++assert len(seen)==6
+diff --git a/docs/chapter2/v632/build b/docs/chapter2/v632/build
+new file mode 100644
+index 0000000..9565da9
+--- /dev/null
++++ b/docs/chapter2/v632/build
+@@ -0,0 +1,15 @@
++set -eo pipefail
++export CMAKE_BUILD_PARALLEL_LEVEL=2 MAKEFLAGS=-j2
++export ALG=$(git -C source rev-parse HEAD) EXP=$(git -C explorer rev-parse HEAD)
++env|grep -E '^(ALG|EXP|CMAKE_BUILD_PARALLEL_LEVEL|MAKEFLAGS)='
++I=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59
++test "$(docker image inspect autonomous-exploration-benchmark:jazzy-harmonic --format '{{.Id}}')" = "$I"
++docker run --rm --network none --pull=never --user "$(id -u):$(id -g)" -e HOME=/tmp -e CMAKE_BUILD_PARALLEL_LEVEL -e MAKEFLAGS -e ALG -e EXP -v "$PWD/ws:/work" -v "$PWD/deploy:/validation" -v "$PWD/source:/algo:ro" -v "$PWD/explorer:/exp:ro" -w /work "$I" bash -ec '
++source /opt/ros/jazzy/setup.bash
++env | grep -E "^(ALG|EXP|CMAKE_BUILD_PARALLEL_LEVEL|MAKEFLAGS)="
++test "$CMAKE_BUILD_PARALLEL_LEVEL" = 2; test "$MAKEFLAGS" = -j2
++test "$(git -C /algo rev-parse HEAD)" = "$ALG"; test "$(git -C /exp rev-parse HEAD)" = "$EXP"
++set -x
++colcon build --base-paths /exp /algo/src/tag_ch2_path_refinement /algo/src/tag_ch2_ros_adapter --executor sequential --install-base /validation/install --packages-up-to tag_ch2_ros_adapter --cmake-args -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DFRONTIER_EXPLORATION_SOURCE_REVISION_OVERRIDE="$EXP" -DTAG_CH2_BUILD_SOURCE_REVISION_OVERRIDE="$ALG"
++! grep -q -- -DNDEBUG build/*/compile_commands.json || exit 5
++'
+diff --git a/docs/chapter2/v632/checkmaps b/docs/chapter2/v632/checkmaps
+new file mode 100644
+index 0000000..84f883d
+--- /dev/null
++++ b/docs/chapter2/v632/checkmaps
+@@ -0,0 +1,5 @@
++set -eo pipefail
++t=deploy/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_online_decision_node
++test "$(awk 'NR==1{print $1}' "$1.maps")" = "$(sha256sum "$t"|cut -d' ' -f1)"
++grep -E 'lib(tf2|rmw_fastrtps_cpp)\.so' "$1.maps"
++grep -q 'libtf2\.so' "$1.maps"
+diff --git a/docs/chapter2/v632/deployment.sha256 b/docs/chapter2/v632/deployment.sha256
+new file mode 100644
+index 0000000..c885043
+--- /dev/null
++++ b/docs/chapter2/v632/deployment.sha256
+@@ -0,0 +1,5 @@
++a851e1b30434c950aebc02ce7657086a9bc530f99260fcad03549d8a3180a3a6  deploy/install/frontier_exploration_ros2/lib/libfrontier_exploration_ros2_node.so
++121719c145c63a7b73b18c76b45d804f04eed13c9bd84bd2b42a0c770796ab26  deploy/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_online_decision_node
++c30886cba096b29627999e016ac96121f9540cd07a2dff00e26581bc3ae48fd7  deploy/install/frontier_exploration_ros2/lib/libfrontier_exploration_ros2_core.so
++2022bf61505e9772e75a420dfe265a311fe23d03019f1cf4a91fad2872ad2855  deploy/install/frontier_exploration_ros2/lib/frontier_exploration_ros2/frontier_explorer
++2a2bbae9b4f417388677a377a9be1f4c0985ba3341c57c9579a6dbf12beb012e  deploy/deployment_manifest.json
+diff --git a/docs/chapter2/v632/desk.py b/docs/chapter2/v632/desk.py
+new file mode 100644
+index 0000000..f239cdf
+--- /dev/null
++++ b/docs/chapter2/v632/desk.py
+@@ -0,0 +1,47 @@
++"""Static cross-check only. Use PYTHONPATH=source from the evidence root."""
++import json, math, hashlib
++import xml.etree.ElementTree as ET
++from pathlib import Path
++from scripts.e2.verify_bookstore_spawn_clearance import wall_triangles,pose,mesh_box
++from scripts.e2.multistart_contract import WORLD_ROOT
++world=WORLD_ROOT/'bookstore/bookstore.world'
++origin=pose(ET.parse(world).find(".//model[@name='DeskB_01_002']/pose").text)
++p,=Path('runs').glob('B1J_*/episode/gazebo_initial_entity_pose.json')
++r=json.loads(p.read_bytes())
++x,y,z=r['position_xyz']
++s,c=math.sin(r['yaw_rad']),math.cos(r['yaw_rad'])
++for path in sorted((world.parent/'models/aws_robomaker_retail_DeskB_01/meshes').glob('*.DAE')):
++    print(path.name,hashlib.sha256(path.read_bytes()).hexdigest(),mesh_box(path,[1]*3))
++    import tempfile
++    ns="{http://www.collada.org/2005/11/COLLADASchema}"
++    tree=ET.parse(path)
++    for poly in tree.iter(ns+"polylist"):
++        stride=max(int(v.attrib["offset"]) for v in poly.findall(ns+"input"))+1
++        data=poly.find(ns+"p").text.split()
++        fan=[]
++        for n in map(int,poly.find(ns+"vcount").text.split()):
++            for i in range(1,n-1): fan.extend(data[:stride]+data[i*stride:(i+2)*stride])
++            data=data[n*stride:]
++        assert not data
++        poly.tag=ns+"triangles"
++        poly.set("count",str(len(fan)//(3*stride)))
++        poly.find(ns+"p").text=" ".join(fan)
++    with tempfile.NamedTemporaryFile() as tmp:
++        tree.write(tmp.name)
++        tris=wall_triangles(tmp.name,origin,[1]*3)
++    for height in [z+0.15]:
++        lines=[]
++        for tri in tris:
++            pts=[]
++            for a,b in zip(tri,tri[1:]+tri[:1]):
++                if min(a[2],b[2])<=height<max(a[2],b[2]):
++                    f=(height-a[2])/(b[2]-a[2])
++                    dx=a[0]+f*(b[0]-a[0])-x
++                    dy=a[1]+f*(b[1]-a[1])-y
++                    pts.append((c*dx+s*dy,c*dy-s*dx))
++            if pts: lines.append(pts)
++        def gap(a,b):
++            dx,dy=b[0]-a[0],b[1]-a[1]
++            t=max(0,min(1,-(a[0]*dx+a[1]*dy)/max(1e-12,dx*dx+dy*dy)))
++            return math.hypot(a[0]+t*dx,a[1]+t*dy)
++        print(len(tris),height,len(lines),min((gap(*line) for line in lines),default=None))
+diff --git a/docs/chapter2/v632/desk.txt b/docs/chapter2/v632/desk.txt
+new file mode 100644
+index 0000000..c367a77
+--- /dev/null
++++ b/docs/chapter2/v632/desk.txt
+@@ -0,0 +1,4 @@
++aws_DeskB_01_collision.DAE 8e57789a7a94e0864960639451853128a46eb9b14c2aa1a8c77d420e8bcab74d ((-0.37543705000000005, 0.37548782999999997), (-2.9960305799999998, 2.9989541600000003), (-2.000000000002e-08, 1.1100065600000002))
++48 0.26338119018107553 24 1.7538610969142794
++aws_DeskB_01_visual.DAE 38774ed4953735e12dfedcbc55f933c9dfdb9c1f1260d94bac45e6c118008579 ((-0.37508976, 0.37508972), (-2.9949633799999997, 2.9949633799999997), (2e-08, 1.10984604))
++440 0.26338119018107553 60 1.7852793258474282
+diff --git a/docs/chapter2/v632/drill b/docs/chapter2/v632/drill
+new file mode 100644
+index 0000000..e60a7b4
+--- /dev/null
++++ b/docs/chapter2/v632/drill
+@@ -0,0 +1,50 @@
++# Isolated real Docker timeout test. Run in a new directory with SOURCE and DRILL_ID set.
++set -eo pipefail
++: "${SOURCE:?}" "${DRILL_ID:?}"
++export PYTHONDONTWRITEBYTECODE=1
++[[ "$DRILL_ID" =~ ^[1-9][0-9]*$ ]]
++evidence="$PWD/timeout_$DRILL_ID"
++container="tag_ch2_timeout_$DRILL_ID"
++test -z "$(docker ps -q)"
++test -z "$(docker ps -aq --filter name=$container)"
++test "$(git -C "$SOURCE" rev-parse HEAD)" = 20fdf19a10792aff3863586f9547315d4221648f
++test ! -e scripts
++test -z "$(find . -mindepth 1 -maxdepth 1 -print -quit)"
++test -z "$(git -C "$SOURCE" status --porcelain)"
++image=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59
++test "$(docker image inspect autonomous-exploration-benchmark:jazzy-harmonic --format '{{.Id}}')" = "$image"
++wrapper=$SOURCE/scripts/e2/run_ch2_formal_bookstore.sh
++# Use unchanged production blocks for Docker timeout, attach and failure cleanup.
++sed -n '/^docker() {/p; /^cleanup_owned() {/,/^}/p' "$wrapper" >"$evidence.functions"
++sed -n '/^trap .*INTERRUPTED/,/^if \[\[ "$mode" == --readiness-only \]\]; then/{ /^if \[\[ "$mode" == --readiness-only \]\]; then/!p; }' "$wrapper" >"$evidence.supervision"
++grep -q 'cleanup_owned "\$phase"' "$evidence.supervision"
++test "$(grep -c 'formal_attach.py' "$evidence.supervision")" = 1
++mkdir -p scripts/e2
++# The only supervisor difference is the test deadline.
++sed 's/^ATTACH_SECONDS = 2100$/ATTACH_SECONDS = 3/' "$SOURCE/scripts/e2/formal_attach.py" >scripts/e2/formal_attach.py
++grep -qx 'ATTACH_SECONDS = 3' scripts/e2/formal_attach.py
++source "$evidence.functions"
++python3 "$SOURCE/scripts/c4/check_and_reserve_run_identity.py" --run-id "$DRILL_ID" --episode-id "V632_TIMEOUT_$DRILL_ID" --output "$evidence" >"$evidence.identity.json"
++container_id=$(docker create --name "$container" --network none --runtime runc --shm-size 1g --entrypoint /bin/sh "$image" -c 'trap "exit 0" TERM; echo DRILL_ONLY; while :; do sleep 1; done')
++inspect_rc=0
++docker inspect "$container_id" >"$evidence.container_prestart_state.json"
++source "$evidence.supervision"
++test "$run_rc" = 78
++test "$remove_rc" = 0
++test "$absent_verified" = true
++test -s "$evidence.blocked"
++grep -Fxq "$container_id" "$evidence.stop.log"
++! grep -q stop_exit= "$evidence.blocked" || exit 1
++python3 - "$evidence" "$container_id" <<'PY'
++import json,sys
++p,cid=sys.argv[1:]
++read=lambda k:json.load(open(p+'.'+k+'.json'))
++a=read('attach')
++assert a['reason']=='TIMEOUT' and 3<=a['elapsed_s']<10 and a['container_id']==cid
++b=read('before_stop')[0]; e=read('container_state')[0]
++assert b['Id']==e['Id']==cid and b['State']['Running'] and e['State']['Status']=='exited'
++assert e['Config']['Entrypoint']==['/bin/sh'] and e['HostConfig']['NetworkMode']=='none'
++assert open(p+'.container.log').read().strip()=='DRILL_ONLY'
++print(a)
++PY
++cat "$evidence.cleanup.txt" "$evidence.blocked"
+diff --git a/docs/chapter2/v632/evidence.tsv b/docs/chapter2/v632/evidence.tsv
+new file mode 100644
+index 0000000..cc5ed48
+--- /dev/null
++++ b/docs/chapter2/v632/evidence.tsv
+@@ -0,0 +1,55 @@
++file	bytes	sha256
++B0J_87014.maps	1861	0413413058d350cbf32ef144a4000639ac28c2f359e800d238c10141f6947235
++B0J_87014.probe.json	60889	7e038a5876364281f95c2289962dabeacdee802455c59c4f4ffef4d323047ad1
++B1J_87015.maps	2267	b4ec326c5be2adbab677683a9addc832b68c98e30e41f02918a4c8ffce3f8514
++B1J_87015.probe.json	60504	17723275318a5de5fcbeb23c7e24c71f5ec29b8ff64c6320bae1f0bce5784779
++B2J_87016.maps	2267	0764aa14e45dc7e7320f3b3e711d1643c7b7c5310bda3ad94199c45be04d88bc
++B2J_87016.probe.json	61316	b1f42055cd67643510c52101d2e614a4638f3b601d947c3d40f61ba662843df3
++C0J_87017.maps	2267	9139d749cc54a1915dfbf35ef94b586b3930663794c315730c017850b5577e50
++C0J_87017.probe.json	60705	aab73a3797fbc2b0b6fbfc184ba2075cb0e808fc49564ed42406713146e1fb72
++C1J_87018.maps	2267	486a1bd23ebd3b0ab413b56bf2bd3a989d3af69f390393d9707fae6fcd7db957
++C1J_87018.probe.json	60661	41648f328bcd042db4985cc736f82a438f2a804ea410edfb94f8b505d042b7f1
++C2J_87019.maps	2267	b0ecf6c3213e84f7668315c66c3433a6e43cc2398437b92e29bb936c903407da
++C2J_87019.probe.json	60227	a045397491aab0cf63f530d274a07cee72a930001e290ef1f478983d64c6c3ae
++build.log	7014	257985d74a5d4622822ccc3575f309cbd07ac25b190f54a27f8233ad6531fa91
++environment.log	2835	91958964c612b317f23871400ad88c19e77e36f89842518d48ead9fa7dedcafc
++key.sha256	3490	c96a1ea6101fb7d551ba9b25082bb2ed7ab87768592372e42ca7e6e9e12675d1
++runs/B0J_87014/episode/benchmark.log	56763	13e6e1e543552e5f0567188f27de8cb7855f9086b83eef08b0279e8fa2f1b285
++runs/B0J_87014/episode/environment_readiness.json	1278	c48f55f7c9e08f9682c2a18a411e9176487e9bed7e6ca1df6a9a02abc31713f9
++runs/B0J_87014/episode/environment_readiness_stable.json	1284	dcfe5adf5e6554c97f3c16a40ea0f56bfae58a8792d9fea30ec2e6c190595961
++runs/B0J_87014/episode/gazebo_initial_entity_pose.json	1600	d2b806414fea31db9ce1d4cc47d47575c572ae43df6b661c6bf677fd1b76c515
++runs/B0J_87014/episode/prestart_parameter_readback.json	22194	0c631db48cd24c5e9b688c4c71c443f1b9166850a1bf4b252aa160e9a08726a1
++runs/B0J_87014.readiness_final.json	1856	8a0c25760fb6f7571a849c170e317c8d17080eeacd1915267129050db2f0ac57
++runs/B1J_87015/episode/benchmark.log	55211	9f77a1806ee43b0927347466c16a2ee620a08594092fd63104c56e808a062535
++runs/B1J_87015/episode/environment_readiness.json	1278	474c614ffa4749d26bef4aff2ddd2b652338448eefb05fe8c93b7a4a48d68744
++runs/B1J_87015/episode/environment_readiness_stable.json	1284	5d616abb328520a793136c1acaefa6c426e150e4f0694b8056a3e58cb69f500a
++runs/B1J_87015/episode/gazebo_initial_entity_pose.json	1639	3c76c864ea31856e5b686cff9534e956bd47c8341fdf550575cfc4fe1bfdcf43
++runs/B1J_87015/episode/prestart_parameter_readback.json	22194	eadbcb3ed6f9957098c70214278670ea2f3aa4fb9c388747da60f7e90c141626
++runs/B1J_87015.readiness_final.json	1856	8a0c25760fb6f7571a849c170e317c8d17080eeacd1915267129050db2f0ac57
++runs/B2J_87016/episode/benchmark.log	55020	7df371363ec15503562082bd527bbd105bae1e19989219fc97a01c245fd68b1e
++runs/B2J_87016/episode/environment_readiness.json	1279	d1ad83292d4a455679ce3cc767f54409dcf3f9e9ae6f53e289d46b5bffd28b5f
++runs/B2J_87016/episode/environment_readiness_stable.json	1285	c48ace43e12d3ebc702abb140f5a8f347e24d084130c697255725fa46f50571e
++runs/B2J_87016/episode/gazebo_initial_entity_pose.json	1649	03f5718a68d0841318eda6cef9c17960618d25a7404506499ff16dd675730357
++runs/B2J_87016/episode/prestart_parameter_readback.json	22194	348bd088b72328c451acd1f3d6ffaa55c850102c27cf77edd4befb94520b5e4a
++runs/B2J_87016.readiness_final.json	1856	8a0c25760fb6f7571a849c170e317c8d17080eeacd1915267129050db2f0ac57
++runs/C0J_87017/episode/benchmark.log	53009	80b0ce5c246699843d6c548ab3b2653826e55bbe7629f94d1facddbb5cd6060c
++runs/C0J_87017/episode/environment_readiness.json	1277	c261863334a01946a25a4eb2b5c45f7a711187907cccaf715fd3d6f783728e6c
++runs/C0J_87017/episode/environment_readiness_stable.json	1284	a555d512cf85ccf55755e5caba53a0dbf5038271426a4e45b34161effc2bb619
++runs/C0J_87017/episode/gazebo_initial_entity_pose.json	1613	a8592ea2c78560c41b0d757a513077cfc5ca90c21fbda7b7d53f700299506f92
++runs/C0J_87017/episode/prestart_parameter_readback.json	22221	e85848830e705631c5eae7e55e94151f636873440f073a4f4a513d71c53f6bc4
++runs/C0J_87017.readiness_final.json	1855	d2e0a79ff66b76fe696fdc7e8132e0edbe59f8673f324cbd367537f50021dacb
++runs/C1J_87018/episode/benchmark.log	53326	7d84cf7ec01a0d16263880b87231d74ffb9ee8539c67ab80c8064205bf380f22
++runs/C1J_87018/episode/environment_readiness.json	1277	f4b0db88102f19108d06b77971c79d1f31be9181ee57a5eee957f3efaa0e762e
++runs/C1J_87018/episode/environment_readiness_stable.json	1284	51df78eb5826e8bcb6ff15d075808fe016f8e210de052bf193bfec9e6c5a9ccf
++runs/C1J_87018/episode/gazebo_initial_entity_pose.json	1627	2d1495dea6775e0789156e687d3c69ba81efc6a157a9e7df823dace0cb3246fc
++runs/C1J_87018/episode/prestart_parameter_readback.json	22221	1cface516290a02a88c5ecf0079cdf61533a97b45ce84b96e849342ecd6899df
++runs/C1J_87018.readiness_final.json	1855	d2e0a79ff66b76fe696fdc7e8132e0edbe59f8673f324cbd367537f50021dacb
++runs/C2J_87019/episode/benchmark.log	53259	f35132441dfad801384c72a5d118b2e93321641b476cfa82b310190842d12b75
++runs/C2J_87019/episode/environment_readiness.json	1277	49c7b65ad9360139a34e90b9dd0b6cc7c978d0e627be4f65cacaec9ce0191a04
++runs/C2J_87019/episode/environment_readiness_stable.json	1284	897808153a1523fa2a934e6753638249e181618362ac66d0bc44385f879bf38f
++runs/C2J_87019/episode/gazebo_initial_entity_pose.json	1621	7657c720a3e8a87a0a70d208e053a05d7e88ec34f02acd02241f14d685b6e6da
++runs/C2J_87019/episode/prestart_parameter_readback.json	22221	a143a1f6121968c64ad3f48610d165818fe1a5e7d67f65854b4c0a3fde441818
++runs/C2J_87019.readiness_final.json	1855	d2e0a79ff66b76fe696fdc7e8132e0edbe59f8673f324cbd367537f50021dacb
++runs.sha256	69892	ed24ac94fb3196621c227dbe1e3d153e1bb91543feaee86158ebbe26da2335fd
++timeout/timeout_87020.attach.json	173	3aec433a8becdfffa9fc9f0625a45ed0e349866bc3b01bf351dbdab74ecb3dc8
++timeout/timeout_87020.stop.log	120	48cf5c6415c1e2a9f4544cff469f546edda53c60e5a07a7dd68cee38f3acb098
+diff --git a/docs/chapter2/v632/gate.py b/docs/chapter2/v632/gate.py
+new file mode 100644
+index 0000000..3e5ee88
+--- /dev/null
++++ b/docs/chapter2/v632/gate.py
+@@ -0,0 +1,45 @@
++from pathlib import Path as P
++import json,sys,hashlib,subprocess
++n=sys.argv[1];p=P('runs')/sys.argv[2];e=p/'episode'
++def j(path):return json.loads(path.read_bytes())
++def get(key):return j(e/(key+'.json'))
++def head(repo):return subprocess.check_output(['git','-C',repo,'rev-parse','HEAD'],text=True).strip()
++m=j(P('deploy/deployment_manifest.json'))
++assert m['algorithm_source_sha']==head('source') and m['explorer_source_sha']==head('explorer')
++for item in m['critical_artifacts']:
++ path=item['path']
++ assert path in get(item['process_role']+'_process_identity')['mapped_project_files']
++ assert hashlib.sha256(P(path.replace('/validation/','deploy/')).read_bytes()).hexdigest()==item['sha256']
++assert any(x.endswith('libfrontier_exploration_ros2_core.so') for x in get('explorer_process_identity')['mapped_project_files'])
++a=get('prestart_start_gate_audit');r=get('prestart_parameter_readback')
++assert a['readback_result_sha256']==hashlib.sha256((e/'prestart_parameter_readback.json').read_bytes()).hexdigest()
++assert a['run_id'].endswith(n) and a['explorer_source_sha']==head('explorer') and r['all_required_parameters_verified']
++assert a['start_attempted_monotonic_ns'] is None and a['start_authorized'] is False
++v={key:{x['name']:x['actual_value'] for x in rows} for key,rows in r['parameter_results'].items()}
++f=v['/frontier_explorer'];t=v['/tag_ch2_online_decision_node']
++assert f['tag_ch2_selection_strategy']==t['tag_ch2_selection_strategy']=='FULL_PLANCOST_DA_DIRECTION_V1'
++assert f['autostart'] is f['tag_ch2_legacy_decision_path_enabled'] is f['tag_ch2_baseline_fallback_enabled'] is False
++assert t['episode_query_budget']==t['full_plancost_episode_query_budget']==450 and t['query_budget']==16 and t['full_plancost_max_decision_requests']==150
++assert get('persistent_lifecycle_gate_summary')['phase_results']=={'INITIAL_WAIT':True,'FINAL_CONFIRMATION':True}
++r,s=[get('environment_readiness'+suffix) for suffix in ('','_stable')]
++assert s['checked_ns']-r['checked_ns']>=10**10
++for w in (r,s):
++ assert w['status']=='PASS' and all(w['transforms'].values()) and all(x==3 for x in w['lifecycle_states'].values())
++ assert len(w['samples'])==5 and all(t['valid'] and 0<=w['clock_last_ns']-t['stamp']<=3000000000 and 0<=w['checked_ns']-t['received']<=3000000000 for t in w['samples'].values())
++print(n,head('source'),head('explorer'),t['tag_ch2_selection_strategy'],t['full_plancost_episode_query_budget'],a['start_attempted_monotonic_ns'],(s['checked_ns']-r['checked_ns'])/1e9)
++assert t['max_candidates']==4 and t['planning_horizon']==3
++for w in r,s:
++ assert w['planner_goal_submission_count']==w['navigate_goal_submission_count']==0
++ assert w['clock_advancing'] and w['navigate_to_pose_ready'] and w['compute_path_to_pose_ready']
++assert get('gazebo_initial_entity_pose')['status']=='PASS'
++assert get('gazebo_initial_entity_pose')['start_alias']==p.name[:2]
++assert j(p.with_suffix('.identity.json'))['entry']['run_id']==int(n)
++assert get('oracle_cleanup_status')['status']=='ORACLE_IDLE_CONFIRMED'
++assert get('oracle_cleanup_status')['active_decision'] is False
++assert get('persistent_lifecycle_gate_summary')['mode']=='persistent'
++assert j(p.with_suffix('.runtime_environment_comparison.json'))['pass']
++log=(e/'benchmark.log').read_text(errors='replace')
++assert 'process has died' not in log.split('signal_handler(SIGINT/SIGTERM)')[0]
++assert m['critical_artifacts'] and len(m['critical_artifacts'])==3
++assert a['run_id']==get('gazebo_initial_entity_pose')['episode_id']
++assert get('gazebo_initial_entity_pose')['algorithm_runtime_sha']==head('source')
+diff --git a/docs/chapter2/v632/headers.txt b/docs/chapter2/v632/headers.txt
+new file mode 100644
+index 0000000..6dad068
+--- /dev/null
++++ b/docs/chapter2/v632/headers.txt
+@@ -0,0 +1,9 @@
++ /opt/ros/jazzy/include/tf2/tf2/LinearMath/Matrix3x3.hpp \
++ /opt/ros/jazzy/include/tf2/tf2/LinearMath/MinMax.hpp \
++ /opt/ros/jazzy/include/tf2/tf2/LinearMath/QuadWord.hpp \
++ /opt/ros/jazzy/include/tf2/tf2/LinearMath/Quaternion.hpp \
++ /opt/ros/jazzy/include/tf2/tf2/LinearMath/Scalar.hpp \
++ /opt/ros/jazzy/include/tf2/tf2/LinearMath/Transform.hpp \
++ /opt/ros/jazzy/include/tf2/tf2/LinearMath/Vector3.hpp \
++ /usr/include/c++/13/bits/std_function.h /usr/include/nlohmann/json.hpp \
++ /usr/include/nlohmann/json.hpp /usr/include/c++/13/functional \
+diff --git a/docs/chapter2/v632/install.sha256 b/docs/chapter2/v632/install.sha256
+new file mode 100644
+index 0000000..41aa3ea
+--- /dev/null
++++ b/docs/chapter2/v632/install.sha256
+@@ -0,0 +1,15 @@
++826802eb136e57de7294ba6ffe6bdd645874384be654732be70987a42757cec9  deploy/install/frontier_exploration_ros2/share/frontier_exploration_ros2/launch/frontier_debug.launch.py
++83edede69cb8a789a19ddb4b1af4d19426700357a8d5911b54f39a26eea6a0f8  deploy/install/frontier_exploration_ros2/share/frontier_exploration_ros2/launch/frontier_explorer.launch.py
++1ef8ffd1bb3bf28c781916b31a0a2f5ba1f61f83987d5a5a34bfbd582a2e79f8  deploy/install/frontier_exploration_ros2/share/frontier_exploration_ros2/config/params.yaml
++c9a86d481629a9f6d6d10d98fe341fd93338113aee569c1a3000194fb8b97ac9  deploy/install/frontier_exploration_ros2/share/frontier_exploration_ros2/config/tag_ch2_full_plancost_da_direction_explorer.yaml
++de09c5a5fd4fd1c65202dec17fae561b7200f6cf1d72c8d4416680a5b792e8dd  deploy/install/frontier_exploration_ros2/share/frontier_exploration_ros2/config/tag_ch2_online_explorer.yaml
++ba4f6a342adf6dafd7fe2f9b1164f37c4342c9ff0c2eefb5306fd3566ccabbd3  deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/launch/tag_ch2_bounded_edge_query.launch.py
++53727974a7370b86ba8054729c83e38cec79a3f8c99a5c0bd7095a83dbf2e29a  deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/launch/tag_ch2_fixed_problem_exporter.launch.py
++8548b9a8010b566eac341285b4bad7574e33c19bf3ae64e17a41d0b30e73c076  deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/launch/tag_ch2_full_plancost_da_direction.launch.py
++73d83f09844a7f0b1aeff01224eb24cfcbf4e1d56abaec882dc300fc853c8af2  deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/launch/tag_ch2_joint_snapshot_validator.launch.py
++036b036b1ec37d5cdcf5d7d8eefab6d1c44c0c4747ea365cd89a6610b9678f11  deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/launch/tag_ch2_online_decision.launch.py
++454201544cc2f7b6992fa9fe7af1049eeef93f8fcf1662982a978a53c2ef7397  deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/launch/tag_ch2_readonly_decision_probe.launch.py
++44743f9a9e41c700c84017e70f9491de8ee13f0e5e38463f12efe5f6e308d6f8  deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/launch/tag_ch2_real_decision_probe.launch.py
++bf300a0c3e100fb25b5cb1d47499711f742a49bd94f6accc8e367cb429aec449  deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/launch/tag_ch2_real_frontier_probe.launch.py
++1fa36499f9c10a4db13be84b921d721120afaaa19962c4d73281bda867a20486  deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/config/tag_ch2_full_plancost_da_direction.yaml
++0a070e56708a84a8a766a87a1c00f0395a6dfee8b958297e7f012df8878265e7  deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/config/tag_ch2_online_decision.yaml
+diff --git a/docs/chapter2/v632/maps b/docs/chapter2/v632/maps
+new file mode 100644
+index 0000000..8b14134
+--- /dev/null
++++ b/docs/chapter2/v632/maps
+@@ -0,0 +1,13 @@
++set -eo pipefail
++for ((i=0;i<100;i++));do
++ for exe in /proc/[0-9]*/exe; do
++  path=$(readlink "$exe" || true)
++  if [[ "$path" == /validation/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_online_decision_node ]];then
++   sha256sum "$exe"
++   awk '$6~/^\/(opt\/ros\/jazzy\/lib\/lib(tf2|rmw)|validation)/ {print $6}' "${exe%exe}maps"|sort -u
++   exit
++  fi
++ done
++ sleep .4
++done
++exit 1
+diff --git a/docs/chapter2/v632/nearby.py b/docs/chapter2/v632/nearby.py
+new file mode 100644
+index 0000000..49a9b2d
+--- /dev/null
++++ b/docs/chapter2/v632/nearby.py
+@@ -0,0 +1,32 @@
++import json,math,sys
++from pathlib import Path
++name=sys.argv[1]
++p=Path('runs')/name
++j=lambda f:json.loads(Path(f).read_text())
++obs=j(name+'.probe.json')
++g=j('B0.geometry.json' if name.startswith('B0') else str(p)+'.geometry.json')
++assert obs['actual_rmw']=='rmw_fastrtps_cpp'
++for k in ['local_costmap','global_costmap']:
++ a=obs[k]
++ assert sorted(json.loads(a['footprint']))==sorted(g['footprint']),a
++ assert a['footprint_padding']==g['padding_m'] and a['resolution']==g['resolution'],a
++pose=j(p/'episode/gazebo_initial_entity_pose.json')
++assert pose['expected_world_pose']==g['starts'][pose['start_name']]['pose']
++assert pose['world_sha256']==g['world_sha256']
++result=dict(name=name,xyz=pose['position_xyz'],error=pose['position_error_m'],actual_rmw=obs['actual_rmw'])
++for k in ['/scan','/local_costmap/costmap']:
++ m=obs[k];dx,dy,_=m['translation'];x,y,z,w=m['rotation']
++ def xy(a,b):return (dx+(1-2*(y*y+z*z))*a+2*(x*y-z*w)*b,dy+2*(x*y+z*w)*a+(1-2*(x*x+z*z))*b)
++ if k=='/scan':
++  pts=[xy(d*math.cos(m['angle_min']+i*m['step']),d*math.sin(m['angle_min']+i*m['step'])) for i,d in enumerate(m['ranges']) if d is not None]
++ else:
++  def cell(i):
++   r,c=divmod(i,m['width'])
++   return xy(m['origin'][0]+(c+.5)*m['resolution'],m['origin'][1]+(r+.5)*m['resolution'])
++  pts=[cell(i) for i,v in enumerate(m['cells']) if v==100]
++  inside=[v for i,v in enumerate(m['cells']) if (lambda a,b:abs(a)<=.23 and abs(b)<=.20)(*cell(i))]
++  assert inside and min(inside)>=0 and max(inside)<99,(min(inside),max(inside))
++  result['peak_inside']=max(inside)
++ assert pts
++ result[k]=dict(count=len(pts),nearest_center=min(math.hypot(a,b) for a,b in pts),nearest_padded=min(math.hypot(max(0,abs(a)-.23),max(0,abs(b)-.20)) for a,b in pts),forward_gap=min((a-.23 for a,b in pts if a>0 and abs(b)<=.20),default=None))
++print(json.dumps(result))
+diff --git a/docs/chapter2/v632/probe.py b/docs/chapter2/v632/probe.py
+new file mode 100644
+index 0000000..233ff42
+--- /dev/null
++++ b/docs/chapter2/v632/probe.py
+@@ -0,0 +1,42 @@
++import math,json,rclpy,time,os
++from rclpy.utilities import get_rmw_implementation_identifier
++from rcl_interfaces.srv import GetParameters
++from sensor_msgs.msg import LaserScan
++from rclpy.qos import qos_profile_sensor_data
++from tf2_ros import Buffer,TransformListener
++from rclpy.time import Time
++from nav_msgs.msg import OccupancyGrid
++rclpy.init()
++node=rclpy.create_node('v632_read_only')
++buf=Buffer(); listener=TransformListener(buf,node)
++hits={}
++for key,t in [('/scan',LaserScan),('/local_costmap/costmap',OccupancyGrid)]:
++ node.create_subscription(t,key,lambda msg,k=key:hits.update({k:msg}),qos_profile_sensor_data)
++out=dict(actual_rmw=get_rmw_implementation_identifier(),configured_rmw=os.getenv('RMW_IMPLEMENTATION'),uid=os.getuid())
++for area in ('local_costmap','global_costmap'):
++ c=node.create_client(GetParameters,f'/{area}/{area}/get_parameters')
++ assert c.wait_for_service(timeout_sec=30)
++ names=['footprint','footprint_padding','resolution','robot_base_frame']
++ f=c.call_async(GetParameters.Request(names=names))
++ rclpy.spin_until_future_complete(node,f,timeout_sec=5)
++ out[area]={k:(v.string_value if v.type==4 else v.double_value) for k,v in zip(names,f.result().values)}
++base=out['local_costmap']['robot_base_frame']
++end=time.monotonic()+35
++while time.monotonic()<end:
++ rclpy.spin_once(node,timeout_sec=.2)
++ if len(hits)==2 and all(buf.can_transform(base,m.header.frame_id,Time()) for m in hits.values()):break
++for k,m in hits.items():
++ tr=buf.lookup_transform(base,m.header.frame_id,Time()).transform
++ v=tr.translation;q=tr.rotation
++ x,y,z,w=q.x,q.y,q.z,q.w
++ def xy(a,b):return [v.x+(1-2*(y*y+z*z))*a+2*(x*y-z*w)*b,v.y+2*(x*y+z*w)*a+(1-2*(x*x+z*z))*b]
++ data=dict(frame=m.header.frame_id,translation=[v.x,v.y,v.z],rotation=[x,y,z,w],stamp=[m.header.stamp.sec,m.header.stamp.nanosec])
++ if k=='/scan':
++  data.update(angle_min=m.angle_min,step=m.angle_increment,ranges=[d if math.isfinite(d) and m.range_min<=d<=m.range_max else None for d in m.ranges])
++ else:
++  a=m.info; o=a.origin.position
++  assert abs(a.origin.orientation.w)>0.9999
++  data.update(width=a.width,resolution=a.resolution,origin=[o.x,o.y],cells=list(m.data))
++ out[k]=data
++print(json.dumps(out),flush=True)
++node.destroy_node();rclpy.shutdown()
+diff --git a/docs/chapter2/v632/results.tsv b/docs/chapter2/v632/results.tsv
+new file mode 100644
+index 0000000..57fa9ab
+--- /dev/null
++++ b/docs/chapter2/v632/results.tsv
+@@ -0,0 +1,7 @@
++alias	id	seed	plan_key	scene	status	pose_mm	yaw_rad	stable_s	scan_valid	global_raw_valid	scan_gap_m	lethal_center_gap_m	scan_forward_gap_m	lethal_forward_gap_m	inside_peak	elapsed_s	after_confirm_s	shutdown_exits	control_shutdown_error
++B0	87014	63214	0491306c03c3e9b942c14a06d5ca812f1d2ceff4c556979372071e7f3f6db7ef	bookstore	READY_NO_START	3.3818	3.992988206746872e-08	13.5867	713	28014	0.6539	0.6266	8.5738	NA	0	65.4422	NA	parameter_bridge-3=-6,rviz2-1=-11	True
++B1	87015	63215	3607f30ae3695190bcfab532927933484f2091a368de10cdbc3e1a2592f39d2c	bookstore	READY_NO_START	3.3818	4.706562517498014e-08	13.1472	687	65886	1.1995	1.1851	1.3959	1.3952	0	66.29	22.737	rviz2-1=-11	True
++B2	87016	63216	f4306fa26db79885bf4637f0a1cfc381bc5ceb98fcbdb6f297d3e024f61e5735	bookstore	READY_NO_START	3.3817	5.171927660446718e-08	14.8455	717	65199	0.554	0.5593	5.8887	NA	0	74.5902	22.713	rviz2-1=-11	True
++C0	87017	63217	5116d443f2b19485831959f82f36860b50cbba007313f555225d1c1f65f7ce90	corridor	READY_NO_START	0.0663	5.919004356754569e-11	12.0144	675	30488	0.5795	0.5942	NA	NA	0	60.2797	22.439	rviz2-1=-11	True
++C1	87018	63218	cd3e3f7ecc16e3ac649d19474eec7c5c340259bffa73e63ab31d62b2f682a591	corridor	READY_NO_START	0.0663	5.912070832891914e-11	11.9914	675	32136	0.5759	0.5942	NA	NA	0	57.2268	22.461	parameter_bridge-3=-6,rviz2-1=-11	True
++C2	87019	63219	a412e754fb624aa32013a4bc3026389a6d2e5168b3e4e1617e4f2317918fe5eb	corridor	READY_NO_START	0.0663	5.919001348427162e-11	12.7709	720	73236	1.7154	1.725	8.6998	NA	0	54.9243	22.469	rviz2-1=-11	True
+diff --git a/docs/chapter2/v632/timeout.txt b/docs/chapter2/v632/timeout.txt
+new file mode 100644
+index 0000000..ebbe8c4
+--- /dev/null
++++ b/docs/chapter2/v632/timeout.txt
+@@ -0,0 +1,5 @@
++{'container_id': 'f588c40973e7d99833e2d5e3a07040d29a40067e33524fb3d267a3d319488049', 'reason': 'TIMEOUT', 'limit_s': 3, 'elapsed_s': 3.0077548639965244, 'client_exit': None}
++run_exit=78 remove_exit=0 absent_exit=1
++id=f588c40973e7d99833e2d5e3a07040d29a40067e33524fb3d267a3d319488049 phase=finished inspect_exit=0 absent_verified=true
++HOLD id=f588c40973e7d99833e2d5e3a07040d29a40067e33524fb3d267a3d319488049 run_exit=78 Start=UNKNOWN Action=UNKNOWN Oracle=UNKNOWN
++HOLD inspect=0 remove=0 absent_rc=1 verified=true run=78
+diff --git a/docs/chapter2/v632/verify b/docs/chapter2/v632/verify
+new file mode 100644
+index 0000000..040b082
+--- /dev/null
++++ b/docs/chapter2/v632/verify
+@@ -0,0 +1,28 @@
++set -eo pipefail
++cd "${D:?}"
++I=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59
++a=$(git -C source rev-parse HEAD)
++x=$(git -C explorer rev-parse HEAD)
++f=deploy/install/frontier_exploration_ros2/lib
++l=$f/libfrontier_exploration_ros2_node.so
++t=deploy/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_online_decision_node
++grep -aFq "$a" "$t"; grep -aFq "$x" "$l"
++python3 source/scripts/e1/create_deployment_manifest.py --algorithm-sha "$a" --explorer-sha "$x" --explorer-executable "$f/frontier_exploration_ros2/frontier_explorer" --explorer-library "$l" --tag-ch2-executable "$t" --install-root deploy/install --runtime-install-root /validation/install --output deploy/deployment_manifest.json
++test "$(docker image inspect autonomous-exploration-benchmark:jazzy-harmonic --format '{{.Id}}')" = "$I"
++id; xdpyinfo >/dev/null; echo HOST_DISPLAY_PASS
++test -S /tmp/.X11-unix/X0
++docker run --rm --runtime runc --network bridge --shm-size 1g -v "$PWD/deploy:/validation:ro" -v "$PWD/runs:/evidence_parent:rw" -v /tmp/.X11-unix:/tmp/.X11-unix:rw -v "$XAUTHORITY:/tmp/c1_xauth:ro" -e DISPLAY=:0 -e XAUTHORITY=/tmp/c1_xauth -e LIBGL_ALWAYS_SOFTWARE=0 -e QT_X11_NO_MITSHM=1 -e NVIDIA_DRIVER_CAPABILITIES=all -e ROS_DOMAIN_ID=223 -e ROS_LOCALHOST_ONLY=0 "$I" bash -ec '
++source /opt/ros/jazzy/setup.bash; source /opt/benchmark_ws/install/setup.bash; source /validation/install/setup.bash
++id; touch /evidence_parent/write_probe; chown 1000:1000 /evidence_parent/write_probe
++glxinfo -B
++ros2 pkg prefix bme_ros2_navigation
++for p in frontier_exploration_ros2 tag_ch2_ros_adapter;do prefix=$(ros2 pkg prefix "$p"); echo "$prefix"; test "$prefix" = /validation/install/$p; done
++python3 -c "from rclpy.utilities import get_rmw_implementation_identifier as get; print(get())"
++sha256sum /opt/benchmark_ws/simulation/worlds/{bookstore/bookstore,corridor/corridor}.world
++'
++test -w runs/write_probe
++sha256sum ../autonomous-exploration-demo-benchmark/simulation/worlds/{bookstore/bookstore,corridor/corridor}.world
++grep -aFq 'TAG_CH2_BLOCK_RELEASE' "$f/libfrontier_exploration_ros2_core.so"
++grep -aFq 'ALL_ENDPOINTS_BLOCKED' "$f/libfrontier_exploration_ros2_core.so"
++sha256sum "$l" "$t" "$f/libfrontier_exploration_ros2_core.so" "$f/frontier_exploration_ros2/frontier_explorer" deploy/deployment_manifest.json >deployment.sha256
++cmp source/src/tag_ch2_ros_adapter/launch/tag_ch2_online_decision.launch.py deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/launch/tag_ch2_online_decision.launch.py
+diff --git "a/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\210\233\346\226\260\347\202\271\344\270\216\346\241\206\346\236\266_\344\270\212\344\270\200\350\275\256\347\255\224\345\244\215\345\205\250\346\226\207\347\225\231\345\255\230.md" "b/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\210\233\346\226\260\347\202\271\344\270\216\346\241\206\346\236\266_\344\270\212\344\270\200\350\275\256\347\255\224\345\244\215\345\205\250\346\226\207\347\225\231\345\255\230.md"
+index 0feea05..e0e9511 100644
+--- "a/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\210\233\346\226\260\347\202\271\344\270\216\346\241\206\346\236\266_\344\270\212\344\270\200\350\275\256\347\255\224\345\244\215\345\205\250\346\226\207\347\225\231\345\255\230.md"
++++ "b/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\210\233\346\226\260\347\202\271\344\270\216\346\241\206\346\236\266_\344\270\212\344\270\200\350\275\256\347\255\224\345\244\215\345\205\250\346\226\207\347\225\231\345\255\230.md"
+@@ -1,5 +1,11 @@
+ # 第二章 基于自适应视距与多因素联合决策的前沿探索方法
+ 
++## V6.32 · 双仓冻结与六起点无 Start 验收（正式 0/60）
++
++Algorithm 20fdf19、Explorer 7ac8e64，六点 READY_NO_START，Start 和 Action 均为 0。本轮新增工程证据，没有新增算法创新。六点均加载 FULL_PLANCOST_DA_DIRECTION_V1，实测 M=4、K=3、预算 16/450/150，旧路径及基线回退关闭。tf2 实际映射，nlohmann_json 由编译依赖核查。没有执行规划或选点，不能据此主张路径效率、成功率或优于其他方法。
++
++见仓内 docs/chapter2/V6.32.md 和 v632/results.tsv。完整原件按要求只留本机 ~/TAG_CH2_V632，远程原件回读 NOT_RUN。以下按版本保留历史记录。
++
+ ## V6.31 · 新 B1 与离线调度（正式 0/60）
+ 
+ 本轮只调整实验起点和离线排程，不改变完整有向规划代价矩阵、最大可行视距或首目标评价。B1 在正式采样前因近障问题沿原朝向反向平移 0.30 m，保持高度和航向角。以静态净空作为选择依据，未依据算法表现选择起点。Bookstore 连通域仍为 39,522 格，调度演练不计入实验。
+diff --git "a/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\215\225\345\261\200\346\216\242\347\264\242\346\240\207\345\207\206\346\265\201\347\250\213_60\345\261\200\345\217\202\350\200\203.md" "b/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\215\225\345\261\200\346\216\242\347\264\242\346\240\207\345\207\206\346\265\201\347\250\213_60\345\261\200\345\217\202\350\200\203.md"
+index 2ba07d1..cbe494e 100644
+--- "a/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\215\225\345\261\200\346\216\242\347\264\242\346\240\207\345\207\206\346\265\201\347\250\213_60\345\261\200\345\217\202\350\200\203.md"
++++ "b/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\215\225\345\261\200\346\216\242\347\264\242\346\240\207\345\207\206\346\265\201\347\250\213_60\345\261\200\345\217\202\350\200\203.md"
+@@ -1,5 +1,11 @@
+ # 第二章单局探索标准流程 · 60 局参考
+ 
++## V6.32 · 双仓冻结与六起点无 Start 验收（正式 0/60）
++
++Algorithm 20fdf19、Explorer 7ac8e64，六点 READY_NO_START，Start 和 Action 均为 0。新部署六点无 Start 均已通过。常规单局仍在本局独立完成全部门禁，无需默认另启动一次仿真。本次清理确认后静置至少 20 秒，到下次容器创建实测 22.44–22.74 秒。六次 RViz -11、两次参数桥 -6 均在关闭信号后，控制会话也有重复 shutdown。核对日志时区分退出阶段与运行中故障。独立超时夹具缩短到 3 秒，生产仍为 2100 秒。遇到 .blocked 或非零退出立即停批，容器删除不解除 HOLD。检查 stop.log 时允许 Docker --time 弃用提示，必须核对完整 ID、实际状态及删除回查。
++
++见仓内 docs/chapter2/V6.32.md 和 v632/results.tsv。完整原件按要求只留本机 ~/TAG_CH2_V632，远程原件回读 NOT_RUN。以下按版本保留历史记录。
++
+ ## V6.31 · 新 B1 与离线调度（正式 0/60）
+ 
+ 当前 B1 即 S1，采用新坐标 (−4.691199323635215, 5.671028977989564)，原 yaw 不变。wrapper 生成 geometry.json 旁证。V6.32 核对实际生成位姿、TF、占据图与代价图。前向直行检查仅用于静态筛选，不发运动指令。
+diff --git "a/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\256\236\351\252\214\350\257\246\347\273\206\350\256\276\350\256\241\344\270\216\344\273\273\345\212\241\345\217\260\350\264\246.md" "b/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\256\236\351\252\214\350\257\246\347\273\206\350\256\276\350\256\241\344\270\216\344\273\273\345\212\241\345\217\260\350\264\246.md"
+index b5769d9..bc00167 100644
+--- "a/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\256\236\351\252\214\350\257\246\347\273\206\350\256\276\350\256\241\344\270\216\344\273\273\345\212\241\345\217\260\350\264\246.md"
++++ "b/docs/chapter2/\347\254\254\344\272\214\347\253\240\345\256\236\351\252\214\350\257\246\347\273\206\350\256\276\350\256\241\344\270\216\344\273\273\345\212\241\345\217\260\350\264\246.md"
+@@ -1,5 +1,11 @@
+ # 第二章实验详细设计与任务台账
+ 
++## V6.32 · 双仓冻结与六起点无 Start 验收（正式 0/60）
++
++Algorithm 20fdf19、Explorer 7ac8e64，六点 READY_NO_START，Start 和 Action 均为 0。87014–87019 依次为 B0/B1/B2/C0/C1/C2，工程种子 63214–63219，均使用 J 和重复号 1。各点只做就绪，均不占正式槽位。稳定复查间隔 11.99–14.85 秒。新 B1 位置误差 3.38 mm，保守净距 0.433 m。六点局部图加垫车体内栅格中心最大值均 0。另有 87020 独立 Docker 超时夹具，无 ROS。七个编号均不可重用。V6.33 经授权后再观察起步、返航、真实指标和清理。正式 60 槽仍需冻结及真实执行适配。
++
++见仓内 docs/chapter2/V6.32.md 和 v632/results.tsv。完整原件按要求只留本机 ~/TAG_CH2_V632，远程原件回读 NOT_RUN。以下按版本保留历史记录。
++
+ ## V6.31 · 新 B1 与离线调度（正式 0/60）
+ 
+ 当前 B1 使用 S1 新位置 (−4.691199323635215, 5.671028977989564, 0.11)，yaw = −2.653717756491 rad。净余量 0.433 m，前向 0.30 m 静态检查通过，旧位置只供历史复算。Bookstore 三点共用起点文件，三者的计划键均需重算。六点仍待新版真实就绪与位姿验证。旧检查点的 B1 风险记录仅描述旧位置。
+diff --git "a/docs/chapter2/\347\254\254\344\272\214\347\253\240\351\241\271\347\233\256\344\272\244\346\216\245_\345\256\241\351\230\205\344\270\216\346\211\247\350\241\214\345\205\261\347\224\250.md" "b/docs/chapter2/\347\254\254\344\272\214\347\253\240\351\241\271\347\233\256\344\272\244\346\216\245_\345\256\241\351\230\205\344\270\216\346\211\247\350\241\214\345\205\261\347\224\250.md"
+index dabc472..fc02dff 100644
+--- "a/docs/chapter2/\347\254\254\344\272\214\347\253\240\351\241\271\347\233\256\344\272\244\346\216\245_\345\256\241\351\230\205\344\270\216\346\211\247\350\241\214\345\205\261\347\224\250.md"
++++ "b/docs/chapter2/\347\254\254\344\272\214\347\253\240\351\241\271\347\233\256\344\272\244\346\216\245_\345\256\241\351\230\205\344\270\216\346\211\247\350\241\214\345\205\261\347\224\250.md"
+@@ -1,5 +1,11 @@
+ # 第二章项目交接｜审阅与执行共用
+ 
++## V6.32 · 双仓冻结与六起点无 Start 验收（正式 0/60）
++
++Algorithm 20fdf19、Explorer 7ac8e64，六点 READY_NO_START，Start 和 Action 均为 0。本轮冻结部署在 ~/TAG_CH2_V632/deploy，源码副本为同目录 source、explorer。复用时校验 deployment.sha256、install.sha256 和双仓运行身份。当前分支 feature/ch2-v6-clean-rolling-exploration，文档提交另查 Git HEAD。Explorer 无改动。五份未跟踪审计草稿保留。87020 是独立无 ROS 超时演练，预期 HOLD，不可作为正式槽位或恢复依据。六次关闭均有 RViz -11 与控制会话重复 shutdown，B0、C1 另有参数桥 -6。复核清理证据后再判断影响。下一步待授权 V6.33，未启动探索，调度器仍仅离线。
++
++见仓内 docs/chapter2/V6.32.md 和 v632/results.tsv。完整原件按要求只留本机 ~/TAG_CH2_V632，远程原件回读 NOT_RUN。以下按版本保留历史记录。
++
+ ## V6.31 · 新 B1 与离线调度（正式 0/60）
+ 
+ 续接位置为 V6.32 前。Algorithm 基线 e80a9a8 上完成 B1 后移 0.30 m 和 V6.31 离线排程，Explorer 保持 7ac8e64。双仓 feature/ch2-v6-clean-rolling-exploration，检查实际 HEAD 与 GitHub 后重新冻结部署。保留五份历史审计草稿。新 B1 通过离线几何与生成检查。不要复用旧 Bookstore 配置摘要、计划键或部署。

@@ -1,0 +1,5 @@
+set -eo pipefail
+t=deploy/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_online_decision_node
+test "$(awk 'NR==1{print $1}' "$1.maps")" = "$(sha256sum "$t"|cut -d' ' -f1)"
+grep -E 'lib(tf2|rmw_fastrtps_cpp)\.so' "$1.maps"
+grep -q 'libtf2\.so' "$1.maps"

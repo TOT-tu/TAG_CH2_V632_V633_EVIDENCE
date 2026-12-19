@@ -1,0 +1,45 @@
+trap 'printf "%s\n" INTERRUPTED >"$evidence.interrupt"' INT TERM HUP
+python3 scripts/e2/formal_attach.py "$container_id" "$evidence" &
+monitor=$!
+run_rc=0
+wait "$monitor" || run_rc=$?
+if [[ -f "$evidence.interrupt" ]]; then
+  trap '' INT TERM HUP
+  wait "$monitor" 2>/dev/null || true
+  run_rc=78
+fi
+if [[ "$run_rc" != 0 ]]; then
+  printf 'HOLD id=%s run_exit=%s Start=UNKNOWN Action=UNKNOWN Oracle=UNKNOWN\n' "$container_id" "$run_rc" >"$evidence.blocked"
+  # An attached client exiting does not imply that its container exited.
+  if docker inspect "$container_id" >"$evidence.before_stop.json" &&
+    python3 - "$evidence.before_stop.json" "$container_id" "$container" <<'PYRUNNING'
+import json, sys
+with open(sys.argv[1]) as stream:
+    record, = json.load(stream)
+if not (record["Id"] == sys.argv[2] and record["Name"] == "/" + sys.argv[3]
+        and record["State"]["Running"] is True and record["State"]["Status"] == "running"):
+    raise SystemExit(78)
+PYRUNNING
+  then
+    docker stop --time 20 "$container_id" >"$evidence.stop.log" 2>&1 || echo "stop_exit=$?" >>"$evidence.blocked"
+  fi
+fi
+phase=finished
+docker inspect "$container_id" >"$evidence.container_state.json" || inspect_rc=$?
+if [[ "$inspect_rc" == 0 ]]; then
+  python3 - "$evidence.container_state.json" "$container_id" "$container" <<'PYEND' || inspect_rc=$?
+import json, sys
+with open(sys.argv[1]) as stream:
+    record, = json.load(stream)
+if (record["Id"] != sys.argv[2] or record["Name"] != "/" + sys.argv[3]
+        or record["State"]["Running"] is not False or record["State"]["Status"] != "exited"):
+    raise SystemExit(78)
+PYEND
+  [[ "$inspect_rc" == 0 ]] || phase=conflict
+fi
+cleanup_owned "$phase" "$evidence.container_remove.log"
+trap - INT TERM HUP
+if [[ -f "$evidence.interrupt" ]]; then run_rc=78; fi
+if [[ "$inspect_rc" != 0 || "$remove_rc" != 0 || "$absent_rc" != 1 || "$absent_verified" != true || "$run_rc" != 0 ]]; then
+  printf 'HOLD inspect=%s remove=%s absent_rc=%s verified=%s run=%s\n' "$inspect_rc" "$remove_rc" "$absent_rc" "$absent_verified" "$run_rc" >>"$evidence.blocked"
+fi

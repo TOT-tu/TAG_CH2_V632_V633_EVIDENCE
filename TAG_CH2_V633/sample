@@ -1,0 +1,5 @@
+set -eo pipefail
+id=$(python3 -c 'import json;print(json.load(open("runs/B2O_87023.container_prestart_state.json"))[0]["Id"])')
+timeout 45 docker exec -i "$id" bash -ec 'set +u;source /opt/ros/jazzy/setup.bash;source /opt/benchmark_ws/install/setup.bash;source /validation/install/setup.bash; python3 -' <sample.py >"$1.jsonl.gz" 2>"$1.err"
+gzip -dc "$1.jsonl.gz"|python3 -c 'import sys,json
+for l in sys.stdin:print({k:x["stamp"] for k,x in json.loads(l).items()})'

@@ -1,0 +1,19 @@
+test "$run_rc" = 78
+test "$remove_rc" = 0
+test "$absent_verified" = true
+test -s "$evidence.blocked"
+grep -Fxq "$container_id" "$evidence.stop.log"
+! grep -q stop_exit= "$evidence.blocked" || exit 1
+python3 - "$evidence" "$container_id" <<'PY'
+import json,sys
+p,cid=sys.argv[1:]
+read=lambda k:json.load(open(p+'.'+k+'.json'))
+a=read('attach')
+assert a['reason']=='TIMEOUT' and 3<=a['elapsed_s']<10 and a['container_id']==cid
+b=read('before_stop')[0]; e=read('container_state')[0]
+assert b['Id']==e['Id']==cid and b['State']['Running'] and e['State']['Status']=='exited'
+assert e['Config']['Entrypoint']==['/bin/sh'] and e['HostConfig']['NetworkMode']=='none'
+assert open(p+'.container.log').read().strip()=='DRILL_ONLY'
+print(a)
+PY
+cat "$evidence.cleanup.txt" "$evidence.blocked"

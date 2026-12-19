@@ -1,0 +1,47 @@
+set -eo pipefail
+cd "$D"
+export PYTHONDONTWRITEBYTECODE=1
+case $1 in
+B0) n=87014;; B1) n=87015;; B2) n=87016;; C0) n=87017;; C1) n=87018;; C2) n=87019;; *) exit 2;; esac
+a=$1; name=${a}J_$n; scene=bookstore; [[ $a == C* ]] && scene=corridor
+key=${a/B/S}; cname=tag_ch2_formal_${key,,}_$n
+sha256sum -c deployment.sha256
+test -z "$(git -C source status --porcelain)"
+test -z "$(git -C explorer status --porcelain)"
+test "$(git -C explorer rev-parse HEAD)" = "$(git -C ../frontier_exploration_ros2 rev-parse HEAD)"
+test -z "$(git -C ../frontier_exploration_ros2 status --porcelain)"
+test -z "$(docker ps -q)"
+test -z "$(docker ps -aq --filter name=$cname)"
+test -z "$(ps -eo comm= | grep -E '^(gz|gzserver|gzclient|frontier_explor|slam_toolbox|bt_navigator|planner_server|controller_server|ros2|rviz2)$' || true)"
+xdpyinfo >/dev/null
+test ! -e "$name.log"
+! grep -q "$n" ../TAG_CH2_RUN_ID_REGISTRY.json || exit 3
+(
+for ((i=0;i<250;i++));do
+ if [[ -s runs/$name/episode/environment_readiness.json ]];then
+   id=$(python3 -c 'import sys,json;print(json.load(open(sys.argv[1]))[0]["Id"])' runs/$name.container_prestart_state.json)
+   timeout 50 docker exec -i "$id" bash <maps >$name.maps 2>$name.maps.err & mp=$!
+   timeout 90 docker exec -i "$id" bash -ec 'set +u; source /opt/ros/jazzy/setup.bash; source /opt/benchmark_ws/install/setup.bash; source /validation/install/setup.bash; python3 -' <probe.py >$name.probe.json 2>$name.probe.err
+   wait "$mp"
+   exit
+ fi
+ [[ ! -e $name.rc ]] || exit 1
+ sleep 1
+done
+exit 2
+) &
+pid=$!
+rc=0
+(cd source && bash scripts/e2/run_ch2_formal_bookstore.sh --readiness-only --seed "$((n-23800))" --deployment "$D/deploy" --run-id "$n" --repetition 1 --scene "$scene" --start "$a" --evidence "$D/runs/$name" --algorithm full_plancost) >"$name.log" 2>&1 || rc=$?
+echo "$rc" >"$name.rc"
+tail -3 "$name.log" |cut -c1-150
+wait "$pid"
+test "$rc" = 0
+test ! -e runs/$name.blocked
+bash readycheck "$name"
+python3 gate.py "$n" "$name"
+bash checkmaps "$name"
+python3 nearby.py "$name"
+cat runs/$name.cleanup.txt
+test -z "$(docker ps -aq --filter name=$cname)"
+date -Ins >"$name.confirmed"

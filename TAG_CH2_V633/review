@@ -1,0 +1,9 @@
+set -eo pipefail
+name=$1
+p=$2
+test -s "$name.closed"
+test -z "$(docker ps -q)"
+test ! -e "$p.blocked"
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$D/source python3 project.py "$p" |tee "$name.roi"
+python3 audit.py "$p" "$D" |tee "$name.checked"
+cp "$name.checked" "$name.review"

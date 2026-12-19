@@ -1,0 +1,12 @@
+set -eo pipefail
+cd "$D"
+prev=$1; shift
+for a in "$@";do
+ f=( "$prev"J_*.confirmed )
+ test "${#f[@]}" = 1; test -s "${f[0]}"
+ t=$(( $(stat -c%Y "${f[0]}")+21-$(date +%s) ))
+ if (( t>0 ));then sleep "$t";fi
+ date -Ins
+ bash run "$a" 2>&1 |tee "$a.test"
+ prev=$a
+done

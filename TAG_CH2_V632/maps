@@ -1,0 +1,13 @@
+set -eo pipefail
+for ((i=0;i<100;i++));do
+ for exe in /proc/[0-9]*/exe; do
+  path=$(readlink "$exe" || true)
+  if [[ "$path" == /validation/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_online_decision_node ]];then
+   sha256sum "$exe"
+   awk '$6~/^\/(opt\/ros\/jazzy\/lib\/lib(tf2|rmw)|validation)/ {print $6}' "${exe%exe}maps"|sort -u
+   exit
+  fi
+ done
+ sleep .4
+done
+exit 1

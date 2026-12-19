@@ -1,0 +1,85 @@
+[0.015s] Invoking command in '/work/build/tag_ch2_path_refinement': /usr/bin/cmake /algo/src/tag_ch2_path_refinement -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DFRONTIER_EXPLORATION_SOURCE_REVISION_OVERRIDE=7ac8e64a7c7f2700f58458b893b94057d1e5cf09 -DTAG_CH2_BUILD_SOURCE_REVISION_OVERRIDE=20fdf19a10792aff3863586f9547315d4221648f -DCMAKE_INSTALL_PREFIX=/validation/install/tag_ch2_path_refinement
+[0.119s] -- The CXX compiler identification is GNU 13.3.0
+[0.146s] -- Detecting CXX compiler ABI info
+[0.293s] -- Detecting CXX compiler ABI info - done
+[0.303s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.304s] -- Detecting CXX compile features
+[0.304s] -- Detecting CXX compile features - done
+[0.308s] -- Configuring done (0.3s)
+[0.321s] -- Generating done (0.0s)
+[0.322s] CMake Warning:
+[0.322s]   Manually-specified variables were not used by the project:
+[0.322s] 
+[0.323s]     FRONTIER_EXPLORATION_SOURCE_REVISION_OVERRIDE
+[0.323s]     TAG_CH2_BUILD_SOURCE_REVISION_OVERRIDE
+[0.323s] 
+[0.323s] 
+[0.324s] -- Build files have been written to: /work/build/tag_ch2_path_refinement
+[0.327s] Invoked command in '/work/build/tag_ch2_path_refinement' returned '0': /usr/bin/cmake /algo/src/tag_ch2_path_refinement -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DFRONTIER_EXPLORATION_SOURCE_REVISION_OVERRIDE=7ac8e64a7c7f2700f58458b893b94057d1e5cf09 -DTAG_CH2_BUILD_SOURCE_REVISION_OVERRIDE=20fdf19a10792aff3863586f9547315d4221648f -DCMAKE_INSTALL_PREFIX=/validation/install/tag_ch2_path_refinement
+[0.328s] Invoking command in '/work/build/tag_ch2_path_refinement': /usr/bin/cmake --build /work/build/tag_ch2_path_refinement
+[0.408s] [  4%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_candidate_contract.cpp.o
+[0.411s] [  8%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_cost_model.cpp.o
+[0.796s] [ 12%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_competition.cpp.o
+[1.640s] [ 16%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_refinement.cpp.o
+[1.641s] [ 20%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_geometry.cpp.o
+[2.019s] [ 24%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_grid_geometry.cpp.o
+[2.455s] [ 28%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_fast_corridor.cpp.o
+[2.610s] [ 32%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_occupancy_features.cpp.o
+[3.090s] [ 36%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_cost_features.cpp.o
+[3.199s] [ 40%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_risk_features.cpp.o
+[3.623s] [ 44%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_online_decision.cpp.o
+[3.781s] [ 48%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_query_selection.cpp.o
+[4.854s] [ 52%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_decision_cycle.cpp.o
+[5.022s] [ 56%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_da_etpp.cpp.o
+[5.483s] [ 60%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_full_plancost.cpp.o
+[6.555s] [ 64%] Building CXX object CMakeFiles/tag_ch2_core.dir/src/tag_ch2_offline_evaluator.cpp.o
+[8.829s] [ 68%] Linking CXX static library libtag_ch2_core.a
+[9.041s] [ 68%] Built target tag_ch2_core
+[9.075s] [ 72%] Building CXX object CMakeFiles/tag_ch2_risk_reference_audit.dir/tools/tag_ch2_risk_reference_audit.cpp.o
+[9.083s] [ 76%] Building CXX object CMakeFiles/tag_ch2_risk_export_worker.dir/tools/tag_ch2_risk_export_worker.cpp.o
+[9.945s] [ 80%] Linking CXX executable tag_ch2_risk_export_worker
+[9.959s] [ 84%] Linking CXX executable tag_ch2_risk_reference_audit
+[10.101s] [ 84%] Built target tag_ch2_risk_export_worker
+[10.101s] [ 84%] Built target tag_ch2_risk_reference_audit
+[10.135s] [ 92%] Building CXX object CMakeFiles/tag_ch2_offline_strategy_evaluator.dir/tools/tag_ch2_offline_strategy_evaluator.cpp.o
+[10.135s] [ 92%] Building CXX object CMakeFiles/tag_ch2_v6_8_dp_timing_bench.dir/tools/tag_ch2_v6_8_dp_timing_bench.cpp.o
+[10.937s] /algo/src/tag_ch2_path_refinement/tools/tag_ch2_offline_strategy_evaluator.cpp: In function ‘int main(int, char**)’:
+[10.938s] /algo/src/tag_ch2_path_refinement/tools/tag_ch2_offline_strategy_evaluator.cpp:377:34: warning: missing initializer for member ‘tag_ch2::OfflineProblem::physical_path_lengths_m’ [-Wmissing-field-initializers]
+[10.938s]   377 |       parsed.horizon, tie_epsilon};
+[10.938s]       |                                  ^
+[10.938s] /algo/src/tag_ch2_path_refinement/tools/tag_ch2_offline_strategy_evaluator.cpp:377:34: warning: missing initializer for member ‘tag_ch2::OfflineProblem::points’ [-Wmissing-field-initializers]
+[11.585s] [ 96%] Linking CXX executable tag_ch2_v6_8_dp_timing_bench
+[11.747s] [ 96%] Built target tag_ch2_v6_8_dp_timing_bench
+[11.932s] [100%] Linking CXX executable tag_ch2_offline_strategy_evaluator
+[12.201s] [100%] Built target tag_ch2_offline_strategy_evaluator
+[12.219s] Invoked command in '/work/build/tag_ch2_path_refinement' returned '0': /usr/bin/cmake --build /work/build/tag_ch2_path_refinement
+[12.221s] Invoking command in '/work/build/tag_ch2_path_refinement': /usr/bin/cmake --install /work/build/tag_ch2_path_refinement
+[12.234s] -- Install configuration: "Debug"
+[12.234s] -- Installing: /validation/install/tag_ch2_path_refinement/lib/libtag_ch2_core.a
+[12.254s] -- Installing: /validation/install/tag_ch2_path_refinement/bin/tag_ch2_risk_export_worker
+[12.255s] -- Installing: /validation/install/tag_ch2_path_refinement/bin/tag_ch2_risk_reference_audit
+[12.257s] -- Installing: /validation/install/tag_ch2_path_refinement/bin/tag_ch2_offline_strategy_evaluator
+[12.264s] -- Installing: /validation/install/tag_ch2_path_refinement/include
+[12.265s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement
+[12.265s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_competition.hpp
+[12.265s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_offline_evaluator.hpp
+[12.265s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_risk_features.hpp
+[12.265s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_types.hpp
+[12.266s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_full_plancost.hpp
+[12.266s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_candidate_contract.hpp
+[12.266s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_refinement.hpp
+[12.266s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_geometry.hpp
+[12.267s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_cost_features.hpp
+[12.267s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_da_etpp.hpp
+[12.267s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_decision_cycle.hpp
+[12.267s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_fast_corridor.hpp
+[12.268s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_online_decision.hpp
+[12.268s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_occupancy_features.hpp
+[12.268s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_query_selection.hpp
+[12.268s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_grid_geometry.hpp
+[12.268s] -- Installing: /validation/install/tag_ch2_path_refinement/include/tag_ch2_path_refinement/tag_ch2_cost_model.hpp
+[12.268s] -- Installing: /validation/install/tag_ch2_path_refinement/lib/cmake/tag_ch2_path_refinement/tag_ch2_core_targets.cmake
+[12.269s] -- Installing: /validation/install/tag_ch2_path_refinement/lib/cmake/tag_ch2_path_refinement/tag_ch2_core_targets-debug.cmake
+[12.269s] -- Installing: /validation/install/tag_ch2_path_refinement/lib/cmake/tag_ch2_path_refinement/tag_ch2_path_refinementConfig.cmake
+[12.269s] -- Installing: /validation/install/tag_ch2_path_refinement/lib/cmake/tag_ch2_path_refinement/tag_ch2_path_refinementConfigVersion.cmake
+[12.271s] Invoked command in '/work/build/tag_ch2_path_refinement' returned '0': /usr/bin/cmake --install /work/build/tag_ch2_path_refinement

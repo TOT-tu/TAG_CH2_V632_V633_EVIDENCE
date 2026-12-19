@@ -1,0 +1,12 @@
+set -eo pipefail
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$D/source"
+for name in B1J C0J B2O;do
+ p=$(find runs -mindepth 1 -maxdepth 1 -type d -name "${name}_*")
+ test -d "$p"
+ code=0; python3 audit.py "$p" "$D" >"$name.check" || code=$?
+ cat "$name.check"
+ if [[ $name == B2O ]];then test "$code" = 2; grep -q '^HOLD' "$name.check";else test "$code" = 0;cmp "$name.review" "$name.check";fi
+ python3 project.py "$p" |tee "$name.project"
+ python3 motion.py "$p" |tee "$name.motion"
+done
+python3 blocked.py runs/B2O_87023 {early,middle,late}.jsonl.gz|cmp - blocked.log
