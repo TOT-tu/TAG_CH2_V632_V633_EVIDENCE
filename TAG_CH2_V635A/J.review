@@ -1,0 +1,39 @@
+slot 4 {'seed': 20263401, 'pid': 262, 'status': 'GAZEBO_CLI_CONFIRMED', 'simulator_rng_readback': 'NOT_VERIFIED'}
+parameters {'/frontier_explorer': 46, '/tag_ch2_online_decision_node': 40}
+navigation 13 preempted 12 return ('13', '4', 'b4a79d691b693cacf82b765c84405056')
+decision cleanup confirmed 17
+oracle IDLE OK CONFIRMED
+collector samples 106 map bytes 95130
+RViz disabled; Gazebo and Nav2 observed
+rviz_imu_plugin/Imu' failed 0
+active samplers with a different type 0
+Failed to meet update rate 0
+failed to send response 0
+no active groups, container absent 47b0984b8851155ffdf8a573fc728853dd60569cfeee692f5c56ab1ff3c4db02
+B0-R1_J_635004 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('BRIDGE_SIGINT', None, None), ('BRIDGE_EXITED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B0-R1_J_635004 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B0-R1_J_635004 explorer_launch_identity.json [('EMPTY', None, None)]
+B0-R1_J_635004 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B0-R1_J_635004 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B0-R1_J_635004 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B0-R1_J_635004 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+B0-R1_J_635004 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B0-R1_J_635004 PERSISTENT_GET_STATE PASS
+active 13 stall 0 bytes 617041 return b4a79d691b693cacf82b765c84405056
+NO_FRONTIERS
+Traceback (most recent call last):
+  File "/home/robot/tag_ch2_ws/scripts/e2/v635/bridge.py", line 63, in <module>
+    raise ValueError('PROCESS_EXIT_FAIL: '+ ' | '.join(log[i].split(', cmd')[0] for i in deaths))
+ValueError: PROCESS_EXIT_FAIL: [ERROR] [async_slam_toolbox_node-1]: process has died [pid 531, exit code -6
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/robot/tag_ch2_ws/scripts/e2/v635_batch.py", line 107, in <module>
+    print(review(r) if args.review else command(r))
+  File "/home/robot/tag_ch2_ws/scripts/e2/v635_batch.py", line 63, in review
+    sp.run([sys.executable,'-B',TOOLS/(script+'.py'),*args], check=True)
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-B', PosixPath('/home/robot/tag_ch2_ws/scripts/e2/v635/bridge.py'), PosixPath('runs/B0-R1_J_635004')]' returned non-zero exit status 1.
