@@ -1,0 +1,14 @@
+set -eo pipefail
+test "$(cat build.rc)" = 0
+bash verify >environment.log 2>&1
+diff -u ../TAG_CH2_V633O/environment.log environment.log >environment.diff || true
+grep -E 'renderer|HOST_DISPLAY|rmw_|/validation' environment.log
+grep -q 'rmw_fastrtps_cpp' environment.log
+test "$(grep -c '^ff40af6491f64be438fbf6d40298d981ef7a5f5ffb7f4489aeee00d885121498 ' environment.log)" = 2
+test -z "$(ps -eo comm= | grep -E '^(gz|gzserver|gzclient|frontier_explor|slam_toolbox|bt_navigator|planner_server|controller_server|ros2|rviz2)$' || true)"
+stat -c '%u %g %A %n' runs runs/write_probe
+test "$(stat -c %u runs/write_probe)" = "$(id -u)"
+test "$(grep -c '^2b52a0ad88202c2f2b72f39a9101340ae9b9443c4245356c7a2c6ea11a5c07de ' environment.log)" = 2
+grep -aFq RETURN_RETRY_SCHEDULED deploy/install/frontier_exploration_ros2/lib/libfrontier_exploration_ros2_core.so
+test "$(git -C explorer rev-parse HEAD)" = "$(tail -1 freeze)"
+test -z "$(git -C explorer status --porcelain)"

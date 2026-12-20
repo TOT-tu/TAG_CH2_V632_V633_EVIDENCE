@@ -1,0 +1,5 @@
+set -eo pipefail
+b=$PWD
+cd ../TAG_CH2_V633O
+if python3 "$b/bridge.py" runs/B1J_87046 >"$b/old.log" 2>&1; then exit 1; fi
+grep 'BRIDGE_SIGINT' "$b/old.log"

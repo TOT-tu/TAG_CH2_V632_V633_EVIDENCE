@@ -1,0 +1,151 @@
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B1J87055.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B1J87055.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633O/deployment.sha256 deployment.sha256
++ test 1 = 1
++ test -s B1J87055.deploydiff
++ bash run B1J87055
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "full_plancost", "algorithm_id": "FULL_PLANCOST_DA_DIRECTION_V1", "candidate_gain_exponent": 0.0, "endgame": "off", "expec
+run_exit=0 remove_exit=0 absent_exit=1
+id=aad03a8f00130d145fd7a6276f09aedc93d980263019e5234e264e5f6aec0014 phase=finished inspect_exit=0 absent_verified=true
+B1J_87055 PASS 0.0033818383463394457 4.706562517498014e-08
+verified B1J_87055 687 65886
+87055 55d2d767e233a130f7e07a9bbd6fa827866436c7 19ebdf8a4ea4d463a5cded81d8b51a4586a1b42b FULL_PLANCOST_DA_DIRECTION_V1 86 None 12.8345792
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 6 groups verified
+B1J_87055 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('BRIDGE_SIGINT', None, None), ('BRIDGE_EXITED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87055 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B1J_87055 explorer_launch_identity.json [('EMPTY', None, None)]
+B1J_87055 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87055 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87055 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87055 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+B1J_87055 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87055 PERSISTENT_GET_STATE PASS
+not produced episode/currency_trace.jsonl
+not produced episode/decision_currency_trace.jsonl
+not produced episode/decision_navigation_closure_summary.json
+not produced episode/goal_dispatch_records.jsonl
+not produced episode/nav_diagnostic/costmap_snapshots/snapshot.jsonl
+not produced episode/nav_diagnostic/observer_runtime_parameters.json
+not produced episode/navigate_feedback.jsonl
+not produced episode/navigate_status.jsonl
+not produced episode/raw_costmap_pairs
+not produced episode/runtime_stop_trigger.json
+not produced episode/selection_trace.jsonl
+not produced episode/working_matrix_trace.jsonl
+B1J_87055 runs/B1J_87055 51 []
+B1J_87055 runs/B1J_87055/episode 68 ['runtime_stop_trigger.json']
+B1J_87055 INITIAL_WAIT 11 last ACTIVE
+B1J_87055 FINAL_CONFIRMATION 1 last ACTIVE
+B1J_87055 63255 NOT_VERIFIED 0.0033818383463394457
+oracle MISSING OK CONFIRMED
+collector samples 11 map bytes 65886
+no active groups, container absent aad03a8f00130d145fd7a6276f09aedc93d980263019e5234e264e5f6aec0014
+samples 17 RMW {'1': ['python3', True], '142': ['python3', True], '180': ['python3', True], '198': ['python3', True], '264': ['create', True], '266': ['parameter_bridg', True], '267': ['image_bridge', True], '268': ['relay', True], '269': ['robot_state_pub', True], '270': ['ekf_node', True], '504': ['ros2', True], '510': ['python3', True], '532': ['async_slam_tool', True], '533': ['controller_serv', True], '534': ['smoother_server', True], '535': ['planner_server', True], '536': ['route_server', True], '537': ['behavior_server', True], '538': ['bt_navigator', True], '539': ['waypoint_follow', True], '540': ['velocity_smooth', True], '541': ['collision_monit', True], '542': ['opennav_docking', True], '543': ['lifecycle_manag', True], '791': ['python3', True], '873': ['python3', True], '980': ['tag_ch2_online_', True], '981': ['frontier_explor', True], '1143': ['python3', True], '1177': ['python3', True], '1209': ['python3', True], '1239': ['python3', True]}
+errors []
+B1J_87055 PASS pid 266 signal/end lines 340 341 wait_ms 147.81 files 10 min_margin_ms 389.49
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B1J87056.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B1J87056.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633O/deployment.sha256 deployment.sha256
++ test 1 = 1
++ test -s B1J87056.deploydiff
++ bash run B1J87056
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "full_plancost", "algorithm_id": "FULL_PLANCOST_DA_DIRECTION_V1", "candidate_gain_exponent": 0.0, "endgame": "off", "expec
+run_exit=0 remove_exit=0 absent_exit=1
+id=37da9232297dec56dba48af953f499a2735e1dfc788a03cfceccf6cb5163baac phase=finished inspect_exit=0 absent_verified=true
+B1J_87056 PASS 0.0033818383463394457 4.706562517498014e-08
+verified B1J_87056 687 65886
+87056 55d2d767e233a130f7e07a9bbd6fa827866436c7 19ebdf8a4ea4d463a5cded81d8b51a4586a1b42b FULL_PLANCOST_DA_DIRECTION_V1 86 None 13.480423594
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 6 groups verified
+B1J_87056 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('BRIDGE_SIGINT', None, None), ('BRIDGE_EXITED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('GRACE_EXPIRED', 'SIGINT', None), ('BEFORE', 'SIGTERM', None), ('AFTER', 'SIGTERM', 'SENT'), ('EMPTY', 'SIGTERM', None)]
+B1J_87056 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B1J_87056 explorer_launch_identity.json [('EMPTY', None, None)]
+B1J_87056 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87056 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87056 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87056 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+B1J_87056 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87056 PERSISTENT_GET_STATE PASS
+not produced episode/currency_trace.jsonl
+not produced episode/decision_currency_trace.jsonl
+not produced episode/decision_navigation_closure_summary.json
+not produced episode/goal_dispatch_records.jsonl
+not produced episode/nav_diagnostic/costmap_snapshots/snapshot.jsonl
+not produced episode/nav_diagnostic/observer_runtime_parameters.json
+not produced episode/navigate_feedback.jsonl
+not produced episode/navigate_status.jsonl
+not produced episode/raw_costmap_pairs
+not produced episode/runtime_stop_trigger.json
+not produced episode/selection_trace.jsonl
+not produced episode/working_matrix_trace.jsonl
+B1J_87056 runs/B1J_87056 51 []
+B1J_87056 runs/B1J_87056/episode 68 ['runtime_stop_trigger.json']
+B1J_87056 INITIAL_WAIT 11 last ACTIVE
+B1J_87056 FINAL_CONFIRMATION 1 last ACTIVE
+B1J_87056 63256 NOT_VERIFIED 0.0033818383463394457
+oracle MISSING OK CONFIRMED
+collector samples 9 map bytes 65886
+339 [planner_server-4] [WARN] [1797767009.079107158] [planner_server.rclcpp]: failed to send response to /planner_server/get_state (timeout): cl
+Traceback (most recent call last):
+  File "/home/robot/TAG_CH2_V633O_bridge/check.py", line 45, in <module>
+    assert not any("failed to send response" in l for l in lines)
+AssertionError

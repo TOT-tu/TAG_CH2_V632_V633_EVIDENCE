@@ -1,0 +1,5 @@
+set -eo pipefail
+(cd ../TAG_CH2_V633O; sha256sum --quiet -c deployment.sha256 install.sha256; python3 replay.py|cmp - replay.txt)
+test -z "$(grep -E '8705[5-9]|8706[0-7]' ../TAG_CH2_RUN_ID_REGISTRY.json || true)"
+test -z "$(find ../TAG_CH2_V633*/runs -maxdepth 1 -name '*870*'|grep -E '8705[5-9]|8706[0-7]' || true)"
+echo "O bridge failure preserved, identities available"

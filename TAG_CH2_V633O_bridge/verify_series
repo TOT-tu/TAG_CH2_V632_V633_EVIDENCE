@@ -1,0 +1,14 @@
+set -eo pipefail
+python3 replay.py
+python3 diagnose.py
+for i in $(seq 87055 87064);do
+ if test -s "B1J$i.bridge"; then
+   python3 bridge.py "runs/B1J_$i"|tee /dev/stderr|cmp - "B1J$i.bridge"
+ fi
+done
+for n in B2O_87065 B1J_87066 C1J_87067;do
+ if test -s "${n:0:3}.bridge"; then
+   python3 bridge.py "runs/$n"|tee /dev/stderr|cmp - "${n:0:3}.bridge"
+   python3 pilot_tools/portable.py "$n"|cmp - "${n:0:3}.portable"
+ fi
+done

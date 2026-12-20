@@ -1,0 +1,53 @@
+set -eo pipefail
+export PYTHONDONTWRITEBYTECODE=1
+D=$PWD
+prior=
+name=$1
+case "$name" in
+ B2O) id=87065; method=original;;
+ B1J) id=87066; method=full_plancost; prior=B2O;;
+ C1J) id=87067; method=full_plancost; prior=B1J;;
+ *) exit 2;;
+esac
+if [[ -n "$prior" ]]; then test -s "$prior.review"; while (( $(date +%s)-$(stat -c%Y "$prior.closed") <21 )); do sleep 1; done; fi
+E=$PWD
+a=${name:0:2}; scene=bookstore; [[ $a == C* ]] && scene=corridor
+key=${a/B/S}; cname=tag_ch2_formal_${key,,}_$id
+(cd "$D"; sha256sum -c deployment.sha256 install.sha256 >/dev/null; test -z "$(git -C source status --porcelain)"; test "$(git -C source rev-parse HEAD)" = "$(head -1 freeze)"; test "$(git -C ../frontier_exploration_ros2 rev-parse HEAD)" = "$(tail -1 freeze)"; test -z "$(git -C ../frontier_exploration_ros2 status --porcelain)")
+test -z "$(docker ps -q)"
+test -z "$(docker ps -aq --filter name=$cname)"
+test -z "$(ps -eo comm= | grep -E '^(gz|gzserver|gzclient|frontier_explor|slam_toolbox|bt_navigator|planner_server|controller_server|ros2|rviz2)$' || true)"
+xdpyinfo >/dev/null
+test -w runs/write_probe
+test ! -e "$name.log"
+! grep -q "$id" ../TAG_CH2_RUN_ID_REGISTRY.json || exit 3
+p=$E/runs/${name}_$id
+export D
+(
+ for ((i=0;i<200;i++));do
+   if [[ -s "$p.container_prestart_state.json" && -s "$p/episode/control_session_identity.json" ]];then
+     cid=$(python3 -c 'import sys,json;print(json.load(open(sys.argv[1]))[0]["Id"])' "$p.container_prestart_state.json")
+     timeout 260 docker exec -i "$cid" bash -ec 'set +u; source /opt/ros/jazzy/setup.bash; source /opt/benchmark_ws/install/setup.bash; source /validation/install/setup.bash; python3 - "$1"' watch "${p##*/}" <watch.py >"$name.live" 2>"$name.live.err"
+     if [[ -s "$p/episode/prestart_start_gate_audit.json" ]]; then
+       bash pilot_tools/getparams "$cid" "$name" >"$name.mode.log" 2>&1
+       docker top "$cid" -eo pid,ppid,comm >"$name.processes"
+     fi
+     exit
+   fi
+   test ! -e "$name.rc" || exit 1
+   sleep 1
+ done
+ exit 2
+) &
+watch=$!
+rc=0
+(cd "$D/source" && bash scripts/e2/run_ch2_formal_bookstore.sh --real-execution-authorized --engineering-pilot --seed "$((id-23800))" --deployment "$D/deploy" --run-id "$id" --repetition 1 --scene "$scene" --start "$a" --evidence "$p" --algorithm "$method") >"$name.log" 2>&1 || rc=$?
+echo "$rc" >"$name.rc"
+watchrc=0; wait "$watch" || watchrc=$?
+echo "$watchrc" >"$name.watchrc"
+tail -3 "$name.log"|cut -c1-180
+cat "$p.cleanup.txt"
+test "$rc" = 0
+test ! -e "$p.blocked"
+test -z "$(docker ps -aq --filter name=$cname)"
+date -Ins >"$name.closed"
