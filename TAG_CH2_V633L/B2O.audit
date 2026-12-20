@@ -1,0 +1,42 @@
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B2O.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B2O.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633I/deployment.sha256 deployment.sha256
++ test 1 = 1
++ bash run B2O
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "original", "algorithm_id": "ORIGINAL_MRTSP", "candidate_gain_exponent": 0.0, "endgame": "NOT_APPLICABLE", "expected_param
+run_exit=0 remove_exit=0 absent_exit=1
+id=47506c8e1d2974a399cfdfb11e4cd8e5d5eb900b73c0294038f3686b392468cd phase=finished inspect_exit=0 absent_verified=true
+B2O_87035 PASS 0.0033816837868996044 5.171927660446718e-08
+verified B2O_87035 717 64680
+87035 6964cf7138a397e7069b98307c49444bf255cef8 7f5056462f6e3b44ebeadecf437a62703dc041ef original_mrtsp 44 None 15.056476915
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 5 groups verified

@@ -1,0 +1,12 @@
+门禁	入口和断言	B2O_87035	B1J_87036
+G0	运行登记唯一、冻结 SHA 与部署绑定 check.py gate.py	PASS	PASS
+G1–2	build start verify pre 并发、图形、写入、world、部署	PASS	PASS
+G3–5	正式 readiness-only 两轮三节点 ACTIVE crosscheck.py	PASS 12+1	PASS 13+1
+实参及部署	gate.py 参数、进程映射、运行组身份	PASS 44/44 5组	PASS 86/86 6组
+位姿	readycheck 出生点误差	PASS 3.382mm	PASS 3.382mm
+G6	readycheck crosscheck.py Start/Action 均零	PASS	PASS
+G7	check.py Oracle 原件与 E1 E2 汇总	PASS 不适用	PASS MISSING→IDLE OK CONFIRMED
+G8	audit.py QUIT ACK 无活动成员、check.py 刷盘地图、容器删除	PASS 7样本 64680字节	PASS 11样本 66123字节
+显示完整性	check.py benchmark.log 退出信号行→死亡行	FAIL 397→501 -11	FAIL 371→478 -11
+证据	readycheck crosscheck.py 内外索引摘要	PASS	PASS
+有 Start 及科研实验	未授权	NOT_RUN	NOT_RUN

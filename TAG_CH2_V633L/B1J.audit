@@ -1,0 +1,42 @@
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B1J.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B1J.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633I/deployment.sha256 deployment.sha256
++ test 1 = 1
++ bash run B1J
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "full_plancost", "algorithm_id": "FULL_PLANCOST_DA_DIRECTION_V1", "candidate_gain_exponent": 0.0, "endgame": "off", "expec
+run_exit=0 remove_exit=0 absent_exit=1
+id=c1e9fac5d2dd7f36223f6f684792271425d8fe470949f9db3481f92dc88fea2b phase=finished inspect_exit=0 absent_verified=true
+B1J_87036 PASS 0.0033818383463394457 4.706562517498014e-08
+verified B1J_87036 687 66123
+87036 6964cf7138a397e7069b98307c49444bf255cef8 7f5056462f6e3b44ebeadecf437a62703dc041ef FULL_PLANCOST_DA_DIRECTION_V1 86 None 13.310739309
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 6 groups verified
