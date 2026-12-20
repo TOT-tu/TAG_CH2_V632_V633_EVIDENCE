@@ -1,0 +1,15 @@
+[WARN] [1797805140.604404494] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797805140.604453187] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[WARN] [1797805151.939211435] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797805151.939254607] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[WARN] [1797805178.409836402] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797805178.409870477] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+Traceback (most recent call last):
+  File "/workspace/tag_ch2_ws/scripts/e2/../e1/readiness_responses.py", line 77, in <module>
+    print(json.dumps(assess(args.episode, args.before_start), sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tag_ch2_ws/scripts/e2/../e1/readiness_responses.py", line 34, in assess
+    check(match and match[2] in NODES and "change_state" not in line, "NON_READ_RPC_ERROR")
+  File "/workspace/tag_ch2_ws/scripts/e2/../e1/readiness_responses.py", line 20, in check
+    raise ValueError(reason)
+ValueError: NON_READ_RPC_ERROR
