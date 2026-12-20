@@ -1,0 +1,95 @@
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B1J.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B1J.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633O_endpoint/deployment.sha256 deployment.sha256
++ test 1 = 1
++ test -s B1J.deploydiff
++ bash pilot_tools/run B1J
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "full_plancost", "algorithm_id": "FULL_PLANCOST_DA_DIRECTION_V1", "candidate_gain_exponent": 0.0, "endgame": "off", "expec
+run_exit=0 remove_exit=0 absent_exit=1
+id=a7519210dc9d4d5d5eb969c7ddc07029805d154127e2d376bba401dfcda5a840 phase=finished inspect_exit=0 absent_verified=true
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 6 groups verified
+parameters 86 session ['SESSION_STARTED', 'STATE', 'START_RESPONSE', 'STATE', 'STOP_RESPONSE', 'IDLE_CONFIRMED'] pose error 0.0033818383463394457
+INITIAL_WAIT 11 last ACTIVE
+FINAL_CONFIRMATION 1 last ACTIVE
+B1J_87071 shutdown_line 684 post_signal_exits []
+repeat_shutdown False
+local_veto_lead_ms [] reasons Counter({'active frontier considered complete by goal_preemption_complete_if_within_m': 6, 'Current frontier target is blocked in local costmap': 4, 'TAG_CH2_PREEMPTION_REQUIRES_TRUSTED_TERMINAL: TAG_CH2_STABLE_REPLACEMENT_REQUIRED': 2, 'GLOBAL_COST_UNVERIFIED': 1, 'Current frontier target is blocked in global costmap': 1})
+identity readiness parameters OK FULL_PLANCOST_DA_DIRECTION_V1
+closure OK 15 Counter({'5': 14, '4': 1}) 20 Counter({'SUCCEEDED': 201, 'ABORTED': 8})
+PASS PASS ['exploration_complete=true', 'exploration_termination=FRONTIER_EXHAUSTED']
+{'explore_distance_m': 48.0703, 'explore_time_s': 93.99, 'return_distance_m': 8.8633, 'return_time_s': 17.18, 'total_distance_m': 56.9336, 'total_time_s': 111.17}
+{'exploration_end': 100.0, 'return_succeeded': 100.0}
+{"name": "B1J_87071", "goals": 15, "decisions": 20, "planner": 209, "explore_distance_m": 48.0703, "explore_time_s": 93.99, "return_distance_m": 8.8633, "return_time_s": 17.18, "total_distance_m": 56.9336, "total_time_s": 111.17, "exploration_end": 100.0, "return_succeeded": 100.0}
+first_after_start 2858 39522 7.2314
+intermediate_30s 27957 39522 70.7378
+intermediate_60s 38213 39522 96.6879
+exploration_end 39522 39522 100.0
+return_succeeded 39522 39522 100.0
+cleanup_final 39522 39522 100.0
+return_map_delta_m 0.1049
+odom 935 first_30cm_s 4.29 last_2cm_window_s 3.12
+series_end 144.22 56.93363196691559
+end_odom_xy (-5.259977069576597, 2.928232018116447)
+mapped core SHA256 27607a0dc9598fb9a88b7a07a36706a613a37a39e77f85261e143f7db57775e6
+mode tag_ch2_refinement strategy FULL_PLANCOST_DA_DIRECTION_V1 label FULL_ENDPOINTS
+strategy_alignment PASS
+audit_rows 45 sum_over_logged_searches {'invalid': 0, 'clusters': 350, 'excluded': 22, 'raw_rejections': 17785, 'global_rejections': 18363}
+grid_checks Counter({('selected', 'PASS'): 14, ('dispatch', 'PASS'): 14, ('active', 'Current'): 6, ('active', 'GLOBAL_COST_UNVERIFIED'): 1, ('selected', 'Current'): 1})
+wait_summaries 0 log_bytes 109718
+stable_gap_s 10.343847249
+B1J_87071 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('BRIDGE_SIGINT', None, None), ('BRIDGE_EXITED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87071 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B1J_87071 explorer_launch_identity.json [('EMPTY', None, None)]
+B1J_87071 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87071 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87071 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87071 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+B1J_87071 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87071 PERSISTENT_GET_STATE PASS
+decision cleanup confirmed 20
+oracle IDLE OK CONFIRMED
+collector samples 122 map bytes 144761
+RViz disabled; Gazebo and Nav2 observed
+rviz_imu_plugin/Imu' failed 0
+active samplers with a different type 0
+Failed to meet update rate 0
+failed to send response 1
+no active groups, container absent a7519210dc9d4d5d5eb969c7ddc07029805d154127e2d376bba401dfcda5a840
+B1J_87071 15 Counter({'5': 14, '4': 1}) retry 0
+decisions 20 queries 209 Counter({'SUCCEEDED': 201, 'ABORTED': 8})
+{"parameters": 86, "run_id": "CH2_FORMAL_FULL_PLANCOST_DA_DIRECTION_V1_S1_87071", "status": "WARN", "warning": {"line": 339, "node": "bt_navigator", "text": "[bt_navigator-7] [WARN] [1797774229.511259770] [bt_navigator.rclcpp]: failed to send response to /bt_navigator/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:153, at ./src/rcl/service.c:400"}}
+samples 16 RMW {'1': ['python3', True], '142': ['python3', True], '178': ['python3', True], '199': ['python3', True], '262': ['create', True], '263': ['parameter_bridg', True], '264': ['image_bridge', True], '266': ['relay', True], '267': ['robot_state_pub', True], '268': ['ekf_node', True], '416': ['ros2', True], '422': ['python3', True], '435': ['async_slam_tool', True], '436': ['controller_serv', True], '437': ['smoother_server', True], '438': ['planner_server', True], '439': ['route_server', True], '440': ['behavior_server', True], '441': ['bt_navigator', True], '442': ['waypoint_follow', True], '443': ['velocity_smooth', True], '444': ['collision_monit', True], '445': ['opennav_docking', True], '446': ['lifecycle_manag', True], '775': ['python3', True], '857': ['python3', True], '964': ['tag_ch2_online_', True], '965': ['frontier_explor', True], '1112': ['python3', True], '1146': ['python3', True]}
+errors []
+B1J_87071 PASS pid 263 signal/end lines 684 685 wait_ms 127.44 files 18 min_margin_ms 427.05
+NO_FRONTIERS
+active 15 stall 0 bytes 716332 return f09bdc3a52cba1d3d20b5eb036b284ca

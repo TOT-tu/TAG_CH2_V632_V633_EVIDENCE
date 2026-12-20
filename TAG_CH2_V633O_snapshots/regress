@@ -1,0 +1,6 @@
+set -e
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD:$PWD/scripts/e1:$PWD/scripts/e2"
+bash -n scripts/e1/run_e1_online.sh
+bash -n scripts/e2/run_ch2_formal_bookstore.sh
+python3 -m unittest -v test_nav_stall_observer test_nav_stall_observer_e1_e2_integration test_observer_cleanup_status test_readiness_responses test_v633d test_v633h test_endgame_multistart_preflight test_return_retry_and_monitor_replay test_metric_admission test_ch2_formal_bookstore_source_gate test_formal_runtime_cleanup
+python3 scripts/e1/test_v633h.py
