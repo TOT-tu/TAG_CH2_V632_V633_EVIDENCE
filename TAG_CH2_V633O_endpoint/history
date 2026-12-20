@@ -1,0 +1,6 @@
+set -eo pipefail
+(cd ../TAG_CH2_V633O_readiness; bash verify_series |cmp - replay.txt; PYTHONPATH=$PWD/source python3 -B hold_roi.py runs/B2O_87065|cmp - B2O.roi)
+(cd ../TAG_CH2_V633O_bridge; bash verify_series|cmp - replay.txt)
+(cd ../TAG_CH2_V633N; python3 -B portable.py B2O_87039|cmp - B2O.portable)
+grep -E 'ENDPOINT_WAIT_EXHAUSTED|RETURN_RETRY|status ABORTED' ../TAG_CH2_V633M/runs/B2O_87037/episode/frontier_explorer.log|tail -3
+echo replay-ok

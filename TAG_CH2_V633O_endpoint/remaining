@@ -1,0 +1,12 @@
+set -uo pipefail
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$PWD/source
+p=runs/B1J_87069
+check() {
+ local file=B1J.$1; shift
+ "$@" >"$file" 2>&1; echo "$file $?"
+}
+for pair in project:roi motion:motion endpoints:endpoints reason:reason; do check "${pair#*:}" python3 pilot_tools/${pair%:*}.py "$p"; done
+for k in trace check portable; do check "$k" python3 pilot_tools/$k.py "${p##*/}"; done
+check responses python3 source/scripts/e1/readiness_responses.py "$p/episode"
+check transport python3 pilot_tools/transport.py B1J "$p"
+check bridge python3 bridge.py "$p" --capture

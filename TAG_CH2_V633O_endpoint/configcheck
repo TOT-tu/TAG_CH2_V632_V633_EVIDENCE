@@ -1,0 +1,8 @@
+set -eo pipefail
+docker run --rm --network none --pull=never sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59 bash -ec '
+source /opt/ros/jazzy/setup.bash
+source /opt/benchmark_ws/install/setup.bash
+n=$(ros2 pkg prefix bme_ros2_navigation)/share/bme_ros2_navigation
+grep -nE "slam|yaml" "$n/launch/navigation_with_slam.launch.py"
+grep -nE "map_update_interval|global_costmap:|publish_frequency|always_send_full_costmap" "$n"/config/*.yaml
+'

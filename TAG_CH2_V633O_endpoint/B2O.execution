@@ -1,0 +1,90 @@
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B2O.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B2O.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633O_readiness/deployment.sha256 deployment.sha256
++ test 1 = 1
++ test -s B2O.deploydiff
++ bash pilot_tools/run B2O
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "original", "algorithm_id": "ORIGINAL_MRTSP", "candidate_gain_exponent": 0.0, "endgame": "NOT_APPLICABLE", "expected_param
+run_exit=0 remove_exit=0 absent_exit=1
+id=1863db9749ae6f48ca60e02b9b704548f8e7f25cbbd27168e20dbb47674ce586 phase=finished inspect_exit=0 absent_verified=true
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 5 groups verified
+parameters 44 session ['SESSION_STARTED', 'STATE', 'START_RESPONSE', 'STATE', 'STOP_RESPONSE', 'IDLE_CONFIRMED'] pose error 0.0033816837868996044
+INITIAL_WAIT 11 last ACTIVE
+FINAL_CONFIRMATION 1 last ACTIVE
+B2O_87068 shutdown_line 593 post_signal_exits []
+repeat_shutdown False
+local_veto_lead_ms [] reasons Counter({'active frontier considered complete by goal_preemption_complete_if_within_m': 5, 'Current frontier target is blocked in global costmap': 2, 'Current frontier target is blocked in local costmap': 2, 'GLOBAL_COST_UNVERIFIED': 1, 'POLICY_PREEMPTION: active frontier visible reveal gain exhausted at target pose; preempting to the next frontier': 1})
+identity readiness parameters OK ORIGINAL_MRTSP
+closure OK 12 Counter({'5': 11, '4': 1}) 0 Counter()
+PASS PASS ['exploration_complete=true', 'exploration_termination=FRONTIER_EXHAUSTED']
+{'explore_distance_m': 36.5343, 'explore_time_s': 85.98, 'return_distance_m': 8.9419, 'return_time_s': 15.81, 'total_distance_m': 45.4762, 'total_time_s': 101.79}
+{'exploration_end': 99.9975, 'return_succeeded': 100.0}
+{"name": "B2O_87068", "goals": 12, "decisions": 0, "planner": null, "explore_distance_m": 36.5343, "explore_time_s": 85.98, "return_distance_m": 8.9419, "return_time_s": 15.81, "total_distance_m": 45.4762, "total_time_s": 101.79, "exploration_end": 99.9975, "return_succeeded": 100.0}
+first_after_start 2973 39522 7.5224
+intermediate_30s 36486 39522 92.3182
+intermediate_60s 39506 39522 99.9595
+exploration_end 39521 39522 99.9975
+return_succeeded 39522 39522 100.0
+cleanup_final 39522 39522 100.0
+return_map_delta_m 0.1295
+odom 856 first_30cm_s 2.38 last_2cm_window_s 0.84
+series_end 131.4 45.518883072709215
+end_odom_xy (-3.705474458092726, -1.1901012887471194)
+mapped core SHA256 27607a0dc9598fb9a88b7a07a36706a613a37a39e77f85261e143f7db57775e6
+mode original_mrtsp strategy original_mrtsp label MRTSP_ENDPOINTS
+strategy_alignment PASS
+audit_rows 33 sum_over_logged_searches {'invalid': 0, 'clusters': 271, 'excluded': 34, 'raw_rejections': 9323, 'global_rejections': 9509}
+grid_checks Counter({('dispatch', 'PASS'): 11, ('active', 'Current'): 5, ('active', 'GLOBAL_COST_UNVERIFIED'): 1, ('frontier', 'Current'): 1})
+wait_summaries 4 log_bytes 67934
+stable_gap_s 10.360050827
+B2O_87068 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('BRIDGE_SIGINT', None, None), ('BRIDGE_EXITED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B2O_87068 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B2O_87068 explorer_launch_identity.json [('EMPTY', None, None)]
+B2O_87068 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B2O_87068 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B2O_87068 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B2O_87068 PERSISTENT_GET_STATE PASS
+oracle None None NOT_APPLICABLE
+collector samples 109 map bytes 97446
+RViz disabled; Gazebo and Nav2 observed
+rviz_imu_plugin/Imu' failed 0
+active samplers with a different type 0
+Failed to meet update rate 0
+failed to send response 0
+no active groups, container absent 1863db9749ae6f48ca60e02b9b704548f8e7f25cbbd27168e20dbb47674ce586
+B2O_87068 12 Counter({'5': 11, '4': 1}) retry 0
+{"parameters": 44, "run_id": "CH2_FORMAL_ORIGINAL_MRTSP_S2_87068", "status": "PASS", "warning": null}
+samples 16 RMW {'1': ['python3', True], '139': ['python3', True], '168': ['python3', True], '187': ['python3', True], '259': ['create', True], '260': ['parameter_bridg', True], '261': ['image_bridge', True], '263': ['relay', True], '264': ['robot_state_pub', True], '265': ['ekf_node', True], '499': ['ros2', True], '505': ['python3', True], '518': ['async_slam_tool', True], '519': ['controller_serv', True], '522': ['smoother_server', True], '523': ['planner_server', True], '524': ['route_server', True], '530': ['behavior_server', True], '531': ['bt_navigator', True], '534': ['waypoint_follow', True], '535': ['velocity_smooth', True], '536': ['collision_monit', True], '537': ['opennav_docking', True], '538': ['lifecycle_manag', True], '772': ['python3', True], '851': ['ros2', True], '854': ['python3', True], '956': ['frontier_explor', True], '1102': ['python3', True], '1145': ['python3', True]}
+errors []
+B2O_87068 PASS pid 260 signal/end lines 593 594 wait_ms 129.74 files 17 min_margin_ms 799.91
+FRONTIER_COMPLETION reason=ALL_REMAINING_FRONTIERS_INELIGIBLE {'run_id': 'CH2_FORMAL_ORIGINAL_MRTSP_S2_87068', 'session_id': 'DISABLED', 'rounds': '42', 'pairs': '21', 'excluded': '1', 'elapsed_ns': '20117924898', 'raw_ns': '114550000000', 'global_ns': '114710000000'}

@@ -1,0 +1,14 @@
+set -eo pipefail
+export CMAKE_BUILD_PARALLEL_LEVEL=2 MAKEFLAGS=-j2
+env|grep -E '^(CMAKE_BUILD_PARALLEL_LEVEL|MAKEFLAGS)='
+I=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59
+test "$(docker image inspect autonomous-exploration-benchmark:jazzy-harmonic --format '{{.Id}}')" = "$I"
+docker run --rm --network none --pull=never --user "$(id -u):$(id -g)" -e HOME=/tmp -e CMAKE_BUILD_PARALLEL_LEVEL -e MAKEFLAGS -v "$PWD/ws:/work" -v "$PWD/deploy:/validation" -v "$HOME/frontier_exploration_ros2:/exp:ro" -w /work "$I" bash -ec '
+source /opt/ros/jazzy/setup.bash
+env|grep -E "^(CMAKE_BUILD_PARALLEL_LEVEL|MAKEFLAGS)="
+test "$CMAKE_BUILD_PARALLEL_LEVEL" = 2; test "$MAKEFLAGS" = -j2
+colcon build --base-paths /exp --executor sequential --install-base /validation/install --cmake-args -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DFRONTIER_EXPLORATION_SOURCE_REVISION_OVERRIDE=offline-test
+! grep -q -- -DNDEBUG build/*/compile_commands.json || exit 5
+source /validation/install/setup.bash
+ctest --test-dir build/frontier_exploration_ros2 -R "^test_" --output-on-failure -j1
+'

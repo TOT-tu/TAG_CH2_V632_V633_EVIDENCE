@@ -1,0 +1,33 @@
+set -eo pipefail
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/source"
+name=$1
+p=$2
+test -s "$name.closed"
+test -z "$(docker ps -q)"
+test ! -e "$p.blocked"
+python3 pilot_tools/sessions.py "$p" |tee "$name.sessions"
+python3 pilot_tools/closure.py "$p" |tee "$name.closure"
+grep -q 'run_exit=0 remove_exit=0 absent_exit=1' "$p.cleanup.txt"
+grep -q 'oracle_cleanup=' "$p/episode/process_cleanup_summary.txt"
+python3 pilot_tools/audit.py "$p" "$PWD" |tee "$name.checked"
+python3 pilot_tools/project.py "$p" |tee "$name.roi"
+python3 pilot_tools/motion.py "$p" |tee "$name.motion"
+log="$p/episode/frontier_explorer.log"
+if [[ $name == B2O ]];then
+ grep -q "MRTSP config: solver='dp', dp_candidate_limit=12, dp_planning_horizon=8" "$log"
+ grep -q 'Sending frontier goal (mrtsp)' "$log"
+ grep -q 'oracle_cleanup=NOT_APPLICABLE' "$p/episode/process_cleanup_summary.txt"
+else
+ grep -q 'FULL_ENDPOINTS .*clusters=[1-9]' "$log"
+fi
+! grep -q 'ENDPOINT_WAIT_EXHAUSTED' "$log" || exit 2
+python3 pilot_tools/endpoints.py "$p" | tee "$name.endpoints"
+python3 pilot_tools/trace.py "${p##*/}" | tee "$name.trace"
+python3 pilot_tools/check.py "${p##*/}" | tee "$name.check"
+test "$(cat "$name.watchrc")" = 0
+python3 pilot_tools/portable.py "${p##*/}" |tee "$name.portable"
+python3 -B source/scripts/e1/readiness_responses.py "$p/episode" |tee "$name.responses"
+python3 pilot_tools/transport.py "$name" "$p"
+python3 bridge.py "$p" --capture |tee "$name.bridge"
+python3 pilot_tools/reason.py "$p" |tee "$name.reason"
+cp "$name.checked" "$name.review"

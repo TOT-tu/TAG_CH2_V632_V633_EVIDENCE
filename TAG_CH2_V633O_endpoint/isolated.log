@@ -1,0 +1,53 @@
+f1d5edf638534b9705b72746e1e8c9ef06092c614d3852a1fa5ee719a3c12237  /opt/benchmark_ws/install/bme_ros2_navigation/share/bme_ros2_navigation/config/navigation.yaml
+37126d0c53f139725f14e259cd34c75e362a544bec8c16cf0c356c68eeee61c5  /opt/benchmark_ws/install/bme_ros2_navigation/share/bme_ros2_navigation/launch/navigation_with_slam.launch.py
+8813cea52654d9c1c880886f18f6007addbf59a55d0bdce9c29f7862dc829fdb  /opt/benchmark_ws/launch.sh
+    rviz_launch_arg = DeclareLaunchArgument(
+        'rviz', default_value='true',
+    rviz_config_arg = DeclareLaunchArgument(
+        'rviz_config', default_value='navigation.rviz',
+    nav2_navigation_launch_path = os.path.join(
+        'navigation_launch.py'
+    # Launch rviz
+    rviz_node = Node(
+        package='rviz2',
+        executable='rviz2',
+        arguments=['-d', PathJoinSubstitution([pkg_bme_ros2_navigation, 'rviz', LaunchConfiguration('rviz_config')])],
+        condition=IfCondition(LaunchConfiguration('rviz')),
+    navigation_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(nav2_navigation_launch_path),
+    launchDescriptionObject.add_action(rviz_launch_arg)
+    launchDescriptionObject.add_action(rviz_config_arg)
+    launchDescriptionObject.add_action(rviz_node)
+    launchDescriptionObject.add_action(navigation_launch)
+    bt_loop_duration: 10
+    default_server_timeout: 20
+    wait_for_service_timeout: 1000
+    # 'default_nav_through_poses_bt_xml' and 'default_nav_to_pose_bt_xml' are use defaults:
+    lifecycle_nodes = [
+        'route_server',
+        'waypoint_follower',
+        'docking_server',
+                executable='route_server',
+                name='route_server',
+                package='nav2_waypoint_follower',
+                executable='waypoint_follower',
+                name='waypoint_follower',
+                name='docking_server',
+                parameters=[{'autostart': autostart}, {'node_names': lifecycle_nodes}],
+                        name='route_server',
+                        package='nav2_waypoint_follower',
+                        plugin='nav2_waypoint_follower::WaypointFollower',
+                        name='waypoint_follower',
+                        name='docking_server',
+                            {'autostart': autostart, 'node_names': lifecycle_nodes}
+<built-in function pidfd_open> <built-in function pidfd_send_signal>
+test_bridge_before_group (test_v633d.IsolationTests.test_bridge_before_group) ... ok
+test_real_quit_after_gate_failure (test_v633d.IsolationTests.test_real_quit_after_gate_failure) ... ok
+test_real_control_interrupt (test_v633h.Cleanup.test_real_control_interrupt) ... ok
+test_shutdown_scope (test_v633h.Cleanup.test_shutdown_scope) ... ok
+test_owned_benchmark_orphan (test_v633d.IsolationTests.test_owned_benchmark_orphan) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 16.274s
+
+OK

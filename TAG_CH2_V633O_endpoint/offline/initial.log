@@ -1,0 +1,184 @@
+MAKEFLAGS=-j2
+CMAKE_BUILD_PARALLEL_LEVEL=2
+MAKEFLAGS=-j2
+CMAKE_BUILD_PARALLEL_LEVEL=2
+Starting >>> frontier_exploration_ros2
+--- stderr: frontier_exploration_ros2
+/exp/src/frontier_explorer_core_dispatch.cpp: In member function ‘void frontier_exploration_ros2::FrontierExplorerCore::dispatch_goal_request(const std::string&, const geometry_msgs::msg::PoseStamped&, const std::string&, const std::optional<frontier_exploration_ros2::FrontierCandidate>&, const frontier_exploration_ros2::FrontierSequence&, const std::string&)’:
+/exp/src/frontier_explorer_core_dispatch.cpp:2021:3: warning: missing initializer for member ‘frontier_exploration_ros2::GoalDispatchRequest::tag_ch2_session_id’ [-Wmissing-field-initializers]
+ 2021 |   };
+      |   ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:186:58: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  186 |       return FrontierSearchResult{{first, second}, {1, 1}};
+      |                                                          ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:265:74: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  265 |     [](double) {return FrontierSearchResult{{candidate(4.0, 4.0)}, {1, 1}};});
+      |                                                                          ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:278:74: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  278 |     [](double) {return FrontierSearchResult{{candidate(4.0, 4.0)}, {1, 1}};});
+      |                                                                          ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:310:59: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  310 |         {candidate(4.0, 4.0), candidate(8.0, 8.0)}, {1, 1}};
+      |                                                           ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:335:15: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  335 |         {1, 1}};
+      |               ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:360:74: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  360 |     [](double) {return FrontierSearchResult{{candidate(9.0, 9.0)}, {1, 1}};});
+      |                                                                          ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:376:85: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  376 |       return FrontierSearchResult{{candidate(5.0, 5.0), candidate(7.0, 7.0)}, {1, 1}};
+      |                                                                                     ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:418:65: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  418 |       return FrontierSearchResult{{duplicate, duplicate}, {1, 1}};
+      |                                                                 ^
+/exp/test/test_tag_ch2_v6_1_explorer_acceptance.cpp: In member function ‘virtual void frontier_exploration_ros2::{anonymous}::TagCh2V61ExplorerAcceptance_VerifiedExhaustionWindow_Test::TestBody()’:
+/exp/test/test_tag_ch2_v6_1_explorer_acceptance.cpp:1458:32: warning: converting to ‘const geometry_msgs::msg::PoseStamped’ {aka ‘const geometry_msgs::msg::PoseStamped_<std::allocator<void> >’} from initializer list would use explicit constructor ‘geometry_msgs::msg::PoseStamped_<ContainerAllocator>::PoseStamped_(rosidl_runtime_cpp::MessageInitialization) [with ContainerAllocator = std::allocator<void>]’
+ 1458 |         c.dispatch_goal_request("navigate_to_pose", {}, native ? "frontier" : "tag_ch2_refinement",
+      |         ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1459 |           std::nullopt, {}, "test");
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~
+/exp/test/test_tag_ch2_v6_1_explorer_acceptance.cpp:1458:32: note: in C++11 and above a default constructor can be explicit
+---
+Finished <<< frontier_exploration_ros2 [1min 8s]
+
+Summary: 1 package finished [1min 9s]
+  1 package had stderr output: frontier_exploration_ros2
+Internal ctest changing into directory: /work/build/frontier_exploration_ros2
+Test project /work/build/frontier_exploration_ros2
+      Start  1: test_frontier_explorer_launch_parameter_types
+ 1/13 Test  #1: test_frontier_explorer_launch_parameter_types ...   Passed   42.77 sec
+      Start  2: test_frontier_snapshot_and_search
+ 2/13 Test  #2: test_frontier_snapshot_and_search ...............   Passed    0.16 sec
+      Start  3: test_ours_endgame
+ 3/13 Test  #3: test_ours_endgame ...............................   Passed    3.59 sec
+      Start  4: test_unified_navigation_dispatch
+ 4/13 Test  #4: test_unified_navigation_dispatch ................   Passed    0.10 sec
+      Start  5: test_preemption_flow
+ 5/13 Test  #5: test_preemption_flow ............................   Passed    0.09 sec
+      Start  6: test_qos_utils
+ 6/13 Test  #6: test_qos_utils ..................................   Passed    0.24 sec
+      Start  7: test_frontier_suppression
+ 7/13 Test  #7: test_frontier_suppression .......................   Passed    0.10 sec
+      Start  8: test_decision_map_and_mrtsp
+ 8/13 Test  #8: test_decision_map_and_mrtsp .....................   Passed    0.32 sec
+      Start  9: test_mrtsp_solver
+ 9/13 Test  #9: test_mrtsp_solver ...............................   Passed    0.09 sec
+      Start 10: test_control_service_and_idle
+10/13 Test #10: test_control_service_and_idle ...................   Passed    4.53 sec
+      Start 11: test_candidate_export
+11/13 Test #11: test_candidate_export ...........................   Passed    0.21 sec
+      Start 12: test_frontier_selection_policy
+12/13 Test #12: test_frontier_selection_policy ..................   Passed    0.09 sec
+      Start 13: test_tag_ch2_v6_1_explorer_acceptance
+13/13 Test #13: test_tag_ch2_v6_1_explorer_acceptance ...........***Failed    0.67 sec
+-- run_test.py: invoking following command in '/work/build/frontier_exploration_ros2':
+ - /work/build/frontier_exploration_ros2/test_tag_ch2_v6_1_explorer_acceptance --gtest_output=xml:/work/build/frontier_exploration_ros2/test_results/frontier_exploration_ros2/test_tag_ch2_v6_1_explorer_acceptance.gtest.xml
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 25 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 25 tests from TagCh2V61ExplorerAcceptance
+[ RUN      ] TagCh2V61ExplorerAcceptance.V624ActiveClockAndSafety
+[       OK ] TagCh2V61ExplorerAcceptance.V624ActiveClockAndSafety (149 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V624RecordedLeads
+[       OK ] TagCh2V61ExplorerAcceptance.V624RecordedLeads (1 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V624FutureAtDispatchStillRejected
+[       OK ] TagCh2V61ExplorerAcceptance.V624FutureAtDispatchStillRejected (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V621CancelBoundary
+[       OK ] TagCh2V61ExplorerAcceptance.V621CancelBoundary (3 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V621RecoveryGrace
+[       OK ] TagCh2V61ExplorerAcceptance.V621RecoveryGrace (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V621Continuity
+[       OK ] TagCh2V61ExplorerAcceptance.V621Continuity (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V618BPreemptionAndFinalBoundary
+[       OK ] TagCh2V61ExplorerAcceptance.V618BPreemptionAndFinalBoundary (2 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V618BEscapeAndCache
+[       OK ] TagCh2V61ExplorerAcceptance.V618BEscapeAndCache (2 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V618BKnownGoalAndLiveInvalidation
+[       OK ] TagCh2V61ExplorerAcceptance.V618BKnownGoalAndLiveInvalidation (8 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V618BNoEligibleGoalIsNotCompletion
+[       OK ] TagCh2V61ExplorerAcceptance.V618BNoEligibleGoalIsNotCompletion (1 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V618BProjectionAndRawPair
+[       OK ] TagCh2V61ExplorerAcceptance.V618BProjectionAndRawPair (3 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V618BArchived87003Scheduler
+/exp/test/test_tag_ch2_v6_1_explorer_acceptance.cpp:658: Skipped
+Use test/prepare_v618b_replay.py for the external archive
+
+[  SKIPPED ] TagCh2V61ExplorerAcceptance.V618BArchived87003Scheduler (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.DispatchVetoWaitsUntilRecoveryDeadline
+[       OK ] TagCh2V61ExplorerAcceptance.DispatchVetoWaitsUntilRecoveryDeadline (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.FeedbackReselectsAndReleases
+[       OK ] TagCh2V61ExplorerAcceptance.FeedbackReselectsAndReleases (14 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.D01_To_D14_IdentityAndTypedRouting
+[       OK ] TagCh2V61ExplorerAcceptance.D01_To_D14_IdentityAndTypedRouting (3 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.E01_To_E12_RecoveryStopAndIsolation
+[       OK ] TagCh2V61ExplorerAcceptance.E01_To_E12_RecoveryStopAndIsolation (3 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V633BFiveModesAndWatchdog
+original_mrtsp EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="EXPLORATION_RECOVERY_EXHAUSTED:NO_VERIFIED_ENDPOINT" reason_category=RECOVERY_BUDGET_EXHAUSTED run_id="v633b-test"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=21000000000 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+FULL_PLANCOST_DP_V1 EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="EXPLORATION_RECOVERY_EXHAUSTED:NO_VERIFIED_ENDPOINT" reason_category=RECOVERY_BUDGET_EXHAUSTED run_id="v633b-test"  session_id="exp-v6-1" monotonic_timestamp_ns=21000000000 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+FULL_PLANCOST_DA_V1 EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="EXPLORATION_RECOVERY_EXHAUSTED:NO_VERIFIED_ENDPOINT" reason_category=RECOVERY_BUDGET_EXHAUSTED run_id="v633b-test"  session_id="exp-v6-1" monotonic_timestamp_ns=21000000000 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+FULL_PLANCOST_DIRECTION_V1 EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="EXPLORATION_RECOVERY_EXHAUSTED:NO_VERIFIED_ENDPOINT" reason_category=RECOVERY_BUDGET_EXHAUSTED run_id="v633b-test"  session_id="exp-v6-1" monotonic_timestamp_ns=21000000000 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+FULL_PLANCOST_DA_DIRECTION_V1 EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="EXPLORATION_RECOVERY_EXHAUSTED:NO_VERIFIED_ENDPOINT" reason_category=RECOVERY_BUDGET_EXHAUSTED run_id="v633b-test"  session_id="exp-v6-1" monotonic_timestamp_ns=21000000000 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[       OK ] TagCh2V61ExplorerAcceptance.V633BFiveModesAndWatchdog (18 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V633BTransientAndDefinitePendingVeto
+[       OK ] TagCh2V61ExplorerAcceptance.V633BTransientAndDefinitePendingVeto (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V633BLocalVetoAndNaturalCompletion
+[       OK ] TagCh2V61ExplorerAcceptance.V633BLocalVetoAndNaturalCompletion (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V633BInvalidAndEmpty
+[       OK ] TagCh2V61ExplorerAcceptance.V633BInvalidAndEmpty (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V633BArchived87023
+/exp/test/test_tag_ch2_v6_1_explorer_acceptance.cpp:1253: Skipped
+Use test/prepare_v633b_replay.py with the private 87023 archive
+
+[  SKIPPED ] TagCh2V61ExplorerAcceptance.V633BArchived87023 (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V633DNativeCannotEnableFullFeedback
+[       OK ] TagCh2V61ExplorerAcceptance.V633DNativeCannotEnableFullFeedback (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.V633BKnownEndpointNativeParity
+[       OK ] TagCh2V61ExplorerAcceptance.V633BKnownEndpointNativeParity (140 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.F12_OriginalMrtspPreservedAndConfigIsolated
+[       OK ] TagCh2V61ExplorerAcceptance.F12_OriginalMrtspPreservedAndConfigIsolated (0 ms)
+[ RUN      ] TagCh2V61ExplorerAcceptance.VerifiedExhaustionWindow
+/exp/test/test_tag_ch2_v6_1_explorer_acceptance.cpp:1493: Failure
+Value of: c.all_blocked_since_ns_
+  Actual: true
+Expected: false
+Google Test trace:
+/exp/test/test_tag_ch2_v6_1_explorer_acceptance.cpp:1444: original_mrtsp/restored
+
+[  FAILED  ] TagCh2V61ExplorerAcceptance.VerifiedExhaustionWindow (209 ms)
+[----------] 25 tests from TagCh2V61ExplorerAcceptance (567 ms total)
+
+[----------] Global test environment tear-down
+[==========] 25 tests from 1 test suite ran. (567 ms total)
+[  PASSED  ] 22 tests.
+[  SKIPPED ] 2 tests, listed below:
+[  SKIPPED ] TagCh2V61ExplorerAcceptance.V618BArchived87003Scheduler
+[  SKIPPED ] TagCh2V61ExplorerAcceptance.V633BArchived87023
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] TagCh2V61ExplorerAcceptance.VerifiedExhaustionWindow
+
+ 1 FAILED TEST
+-- run_test.py: return code 1
+-- run_test.py: inject classname prefix into gtest result file '/work/build/frontier_exploration_ros2/test_results/frontier_exploration_ros2/test_tag_ch2_v6_1_explorer_acceptance.gtest.xml'
+-- run_test.py: verify result file '/work/build/frontier_exploration_ros2/test_results/frontier_exploration_ros2/test_tag_ch2_v6_1_explorer_acceptance.gtest.xml'
+
+
+92% tests passed, 1 tests failed out of 13
+
+Label Time Summary:
+gtest     =  10.19 sec*proc (12 tests)
+pytest    =  42.77 sec*proc (1 test)
+
+Total Test time (real) =  52.98 sec
+
+The following tests FAILED:
+	 13 - test_tag_ch2_v6_1_explorer_acceptance (Failed)
+Errors while running CTest

@@ -1,0 +1,13 @@
+Explorer 4f3ef6f Debug, gtest, no NDEBUG. VerifiedExhaustionWindow exercises real FrontierExplorerCore and real search with synthetic grids, ROS time, wall clock and Action callbacks.
+T01–05 PASS five strategies, accepted prior frontier (O canceled, P/A/D/J succeeded), 14x14 unchanged raster, unknown global, advancing stamps => one completion, two dispatches including one return. No second watchdog completion.
+T06–07 PASS raw or global frozen => no completion, session disabled
+T08–09 PASS no prior action or confirmed abort => no completion, session disabled
+T10–12 PASS TF unavailable / invalid global frame / uncertain action => no completion, session disabled
+T13 PASS at 19 s enabled and zero completion
+T14 PASS fresh local + global at deadline => enabled, old wait cleared, no completion
+T15 PASS Stop supersedes deadline, no completion
+T16 PASS observation gap 9 s => no completion, session disabled
+T17 PASS 13/13 CTest including return retry regression
+T18 PASS Algorithm regression 55 incl 4 isolated skips, Jazzy isolated 5/5
+T19 PASS historical replay see history.log (no reclassification)
+T20 PARTIAL Corridor 3 stationary pre-Start pairs, two distinct stamps per stream. Separate metrics. No continuous 20 s history inferred.
