@@ -1,0 +1,15 @@
+[WARN] [1797796203.736312251] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797796203.736349862] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[WARN] [1797796215.975673891] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797796215.975709317] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[WARN] [1797796240.428403910] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797796240.428433836] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+Traceback (most recent call last):
+  File "/workspace/tag_ch2_ws/scripts/e2/../e1/readiness_responses.py", line 77, in <module>
+    print(json.dumps(assess(args.episode, args.before_start), sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tag_ch2_ws/scripts/e2/../e1/readiness_responses.py", line 29, in assess
+    check(lines and len(errors) <= 1, "EMPTY_LOG_OR_MULTIPLE_ERRORS")
+  File "/workspace/tag_ch2_ws/scripts/e2/../e1/readiness_responses.py", line 20, in check
+    raise ValueError(reason)
+ValueError: EMPTY_LOG_OR_MULTIPLE_ERRORS

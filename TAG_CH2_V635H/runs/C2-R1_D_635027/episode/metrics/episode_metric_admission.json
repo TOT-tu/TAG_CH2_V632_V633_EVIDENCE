@@ -1,0 +1,224 @@
+{
+  "analyzer_episode_complete": false,
+  "analyzer_return_dispatch_id": null,
+  "analyzer_return_goal_uuid": null,
+  "analyzer_return_success": false,
+  "cleanup_validation": {
+    "collector_closed": true,
+    "parsed": {
+      "algorithm_id": "FULL_PLANCOST_DIRECTION_V1",
+      "confirmed_cleanup_roles": [
+        "explorer_process",
+        "explorer_launch",
+        "benchmark_process",
+        "metrics_collector",
+        "control_session",
+        "tag_ch2_process",
+        "tag_ch2_launch"
+      ],
+      "expected_cleanup_roles": [
+        "explorer_process",
+        "explorer_launch",
+        "benchmark_process",
+        "metrics_collector",
+        "control_session",
+        "tag_ch2_process",
+        "tag_ch2_launch"
+      ],
+      "fields": {
+        "application_stop": "CONFIRMED",
+        "cleanup_benchmark_process": "CONFIRMED",
+        "cleanup_control_session": "CONFIRMED",
+        "cleanup_explorer_launch": "CONFIRMED",
+        "cleanup_explorer_process": "CONFIRMED",
+        "cleanup_metrics_collector": "CONFIRMED",
+        "cleanup_nav_stall_observer": "CONFIRMED",
+        "cleanup_nav_stall_observer_process": "CONFIRMED",
+        "cleanup_tag_ch2_launch": "CONFIRMED",
+        "cleanup_tag_ch2_process": "CONFIRMED",
+        "exploration_complete": "false",
+        "exploration_termination": "GLOBAL_BUDGET",
+        "explorer_stop_exit": "0",
+        "nav_stall_observer_flush": "CONFIRMED",
+        "oracle_before": "IDLE",
+        "oracle_cleanup": "CONFIRMED",
+        "oracle_reason": "OK",
+        "start_request_state": "SENT_CONFIRMED"
+      },
+      "missing_cleanup_roles": [],
+      "missing_or_invalid_fields": [],
+      "not_applicable_roles": [],
+      "oracle_recheck": "OK",
+      "status": "PASS",
+      "terminated_process_records": 8,
+      "unconfirmed": [],
+      "unconfirmed_cleanup_roles": []
+    },
+    "process_cleanup_pass": true
+  },
+  "collector_return_dispatch_id": null,
+  "collector_return_goal_uuid": null,
+  "collector_status": "PASS",
+  "completion_validation": {
+    "candidate_session_status": "VERIFIED",
+    "episode_complete": false,
+    "expected_run_id": "CH2_FORMAL_FULL_PLANCOST_DIRECTION_V1_corridor_C2_635027",
+    "exploration_phase_complete": false,
+    "explorer_stop_category": "GLOBAL_BUDGET_EXHAUSTED",
+    "explorer_stop_confidence": "STRUCTURED_EVENT",
+    "explorer_stop_event_observed": true,
+    "explorer_stop_evidence_path": "/evidence_parent/C2-R1_D_635027/episode/frontier_explorer.log",
+    "explorer_stop_reason": "PLANNER_RESOURCE_EXHAUSTED",
+    "explorer_stop_timestamp": 34565254180795,
+    "failed_return_attempt_count": 0,
+    "frontier_exhausted": false,
+    "initialization_stop_event_count": 1,
+    "latest_explorer_stop_event": {
+      "candidate_session_status": "VERIFIED",
+      "event_name": "EXPLORATION_SESSION_STOP_REQUESTED",
+      "monotonic_timestamp_ns": 34566120568247,
+      "reason": "Stopping exploration",
+      "reason_category": "USER_OR_CONTROL_STOP",
+      "run_id": "CH2_FORMAL_FULL_PLANCOST_DIRECTION_V1_corridor_C2_635027",
+      "session_id": "frontier-explorer-1797795425162492885-1",
+      "source_component": "frontier_explorer_core",
+      "source_function": "FrontierExplorerCore::stop_exploration_session"
+    },
+    "observed_run_id": "CH2_FORMAL_FULL_PLANCOST_DIRECTION_V1_corridor_C2_635027",
+    "primary_explorer_stop_event": {
+      "candidate_session_status": "VERIFIED",
+      "event_name": "EXPLORATION_SESSION_STOP_REQUESTED",
+      "monotonic_timestamp_ns": 34565254180795,
+      "reason": "PLANNER_RESOURCE_EXHAUSTED",
+      "reason_category": "GLOBAL_BUDGET_EXHAUSTED",
+      "run_id": "CH2_FORMAL_FULL_PLANCOST_DIRECTION_V1_corridor_C2_635027",
+      "session_id": "frontier-explorer-1797795425162492885-1",
+      "source_component": "frontier_explorer_core",
+      "source_function": "FrontierExplorerCore::stop_exploration_session"
+    },
+    "prior_return_attempts_closed": true,
+    "return_attempt_count": 0,
+    "return_attempts": [],
+    "return_chain_complete": false,
+    "return_conflict_reasons": [],
+    "return_goal_dispatch_id": null,
+    "return_goal_uuid": null,
+    "return_identity_conflict": false,
+    "return_incomplete_reasons": [
+      "MISSING_RETURN_BOUNDARY_EVENT"
+    ],
+    "return_success": false,
+    "run_identity_verified": true,
+    "satisficing_stop": false,
+    "source_file": "/evidence_parent/C2-R1_D_635027/episode/frontier_explorer.log",
+    "start_confirmed": true,
+    "structured_boundary_session": true,
+    "termination_confidence": "NOT_CONFIRMED",
+    "termination_reason": "NOT_CONFIRMED"
+  },
+  "episode_final_admission": "NOT_GRANTED",
+  "episode_id": "CH2_FORMAL_FULL_PLANCOST_DIRECTION_V1_corridor_C2_635027",
+  "evidence_quality": {
+    "errors": [],
+    "scientific_metrics_admission": "ELIGIBLE_FOR_REVIEW",
+    "state": "EVIDENCE_COMPLETE"
+  },
+  "metric_admission_status": "NOT_ADMITTED",
+  "raw_boundary_event_validation": {
+    "association_reasons": [],
+    "event_count": 1,
+    "reasons": [
+      "RAW_BOUNDARY_EVENTS_INCOMPLETE",
+      "RAW_BOUNDARY_EVENT_ORDER_INVALID",
+      "RAW_RETURN_DISPATCH_INVALID",
+      "RAW_RETURN_TERMINAL_INVALID",
+      "RAW_RETURN_UUID_INVALID"
+    ],
+    "status": "FAIL"
+  },
+  "raw_distance_measurement_status": "NOT_MEASURED",
+  "raw_metrics": {
+    "associations": [
+      {
+        "associated_distance_m": 2.2314243479947577e-16,
+        "association_method": "BOUNDED_LINEAR_INTERPOLATION",
+        "association_status": "PASS",
+        "event": "EXPLORATION_STARTED",
+        "event_id": "CH2_FORMAL_FULL_PLANCOST_DIRECTION_V1_corridor_C2_635027:1",
+        "interpolation_ratio": 0.5,
+        "left_cumulative_distance_m": 2.22823413635367e-16,
+        "left_odom_stamp_ns": 40960000000,
+        "rejection_reason": null,
+        "right_cumulative_distance_m": 2.2346145596358454e-16,
+        "right_odom_stamp_ns": 41000000000,
+        "source_sim_time_ns": 40980000000
+      }
+    ],
+    "distance_measurement_status": "NOT_MEASURED",
+    "distance_source": "odometry_accumulated_distance_m",
+    "episode_id": "CH2_FORMAL_FULL_PLANCOST_DIRECTION_V1_corridor_C2_635027",
+    "exploration_end_event": "FRONTIER_EXHAUSTED",
+    "explore_distance_m": "NOT_MEASURED",
+    "explore_time_s": "NOT_MEASURED",
+    "measurement_status": "NOT_MEASURED",
+    "missing_reasons": [
+      "TRUSTED_SIM_TIME_BOUNDARY_MISSING",
+      "EVENT_TIME_BOUNDARY_INVALID",
+      "ODOMETRY_ASSOCIATION_INCOMPLETE",
+      "FRONTIER_EXHAUSTED",
+      "RETURN_SUCCEEDED"
+    ],
+    "rejections": [],
+    "return_dispatch_id": null,
+    "return_distance_m": "NOT_MEASURED",
+    "return_goal_uuid": null,
+    "return_terminal_status": null,
+    "return_time_s": "NOT_MEASURED",
+    "source_event_ids": [
+      "CH2_FORMAL_FULL_PLANCOST_DIRECTION_V1_corridor_C2_635027:1"
+    ],
+    "time_domain": "sim",
+    "time_measurement_status": "NOT_MEASURED",
+    "total_distance_m": "NOT_MEASURED",
+    "total_time_s": "NOT_MEASURED"
+  },
+  "raw_time_measurement_status": "NOT_MEASURED",
+  "rejection_reasons": [
+    "RAW_BOUNDARY_EVENTS_INCOMPLETE",
+    "RAW_BOUNDARY_EVENT_ORDER_INVALID",
+    "RAW_RETURN_DISPATCH_INVALID",
+    "RAW_RETURN_TERMINAL_INVALID",
+    "RAW_RETURN_UUID_INVALID",
+    "RETURN_IDENTITY_MISMATCH"
+  ],
+  "return_identity_crosscheck": {
+    "analyzer_episode_complete": false,
+    "analyzer_return_dispatch_id": null,
+    "analyzer_return_goal_uuid": null,
+    "analyzer_return_success": false,
+    "metric_return_dispatch_id": null,
+    "metric_return_goal_uuid": null,
+    "status": "RETURN_IDENTITY_MISMATCH",
+    "termination_confidence": "NOT_CONFIRMED"
+  },
+  "runner_exit_code": 0,
+  "schema": "tag_ch2_episode_metric_admission_v1",
+  "start_identity_validation": {
+    "identity_sha256": "125765caacc79fb72d5cc423ae8892c3cc66b788bc28e353f501298249986d8f",
+    "plan_key": "dc706bf9fd859d1324e6f9c87315010912a4d5e5f4c945d14642c61ee0d37a8c",
+    "roi_definition_sha256": "504ec6a9df2d0642fab133639db45b0e0b8967aae169a5802982d1b3affbe141",
+    "scene_id": "corridor",
+    "seed_applied_to_simulator": "NOT_VERIFIED",
+    "start_alias": "C2",
+    "start_config_sha256": "e7e9936ffc291ee0c238719020f3322474d7aa0030f997f05d50f2abea4d967d",
+    "start_name": "C2",
+    "start_pose_world": [
+      0.0,
+      0.0,
+      0.1,
+      0.0
+    ],
+    "status": "PASS",
+    "world_sha256": "2b52a0ad88202c2f2b72f39a9101340ae9b9443c4245356c7a2c6ea11a5c07de"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "tag_ch2_endgame_runtime_comparison_v1",
+  "comparison": {
+    "image_id": {
+      "historical": "sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59",
+      "actual": "sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59",
+      "match": true
+    },
+    "runtime": {
+      "historical": "runc",
+      "actual": "runc",
+      "match": true
+    },
+    "network": {
+      "historical": "bridge",
+      "actual": "bridge",
+      "match": true
+    },
+    "shm_bytes": {
+      "historical": 1073741824,
+      "actual": 1073741824,
+      "match": true
+    },
+    "ROS_LOCALHOST_ONLY": {
+      "historical": "0",
+      "actual": "0",
+      "match": true
+    },
+    "DISPLAY": {
+      "historical": ":0",
+      "actual": ":0",
+      "match": true
+    },
+    "XAUTHORITY": {
+      "historical": "/tmp/c1_xauth",
+      "actual": "/tmp/c1_xauth",
+      "match": true
+    },
+    "LIBGL_ALWAYS_SOFTWARE": {
+      "historical": "0",
+      "actual": "0",
+      "match": true
+    },
+    "NVIDIA_DRIVER_CAPABILITIES": {
+      "historical": "all",
+      "actual": "all",
+      "match": true
+    },
+    "QT_X11_NO_MITSHM": {
+      "historical": "1",
+      "actual": "1",
+      "match": true
+    }
+  },
+  "xauthority_read_only": true,
+  "host_display_probe": "PASS",
+  "ros_domain_id": "223",
+  "historical_ros_domain_id": "223 (75001)",
+  "configured_rmw": "<unset>",
+  "actual_rmw": "NOT_VERIFIED_UNTIL_CAPTURE_DIRECT_QUERY",
+  "user_config": "",
+  "mounts": [
+    {
+      "Type": "bind",
+      "Source": "/home/robot/TAG_CH2_V635/runs",
+      "Destination": "/evidence_parent",
+      "Mode": "rw",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/home/robot/TAG_CH2_V634A/source",
+      "Destination": "/runtime_source",
+      "Mode": "ro",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/home/robot/TAG_CH2_V634A/deploy",
+      "Destination": "/validation",
+      "Mode": "ro",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/tmp/.X11-unix",
+      "Destination": "/tmp/.X11-unix",
+      "Mode": "rw",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/run/user/1000/gdm/Xauthority",
+      "Destination": "/tmp/c1_xauth",
+      "Mode": "ro",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/home/robot/frontier_exploration_ros2",
+      "Destination": "/workspace/frontier_exploration_ros2",
+      "Mode": "ro",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/home/robot/tag_ch2_ws",
+      "Destination": "/workspace/tag_ch2_ws",
+      "Mode": "ro",
+      "RW": false,
+      "Propagation": "rprivate"
+    }
+  ],
+  "expected_differences": [
+    "new source/build identities",
+    "isolated validation and evidence mounts",
+    "new run id",
+    "frozen Bookstore start spawn identity",
+    "formal comparison Endgame off"
+  ],
+  "pass": true,
+  "binding_checks": {
+    "domain": true,
+    "id": true,
+    "name": true,
+    "created": true,
+    "unique_env": true,
+    "unique_targets": true,
+    "/workspace/tag_ch2_ws": true,
+    "/workspace/frontier_exploration_ros2": true,
+    "/runtime_source": true,
+    "/validation": true,
+    "/evidence_parent": true,
+    "/tmp/.X11-unix": true,
+    "/tmp/c1_xauth": true
+  }
+}
