@@ -1,0 +1,12 @@
+set -eo pipefail
+for i in $(seq 87057 87064); do test -s B1J$i.review; done
+test -z "$(find runs -name '*.blocked' -print -quit)"
+case "$1" in
+ B2O) id=87065;;
+ B1J) id=87066; test -s B2O.review;;
+ C1J) id=87067; test -s B1J.review;;
+ *) exit 2;;
+esac
+test ! -e "$1.audit"
+bash -x pilot_tools/start "$1" 2>&1|tee "$1.audit"
+bash pilot_tools/review "$1" "runs/${1}_$id" 2>&1|tee "$1.accept"

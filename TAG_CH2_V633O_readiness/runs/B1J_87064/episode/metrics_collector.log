@@ -1,0 +1,23 @@
+[WARN] [1797768531.245822612] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797768531.245858018] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+Traceback (most recent call last):
+  File "/workspace/tag_ch2_ws/scripts/e2/../e1/../e2/collect_episode_metrics.py", line 387, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/workspace/tag_ch2_ws/scripts/e2/../e1/../e2/collect_episode_metrics.py", line 381, in main
+    try: rclpy.spin(n)
+         ^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+    result = coro.send(None)
+             ^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 588, in handler
+    gc.trigger()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/guard_condition.py", line 33, in trigger
+    with self.__gc:
+rclpy._rclpy_pybind11.InvalidHandle: cannot use Destroyable because destruction was requested

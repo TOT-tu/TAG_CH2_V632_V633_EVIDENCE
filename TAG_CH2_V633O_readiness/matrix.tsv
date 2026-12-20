@@ -1,0 +1,11 @@
+Check	Evidence	Outcome
+R1	same client instances via test_phases, second no scan or planner response refused	PASS
+R2	readiness_responses, recovered/duplicate/change_state/unknown/late/exit/parameters	PASS
+R3	Jazzy, E1 trap, host, freeze, G0–G2	PASS
+R4 G3–8	87057–60 and 87062–64 independent readbacks and clean exit	PASS 7
+R4 G3–8	87061 get_state recovered, 86 params, zero exit, clean	WARN accepted 1
+R4 G3–6	B2-O 87065 44 parameters, Start once	PASS
+R4 G7	B2-O exhausted no verified endpoint at 35 rounds, no return	FAIL HOLD
+R4 G8	12/12 canceled terminals, Stop idle maps, bridge and group empty	PASS
+R4	B1-J 87066 C1-J 87067	NOT_RUN
+V6.34	requires all three pilots	NOT_RUN

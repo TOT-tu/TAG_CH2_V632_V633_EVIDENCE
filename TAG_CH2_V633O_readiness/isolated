@@ -1,0 +1,14 @@
+set -eo pipefail
+I=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59
+docker run --rm --network none --pull=never --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/algo:ro" -w /algo "$I" bash -ec '
+source /opt/ros/jazzy/setup.bash
+source /opt/benchmark_ws/install/setup.bash
+nav=$(ros2 pkg prefix bme_ros2_navigation)/share/bme_ros2_navigation
+sha256sum "$nav/config/navigation.yaml" "$nav/launch/navigation_with_slam.launch.py" /opt/benchmark_ws/launch.sh
+grep -E "rviz|navigation_launch" "$nav/launch/navigation_with_slam.launch.py"
+grep -E "default_server_timeout|wait_for_service_timeout|bt_loop_duration|bt_xml" "$nav/config/navigation.yaml"
+grep -E "route_server|waypoint_follower|docking_server|lifecycle_nodes" /opt/ros/jazzy/share/nav2_bringup/launch/navigation_launch.py
+python3 -c "import os, signal; print(os.pidfd_open, signal.pidfd_send_signal)"
+export TAG_CH2_ISOLATED_JAZZY=1 PYTHONPATH="/algo:/algo/scripts/e1:/algo/scripts/e2:$PYTHONPATH" PYTHONDONTWRITEBYTECODE=1
+python3 -m unittest -v test_v633d.IsolationTests.test_bridge_before_group test_v633d.IsolationTests.test_real_quit_after_gate_failure test_v633h.Cleanup.test_real_control_interrupt test_v633h.Cleanup.test_shutdown_scope test_v633d.IsolationTests.test_owned_benchmark_orphan
+'

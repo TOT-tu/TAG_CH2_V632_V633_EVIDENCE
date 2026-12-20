@@ -1,0 +1,22 @@
+set -eo pipefail
+python3 replay.py
+guard=source/scripts/e1/readiness_responses.py; test -e "$guard" || guard=readiness_responses.py
+for i in $(seq 87057 87064);do
+ if test -s "B1J$i.bridge"; then
+   python3 -B "$guard" "runs/B1J_$i/episode"|cmp - "B1J$i.responses"
+   python3 bridge.py "runs/B1J_$i"|tee /dev/stderr|cmp - "B1J$i.bridge"
+ fi
+done
+for n in B2O_87065 B1J_87066 C1J_87067;do
+ if test "$n" = B2O_87065; then
+   python3 hold.py "$n"|cmp - B2O.hold
+   python3 bridge.py "runs/$n"|cmp - B2O.bridge
+   python3 -B "$guard" "runs/$n/episode" --before-start|cmp - B2O.precheck
+   continue
+ fi
+ if test -s "${n:0:3}.bridge"; then
+   python3 -B "$guard" "runs/$n/episode"|cmp - "${n:0:3}.responses"
+   python3 bridge.py "runs/$n"|tee /dev/stderr|cmp - "${n:0:3}.bridge"
+   python3 pilot_tools/portable.py "$n"|cmp - "${n:0:3}.portable"
+ fi
+done

@@ -1,0 +1,20 @@
+set -eo pipefail
+test "$(cat build.rc)" = 0
+test -z "$(docker ps -q)"
+test "$(grep -c '^MAKEFLAGS=-j2$' build.log)" = 2
+test "$(grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log)" = 2
+test "$DISPLAY" = :0
+test "$XAUTHORITY" = /run/user/1000/gdm/Xauthority
+test -r "$XAUTHORITY"
+test -w runs
+test -z "$(git -C source status --porcelain)"
+bash pre | tee "$1.pre"
+cp environment.log "$1.environment"
+test -z "$(docker ps -q)"
+grep -q llvmpipe environment.log
+grep -q HOST_DISPLAY_PASS environment.log
+grep -q 'uid=0' environment.log
+test -s install.sha256
+diff -u ../TAG_CH2_V633O_bridge/deployment.sha256 deployment.sha256 >"$1.deploydiff" || test $? = 1
+test -s "$1.deploydiff"
+bash pilot_tools/run "$1"

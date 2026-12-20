@@ -1,0 +1,15 @@
+set -eo pipefail
+export D=$PWD
+name=$1; id=$2; p=B1J_$id
+test "$(cat "$name.rc")" = 0
+test "$(cat "$name.watchrc")" = 0
+test -s "$name.closed"
+python3 audit.py "$p" | tee "$name.trace"
+python3 crosscheck.py "$p" | tee "$name.cross"
+python3 check.py "$p" | tee "$name.check"
+test -z "$(docker ps -q)"
+test -z "$(ps -eo comm= | grep -E '^(gz|gzserver|gzclient|frontier_explor|slam_toolbox|bt_navigator|planner_server|controller_server|ros2|rviz2)$' || true)"
+python3 -B source/scripts/e1/readiness_responses.py "runs/$p/episode" |tee "$name.responses"
+python3 transport.py "$name"
+python3 bridge.py "runs/$p" --capture |tee "$name.bridge"
+date -Ins >"$name.review"
