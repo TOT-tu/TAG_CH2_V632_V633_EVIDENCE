@@ -1,0 +1,12 @@
+import re
+from pathlib import Path
+for path in sorted(Path.home().glob('TAG_CH2_V633*/runs/*/episode/benchmark.log')):
+ lines=path.read_text().splitlines()
+ for n,t in enumerate(lines,1):
+  m=re.search(r'\[([\d.]+)\].*failed to send response to /([^/]+)/change_state \(timeout\)',t)
+  if not m:continue
+  t1,node=m.groups()
+  hits=[(i,x.group(1)) for i,l in enumerate(lines[:n-1],1) if (x:=re.search(r'\[([\d.]+)\].*lifecycle_manager_navigation.*Configuring '+node,l))]
+  if not hits:continue
+  i,t0=hits[-1]
+  print(path.parents[1].name,node,i,n,'manager log to response send timeout ms',round(1000*(float(t1)-float(t0)),3))

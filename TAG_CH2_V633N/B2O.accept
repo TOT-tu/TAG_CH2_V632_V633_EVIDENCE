@@ -1,0 +1,43 @@
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 5 groups verified
+parameters 44 session ['SESSION_STARTED', 'STATE', 'START_RESPONSE', 'STATE', 'STOP_RESPONSE', 'IDLE_CONFIRMED'] pose error 0.0033816837868996044
+INITIAL_WAIT 12 last ACTIVE
+FINAL_CONFIRMATION 1 last ACTIVE
+B2O_87039 shutdown_line 612 post_signal_exits [(696, ' [parameter_bridge-3', '-6'), (718, ' [collision_monitor-10', '-11')]
+repeat_shutdown False
+local_veto_lead_ms [10.0] reasons Counter({'active frontier considered complete by goal_preemption_complete_if_within_m': 7, 'Current frontier target is blocked in global costmap': 2, 'Current frontier target is blocked in local costmap': 1, 'LOCAL_GRID_STALE_OR_FUTURE': 1})
+identity readiness parameters OK ORIGINAL_MRTSP
+closure OK 12 Counter({'5': 11, '4': 1}) 0 Counter()
+PASS PASS ['exploration_complete=true', 'exploration_termination=FRONTIER_EXHAUSTED']
+{'explore_distance_m': 39.8734, 'explore_time_s': 70.49, 'return_distance_m': 13.8877, 'return_time_s': 22.93, 'total_distance_m': 53.7611, 'total_time_s': 93.42}
+{'exploration_end': 99.9848, 'return_succeeded': 100.0}
+{"name": "B2O_87039", "goals": 12, "decisions": 0, "planner": null, "explore_distance_m": 39.8734, "explore_time_s": 70.49, "return_distance_m": 13.8877, "return_time_s": 22.93, "total_distance_m": 53.7611, "total_time_s": 93.42, "exploration_end": 99.9848, "return_succeeded": 100.0}
+first_after_start 3021 39522 7.6438
+intermediate_30s 30637 39522 77.5189
+intermediate_60s 39470 39522 99.8684
+exploration_end 39516 39522 99.9848
+return_succeeded 39522 39522 100.0
+cleanup_final 39522 39522 100.0
+return_map_delta_m 0.0727
+odom 783 first_30cm_s 3.35 last_2cm_window_s 1.44
+series_end 125.65 53.761104319389474
+end_odom_xy (-5.76661610086879, 3.9572340882507855)
+mapped core SHA256 a45cc5317c3b26e30926b685f914e8a226e46f2acae6bbb5d0c5bf66ff660556
+mode original_mrtsp strategy original_mrtsp label MRTSP_ENDPOINTS
+strategy_alignment PASS
+audit_rows 25 sum_over_logged_searches {'invalid': 0, 'clusters': 202, 'excluded': 27, 'raw_rejections': 7935, 'global_rejections': 8314}
+grid_checks Counter({('dispatch', 'PASS'): 11, ('active', 'Current'): 3, ('active', 'LOCAL_GRID_STALE_OR_FUTURE'): 1})
+wait_summaries 0 log_bytes 55427
+stable_gap_s 13.255102473
+B2O_87039 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('GRACE_EXPIRED', 'SIGINT', None), ('BEFORE', 'SIGTERM', None), ('AFTER', 'SIGTERM', 'SENT'), ('EMPTY', 'SIGTERM', None)]
+B2O_87039 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B2O_87039 explorer_launch_identity.json [('EMPTY', None, None)]
+B2O_87039 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B2O_87039 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B2O_87039 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B2O_87039 PERSISTENT_GET_STATE PASS
+oracle None None NOT_APPLICABLE
+collector samples 103 map bytes 96525
+Traceback (most recent call last):
+  File "/home/robot/TAG_CH2_V633N/check.py", line 52, in <module>
+    assert all('rviz2-' not in l and 'process has died' not in l for l in lines)
+AssertionError

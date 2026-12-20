@@ -1,0 +1,30 @@
+{
+  "schema": "tag_ch2_nav_stall_observer_config_v2",
+  "limits": {
+    "max_output_bytes": 104857600,
+    "max_costmap_bytes": 41943040,
+    "max_high_rate_bytes": 52428800,
+    "max_metadata_bytes": 10485760,
+    "max_stall_proxy_events_per_goal": 2,
+    "max_costmap_snapshots_per_episode": 16,
+    "max_costmap_bytes_per_episode": 41943040
+  },
+  "sampling_hz": {"odom": 10, "velocity": 10, "feedback": 5, "clock": 2},
+  "topics": {
+    "clock": "/clock",
+    "odom": "/odom",
+    "navigate_action": "/navigate_to_pose",
+    "global_costmap": "/global_costmap/costmap",
+    "local_costmap": "/local_costmap/costmap",
+    "upstream_velocity": "/cmd_vel_nav",
+    "collision_monitor_input": "/cmd_vel_smoothed",
+    "collision_monitor_output": "/cmd_vel"
+  },
+  "topic_message_types": {
+    "upstream_velocity": "geometry_msgs/msg/Twist",
+    "collision_monitor_input": "geometry_msgs/msg/Twist",
+    "collision_monitor_output": "geometry_msgs/msg/Twist"
+  },
+  "source_status": "BOOKSTORE_STATIC_TOPIC_GRAPH_VERIFIED",
+  "dynamic_velocity_flow_status": "DYNAMIC_VELOCITY_FLOW_NOT_YET_VERIFIED"
+}

@@ -1,0 +1,131 @@
+{
+  "analyzer_episode_complete": false,
+  "analyzer_return_dispatch_id": null,
+  "analyzer_return_goal_uuid": null,
+  "analyzer_return_success": false,
+  "cleanup_validation": {
+    "collector_closed": false,
+    "parsed": {
+      "algorithm_id": "FULL_PLANCOST_DA_DIRECTION_V1",
+      "confirmed_cleanup_roles": [
+        "benchmark_process",
+        "control_session"
+      ],
+      "expected_cleanup_roles": [
+        "explorer_process",
+        "explorer_launch",
+        "benchmark_process",
+        "metrics_collector",
+        "control_session",
+        "tag_ch2_process",
+        "tag_ch2_launch"
+      ],
+      "fields": {
+        "application_stop": "NOT_RUN",
+        "cleanup_benchmark_process": "CONFIRMED",
+        "cleanup_control_session": "CONFIRMED",
+        "cleanup_explorer_launch": "NOT_APPLICABLE",
+        "cleanup_explorer_process": "NOT_APPLICABLE",
+        "cleanup_metrics_collector": "NOT_APPLICABLE",
+        "cleanup_nav_stall_observer": "NOT_APPLICABLE",
+        "cleanup_tag_ch2_launch": "NOT_APPLICABLE",
+        "cleanup_tag_ch2_process": "NOT_APPLICABLE",
+        "exploration_complete": "NOT_VERIFIED",
+        "exploration_termination": "NOT_RUN",
+        "explorer_stop_exit": "0",
+        "oracle_cleanup": "NOT_APPLICABLE",
+        "stage_aborted": "PRE_START_LIFECYCLE_FAIL",
+        "start_request_state": "NOT_SENT"
+      },
+      "missing_cleanup_roles": [],
+      "missing_or_invalid_fields": [
+        "application_stop",
+        "cleanup_unconfirmed:explorer_launch",
+        "cleanup_unconfirmed:explorer_process",
+        "cleanup_unconfirmed:metrics_collector",
+        "cleanup_unconfirmed:tag_ch2_launch",
+        "cleanup_unconfirmed:tag_ch2_process",
+        "oracle_cleanup",
+        "start_request_state",
+        "unconfirmed_cleanup"
+      ],
+      "not_applicable_roles": [],
+      "oracle_recheck": "PRE_UNKNOWN",
+      "status": "FAIL",
+      "terminated_process_records": 2,
+      "unconfirmed": [
+        "exploration_complete=NOT_VERIFIED"
+      ],
+      "unconfirmed_cleanup_roles": [
+        "explorer_process",
+        "explorer_launch",
+        "metrics_collector",
+        "tag_ch2_process",
+        "tag_ch2_launch"
+      ]
+    },
+    "process_cleanup_pass": false
+  },
+  "collector_return_dispatch_id": null,
+  "collector_return_goal_uuid": null,
+  "collector_status": "NOT_MEASURED",
+  "completion_validation": {},
+  "episode_final_admission": "NOT_GRANTED",
+  "episode_id": "CH2_FORMAL_FULL_PLANCOST_DA_DIRECTION_V1_S1_87040",
+  "evidence_quality": {},
+  "metric_admission_status": "NOT_ADMITTED",
+  "raw_boundary_event_validation": {
+    "association_reasons": [
+      "BOUNDARY_ASSOCIATIONS_MISSING"
+    ],
+    "event_count": 0,
+    "reasons": [
+      "RAW_BOUNDARY_EVENTS_MISSING"
+    ],
+    "status": "FAIL"
+  },
+  "raw_distance_measurement_status": "NOT_MEASURED",
+  "raw_metrics": {},
+  "raw_time_measurement_status": "NOT_MEASURED",
+  "rejection_reasons": [
+    "BOUNDARY_ASSOCIATIONS_MISSING",
+    "CLEANUP_NOT_CONFIRMED",
+    "COLLECTOR_EVIDENCE_MISSING",
+    "COLLECTOR_FINALIZATION_NOT_CONFIRMED",
+    "EPISODE_IDENTITY_MISMATCH",
+    "ORACLE_PRE_UNKNOWN",
+    "RAW_BOUNDARY_EVENTS_MISSING",
+    "RETURN_IDENTITY_MISMATCH",
+    "RUNNER_NONZERO_EXIT"
+  ],
+  "return_identity_crosscheck": {
+    "analyzer_episode_complete": false,
+    "analyzer_return_dispatch_id": null,
+    "analyzer_return_goal_uuid": null,
+    "analyzer_return_success": false,
+    "metric_return_dispatch_id": null,
+    "metric_return_goal_uuid": null,
+    "status": "RETURN_IDENTITY_MISMATCH",
+    "termination_confidence": null
+  },
+  "runner_exit_code": 1,
+  "schema": "tag_ch2_episode_metric_admission_v1",
+  "start_identity_validation": {
+    "identity_sha256": "2fde491e2307df516a5ee1e5c014023bd40297e73814cdb9329736e1cc494678",
+    "plan_key": "2e373a49353145ace953bba3c18c25a6566c313e9a50e299bf374f9f166b250e",
+    "roi_definition_sha256": "0769a1747ac43d15e99423ba4652859128ee4dcd532762542c4f1a3791d28882",
+    "scene_id": "bookstore",
+    "seed_applied_to_simulator": "NOT_VERIFIED",
+    "start_alias": "B1",
+    "start_config_sha256": "4f6e2b6afcfc5a15bac4cb894af86d65c1e21f5b637311f8c30f5189701eac69",
+    "start_name": "S1",
+    "start_pose_world": [
+      -4.691199323635215,
+      5.671028977989564,
+      0.11,
+      -2.653717756491
+    ],
+    "status": "PASS",
+    "world_sha256": "ff40af6491f64be438fbf6d40298d981ef7a5f5ffb7f4489aeee00d885121498"
+  }
+}

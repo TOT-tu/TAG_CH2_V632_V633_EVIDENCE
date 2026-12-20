@@ -1,0 +1,11 @@
+set -eo pipefail
+case "$1" in
+ B2O) id=87039;;
+ B1J) id=87040; bash after_shutdown B2O;;
+ C1J) id=87041; test -s B1J.review || bash after_shutdown B1J;;
+ *) exit 3;;
+esac
+test ! -e "$1.log"
+test -z "$(find runs -name '*.blocked' -print -quit)"
+bash -x start "$1" 2>&1|tee "$1.audit"
+bash review "$1" "runs/${1}_$id" 2>&1|tee "$1.accept"

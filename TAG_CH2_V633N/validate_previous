@@ -1,0 +1,10 @@
+set -eo pipefail
+test "$(cat build.rc)" = 0
+test -z "$(docker ps -q)"
+test -z "$(docker ps -aq --no-trunc|grep '^a261019ce6e1328c2cc9e41d93f1de76a435ba61c832287088a385ce90315f82' || true)"
+test -s ../TAG_CH2_V633M/runs/B1J_87038.blocked
+test -s ../TAG_CH2_V633M/runs/B2O_87037.blocked
+(cd ../TAG_CH2_V633M; python3 startup.py|cmp - B1J.startup; python3 j_cleanup.py|cmp - B1J.cleanup; bash hold_review|cmp - B2O.hold)
+test -z "$(grep -E '87039|87040|87041' ../TAG_CH2_RUN_ID_REGISTRY.json || true)"
+test -z "$(find ../TAG_CH2_V633*/runs -maxdepth 1 -name '*870[34][901]*'|grep -E '87039|87040|87041' || true)"
+echo 'Old HOLDS preserved. Previous J no Start, container absent. 3 independent pilot identities available.'

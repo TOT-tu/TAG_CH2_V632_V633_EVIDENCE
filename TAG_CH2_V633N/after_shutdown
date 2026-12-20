@@ -1,0 +1,13 @@
+set -eo pipefail
+case "$1" in B2O) id=87039;; B1J) id=87040;; *) exit 2;; esac
+test -z "$(docker ps -q)"
+test -s "$1.closed"
+test "$(cat "$1.rc")" = 0
+test "$(cat "$1.watchrc")" = 0
+test ! -e "runs/${1}_$id.blocked"
+test -s "$1.checked"
+test -s "$1.endpoints"
+python3 trace.py "${1}_$id"|cmp - "$1.trace"
+python3 shutdown.py "${1}_$id"|cmp - "$1.shutdown"
+grep -q 'FAIL exit' "$1.shutdown"
+test -s "$1.shutdown"

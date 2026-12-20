@@ -1,0 +1,537 @@
+MAKEFLAGS=-j2
+CMAKE_BUILD_PARALLEL_LEVEL=2
+MAKEFLAGS=-j2
+CMAKE_BUILD_PARALLEL_LEVEL=2
+Starting >>> frontier_exploration_ros2
+--- stderr: frontier_exploration_ros2
+/exp/src/frontier_explorer_core_dispatch.cpp: In member function ‘void frontier_exploration_ros2::FrontierExplorerCore::dispatch_goal_request(const std::string&, const geometry_msgs::msg::PoseStamped&, const std::string&, const std::optional<frontier_exploration_ros2::FrontierCandidate>&, const frontier_exploration_ros2::FrontierSequence&, const std::string&)’:
+/exp/src/frontier_explorer_core_dispatch.cpp:1944:3: warning: missing initializer for member ‘frontier_exploration_ros2::GoalDispatchRequest::tag_ch2_session_id’ [-Wmissing-field-initializers]
+ 1944 |   };
+      |   ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:186:58: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  186 |       return FrontierSearchResult{{first, second}, {1, 1}};
+      |                                                          ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:265:74: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  265 |     [](double) {return FrontierSearchResult{{candidate(4.0, 4.0)}, {1, 1}};});
+      |                                                                          ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:278:74: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  278 |     [](double) {return FrontierSearchResult{{candidate(4.0, 4.0)}, {1, 1}};});
+      |                                                                          ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:310:59: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  310 |         {candidate(4.0, 4.0), candidate(8.0, 8.0)}, {1, 1}};
+      |                                                           ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:335:15: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  335 |         {1, 1}};
+      |               ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:360:74: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  360 |     [](double) {return FrontierSearchResult{{candidate(9.0, 9.0)}, {1, 1}};});
+      |                                                                          ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:376:85: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  376 |       return FrontierSearchResult{{candidate(5.0, 5.0), candidate(7.0, 7.0)}, {1, 1}};
+      |                                                                                     ^
+/exp/test/test_candidate_export.cpp: In lambda function:
+/exp/test/test_candidate_export.cpp:418:65: warning: missing initializer for member ‘frontier_exploration_ros2::FrontierSearchResult::eligibility’ [-Wmissing-field-initializers]
+  418 |       return FrontierSearchResult{{duplicate, duplicate}, {1, 1}};
+      |                                                                 ^
+---
+Finished <<< frontier_exploration_ros2 [1min 33s]
+
+Summary: 1 package finished [1min 33s]
+  1 package had stderr output: frontier_exploration_ros2
+Internal ctest changing into directory: /work/build/frontier_exploration_ros2
+Test project /work/build/frontier_exploration_ros2
+      Start  1: test_frontier_explorer_launch_parameter_types
+ 1/13 Test  #1: test_frontier_explorer_launch_parameter_types ...   Passed   42.87 sec
+      Start  2: test_frontier_snapshot_and_search
+ 2/13 Test  #2: test_frontier_snapshot_and_search ...............   Passed    0.09 sec
+      Start  3: test_ours_endgame
+ 3/13 Test  #3: test_ours_endgame ...............................   Passed    3.53 sec
+      Start  4: test_unified_navigation_dispatch
+ 4/13 Test  #4: test_unified_navigation_dispatch ................   Passed    0.11 sec
+      Start  5: test_preemption_flow
+ 5/13 Test  #5: test_preemption_flow ............................   Passed    0.12 sec
+      Start  6: test_qos_utils
+ 6/13 Test  #6: test_qos_utils ..................................   Passed    0.11 sec
+      Start  7: test_frontier_suppression
+ 7/13 Test  #7: test_frontier_suppression .......................   Passed    0.10 sec
+      Start  8: test_decision_map_and_mrtsp
+ 8/13 Test  #8: test_decision_map_and_mrtsp .....................   Passed    0.32 sec
+      Start  9: test_mrtsp_solver
+ 9/13 Test  #9: test_mrtsp_solver ...............................   Passed    0.09 sec
+      Start 10: test_control_service_and_idle
+10/13 Test #10: test_control_service_and_idle ...................***Failed    4.28 sec
+-- run_test.py: invoking following command in '/work/build/frontier_exploration_ros2':
+ - /work/build/frontier_exploration_ros2/test_control_service_and_idle --gtest_output=xml:/work/build/frontier_exploration_ros2/test_results/frontier_exploration_ros2/test_control_service_and_idle.gtest.xml
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 45 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 13 tests from ControlCoreSessionTests
+[ RUN      ] ControlCoreSessionTests.StopExplorationSessionDisablesScheduling
+[       OK ] ControlCoreSessionTests.StopExplorationSessionDisablesScheduling (0 ms)
+[ RUN      ] ControlCoreSessionTests.StopExplorationSessionEmitsStructuredRecoveryEventBeforeReset
+EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="EXPLORATION_RECOVERY_EXHAUSTED:INPUT_REFRESH_COUNT_LIMIT" reason_category=RECOVERY_BUDGET_EXHAUSTED run_id="stop-event-run"  session_id="stop-event-session" monotonic_timestamp_ns=123456789 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[       OK ] ControlCoreSessionTests.StopExplorationSessionEmitsStructuredRecoveryEventBeforeReset (0 ms)
+[ RUN      ] ControlCoreSessionTests.StopReasonClassificationUsesProductionReasons
+[       OK ] ControlCoreSessionTests.StopReasonClassificationUsesProductionReasons (0 ms)
+[ RUN      ] ControlCoreSessionTests.TagCh2DecisionSuspendsOriginalDispatchAndAcceptsBoundResult
+[       OK ] ControlCoreSessionTests.TagCh2DecisionSuspendsOriginalDispatchAndAcceptsBoundResult (1 ms)
+[ RUN      ] ControlCoreSessionTests.InputRefreshReentersCandidateBatchAndDispatchesNewDecision
+[       OK ] ControlCoreSessionTests.InputRefreshReentersCandidateBatchAndDispatchesNewDecision (0 ms)
+[ RUN      ] ControlCoreSessionTests.TagCh2CancelInvalidatesPendingDecision
+[       OK ] ControlCoreSessionTests.TagCh2CancelInvalidatesPendingDecision (0 ms)
+[ RUN      ] ControlCoreSessionTests.TagCh2UncertainActionSubmissionStopsWithoutNewDecision
+[       OK ] ControlCoreSessionTests.TagCh2UncertainActionSubmissionStopsWithoutNewDecision (0 ms)
+[ RUN      ] ControlCoreSessionTests.TagCh2BoundedRedecisionDoesNotResetAcrossBatchChanges
+[       OK ] ControlCoreSessionTests.TagCh2BoundedRedecisionDoesNotResetAcrossBatchChanges (0 ms)
+[ RUN      ] ControlCoreSessionTests.InputRefreshFailureCounterIsSeparateFromDecisionAttempts
+[       OK ] ControlCoreSessionTests.InputRefreshFailureCounterIsSeparateFromDecisionAttempts (0 ms)
+[ RUN      ] ControlCoreSessionTests.StartExplorationSessionResetsSessionState
+[       OK ] ControlCoreSessionTests.StartExplorationSessionResetsSessionState (0 ms)
+[ RUN      ] ControlCoreSessionTests.StopAndStartSessionsPreserveOriginalStartPose
+[       OK ] ControlCoreSessionTests.StopAndStartSessionsPreserveOriginalStartPose (0 ms)
+[ RUN      ] ControlCoreSessionTests.ImmediateStopBlocksQueuedGoalCallbacksAndReselection
+[       OK ] ControlCoreSessionTests.ImmediateStopBlocksQueuedGoalCallbacksAndReselection (0 ms)
+[ RUN      ] ControlCoreSessionTests.GoalAcceptedAfterImmediateStopIsCanceledWithoutRedispatch
+[       OK ] ControlCoreSessionTests.GoalAcceptedAfterImmediateStopIsCanceledWithoutRedispatch (0 ms)
+[----------] 13 tests from ControlCoreSessionTests (3 ms total)
+
+[----------] 29 tests from FrontierControlNodeTests
+[ RUN      ] FrontierControlNodeTests.V633DRejectsCrossedStrategies
+[       OK ] FrontierControlNodeTests.V633DRejectsCrossedStrategies (38 ms)
+[ RUN      ] FrontierControlNodeTests.GridLookupUsesMapStampAndInverseDirection
+[INFO] [1797762994.737002104] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.737153537] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.737361175] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564759302787 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.737395219] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.737404235] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.737414344] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.737422329] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.737434262] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.737442998] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[INFO] [1797762994.737646228] [frontier_explorer]: FRONTIER_GRID_CHECK phase=test decision=0 batch=0 current_dispatch=0 source=map target=odom grid_ns=1797762994537500716 now_ns=1797762994737551360 tf_ns=1797762994537500716 x=2.5 y=2.5 threshold=50 dx=-1 dy=0 yaw=0 local_x=1.5 local_y=2.5 origin_x=0 origin_y=0 origin_yaw=0 resolution=1 width=10 height=10 mx=1 my=2 cost=97 result=Current frontier target is blocked in local costmap (cost=97)
+[INFO] [1797762994.737681353] [frontier_explorer]: FRONTIER_GRID_CHECK phase=test decision=0 batch=0 current_dispatch=0 source=map target=odom grid_ns=1797762994737500716 now_ns=1797762994737663470 tf_ns=1797762994737500716 x=2.5 y=2.5 threshold=50 dx=0 dy=0 yaw=0 local_x=2.5 local_y=2.5 origin_x=0 origin_y=0 origin_yaw=0 resolution=1 width=10 height=10 mx=2 my=2 cost=0 global_cost=0 result=PASS
+[INFO] [1797762994.788516823] [frontier_explorer]: FRONTIER_GRID_CHECK phase=test decision=0 batch=0 current_dispatch=0 source=map target=missing grid_ns=1797762994737500716 now_ns=1797762994737693135 tf_ns=0 x=2.5 y=2.5 threshold=50 result=LOCAL_TF_UNAVAILABLE
+[       OK ] FrontierControlNodeTests.GridLookupUsesMapStampAndInverseDirection (77 ms)
+[ RUN      ] FrontierControlNodeTests.FrontierExhaustedBoundaryPublishedOncePerEpisode
+[WARN] [1797762994.803757684] [frontier_explorer]: control_service_enabled=false is ignored when autostart=false; control service remains enabled
+[INFO] [1797762994.807005936] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.807038607] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.807145267] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="episode-observation-test"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564829089473 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.807177066] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.807188658] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.807199127] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.807206942] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.807213424] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.807220297] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+/exp/test/test_control_service_and_idle.cpp:982: Failure
+Expected equality of these values:
+  events.size()
+    Which is: 0
+  1U
+    Which is: 1
+
+[  FAILED  ] FrontierControlNodeTests.FrontierExhaustedBoundaryPublishedOncePerEpisode (19 ms)
+[ RUN      ] FrontierControlNodeTests.CurrentUnconfirmedTagCh2ResultsSafetyBlockProductionNode
+[INFO] [1797762994.827285777] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.827332995] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.827439624] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564849384482 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.827470492] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.827478477] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.827488305] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.827496340] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.827502532] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.827512771] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[ERROR] [1797762994.827596027] [frontier_explorer]: TAG_CH2 result for current request has unconfirmed query cleanup; entering SAFETY_BLOCKED
+[WARN] [1797762994.827637635] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="SAFETY_BLOCKED_QUERY_CLEANUP_UNCONFIRMED" reason_category=SAFETY_BLOCKED run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564849583023 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=9 decision_id=11 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[WARN] [1797762994.827735658] [frontier_explorer]: Published TAG_CH2 decision cancellation: SAFETY_BLOCKED_QUERY_CLEANUP_UNCONFIRMED
+[ERROR] [1797762994.827769000] [frontier_explorer]: TAG_CH2 result for current request has unconfirmed query cleanup; entering SAFETY_BLOCKED
+[WARN] [1797762994.827785912] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="SAFETY_BLOCKED_QUERY_CLEANUP_UNCONFIRMED" reason_category=SAFETY_BLOCKED run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564849732593 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=9 decision_id=11 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[WARN] [1797762994.827797503] [frontier_explorer]: Published TAG_CH2 decision cancellation: SAFETY_BLOCKED_QUERY_CLEANUP_UNCONFIRMED
+[       OK ] FrontierControlNodeTests.CurrentUnconfirmedTagCh2ResultsSafetyBlockProductionNode (19 ms)
+[ RUN      ] FrontierControlNodeTests.RejectsTagCh2SourceSequenceMappingMismatch
+[INFO] [1797762994.844851994] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.844895566] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.844991084] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564866934299 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.845021471] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.845029346] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.845040557] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.845048291] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.845138500] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.845150953] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[INFO] [1797762994.845227536] [frontier_explorer]: LIGHTWEIGHT_NONCERTIFIED_ESTIMATE decision=11 matrix=0 cleanup=confirmed
+[WARN] [1797762994.845244959] [frontier_explorer]: Rejecting TAG_CH2 result with source/sequence mapping mismatch
+[WARN] [1797762994.845256691] [frontier_explorer]: TAG_CH2 decision cancelled: SOURCE_SEQUENCE_MAPPING_MISMATCH
+[       OK ] FrontierControlNodeTests.RejectsTagCh2SourceSequenceMappingMismatch (17 ms)
+[ RUN      ] FrontierControlNodeTests.RecoveryDoesNotImplicitlySelectBaselineMode
+[INFO] [1797762994.862029936] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.862088416] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.862187912] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564884132860 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.862216735] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.862224570] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.862235551] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.862243235] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.862260437] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.862267911] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[WARN] [1797762994.862348752] [frontier_explorer]: Published TAG_CH2 decision cancellation: FULL_PLANCOST_RECOVERABLE_FAILURE: PREPARATION_TIMEOUT
+[WARN] [1797762994.862360624] [frontier_explorer]: TAG_CH2 decision cancelled: FULL_PLANCOST_RECOVERABLE_FAILURE: PREPARATION_TIMEOUT
+[       OK ] FrontierControlNodeTests.RecoveryDoesNotImplicitlySelectBaselineMode (17 ms)
+[ RUN      ] FrontierControlNodeTests.FullPlanCostUnusablePartialDoesNotRequestBaselineFallback
+[INFO] [1797762994.879646608] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.879692755] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.879787341] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564901732109 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.879817818] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.879825813] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.879835251] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.879843136] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.879849938] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.879856781] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[WARN] [1797762994.879938123] [frontier_explorer]: Published TAG_CH2 decision cancellation: FULL_PLANCOST_RECOVERABLE_FAILURE: PARTIAL_MATRIX_UNUSABLE:NO_EXACT_K_SEQUENCE
+[WARN] [1797762994.879949675] [frontier_explorer]: TAG_CH2 decision cancelled: FULL_PLANCOST_RECOVERABLE_FAILURE: PARTIAL_MATRIX_UNUSABLE:NO_EXACT_K_SEQUENCE
+[       OK ] FrontierControlNodeTests.FullPlanCostUnusablePartialDoesNotRequestBaselineFallback (17 ms)
+[ RUN      ] FrontierControlNodeTests.InputRefreshDoesNotSelectBaselineRequestMode
+[INFO] [1797762994.897326098] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.897372104] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.897471620] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564919416538 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.897501836] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.897509931] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.897519880] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.897527715] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.897533916] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.897540609] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[WARN] [1797762994.897626720] [frontier_explorer]: Published TAG_CH2 decision cancellation: FULL_PLANCOST_RECOVERABLE_FAILURE: HARD_INVALIDATION:FINAL_OUTPUT_CURRENCY_CHECK:INPUT_REFRESH_REQUIRED:FORMAL_MAP_OR_COST_CHANGE
+[WARN] [1797762994.897639454] [frontier_explorer]: TAG_CH2 decision cancelled: FULL_PLANCOST_RECOVERABLE_FAILURE: HARD_INVALIDATION:FINAL_OUTPUT_CURRENCY_CHECK:INPUT_REFRESH_REQUIRED:FORMAL_MAP_OR_COST_CHANGE
+[       OK ] FrontierControlNodeTests.InputRefreshDoesNotSelectBaselineRequestMode (17 ms)
+[ RUN      ] FrontierControlNodeTests.DuplicateInputRefreshResultDoesNotRepeatRecoveryAccounting
+[INFO] [1797762994.915338900] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.915384545] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.915480815] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564937425763 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.915511583] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.915519939] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.915530388] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.915537942] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.915544194] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.915550967] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[WARN] [1797762994.915634823] [frontier_explorer]: Published TAG_CH2 decision cancellation: MAP_REBUILD_REQUIRED: HARD_INVALIDATION:INITIAL_FREEZE_ACQUIRE:INPUT_REFRESH_REQUIRED:FORMAL_MAP_OR_COST_CHANGE
+[WARN] [1797762994.915646525] [frontier_explorer]: TAG_CH2 decision cancelled: MAP_REBUILD_REQUIRED: HARD_INVALIDATION:INITIAL_FREEZE_ACQUIRE:INPUT_REFRESH_REQUIRED:FORMAL_MAP_OR_COST_CHANGE
+[WARN] [1797762994.915665150] [frontier_explorer]: Ignoring TAG_CH2 result with stale or inactive request identity
+[WARN] [1797762994.915678986] [frontier_explorer]: Ignoring TAG_CH2 result with stale or inactive request identity
+[       OK ] FrontierControlNodeTests.DuplicateInputRefreshResultDoesNotRepeatRecoveryAccounting (18 ms)
+[ RUN      ] FrontierControlNodeTests.DuplicateNonrefreshResultDoesNotRepeatFailureAccounting
+[INFO] [1797762994.933800261] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.933845285] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.933970489] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564955914455 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.934011336] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.934019992] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.934029239] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.934036934] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.934043195] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.934061820] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[WARN] [1797762994.934153431] [frontier_explorer]: Published TAG_CH2 decision cancellation: FULL_PLANCOST_RECOVERABLE_FAILURE: HARD_INVALIDATION:INITIAL_FREEZE_ACQUIRE:NONRECOVERABLE_CURRENCY_INVALIDATION
+[WARN] [1797762994.934169031] [frontier_explorer]: TAG_CH2 decision cancelled: FULL_PLANCOST_RECOVERABLE_FAILURE: HARD_INVALIDATION:INITIAL_FREEZE_ACQUIRE:NONRECOVERABLE_CURRENCY_INVALIDATION
+[WARN] [1797762994.934193266] [frontier_explorer]: Ignoring TAG_CH2 result with stale or inactive request identity
+[       OK ] FrontierControlNodeTests.DuplicateNonrefreshResultDoesNotRepeatFailureAccounting (18 ms)
+[ RUN      ] FrontierControlNodeTests.RestartRequiredRefreshesInputInsteadOfUsingOldGoal
+[INFO] [1797762994.952866753] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.952912970] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.953008599] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564974953516 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.953039887] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.953048253] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.953070214] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.953078068] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.953084290] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.953091343] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[WARN] [1797762994.953181592] [frontier_explorer]: Published TAG_CH2 decision cancellation: MAP_REBUILD_REQUIRED: HARD_INVALIDATION:DECISION_CURRENCY_CHECK:INPUT_REFRESH_REQUIRED:FORMAL_MAP_OR_COST_CHANGE
+[WARN] [1797762994.953196921] [frontier_explorer]: TAG_CH2 decision cancelled: MAP_REBUILD_REQUIRED: HARD_INVALIDATION:DECISION_CURRENCY_CHECK:INPUT_REFRESH_REQUIRED:FORMAL_MAP_OR_COST_CHANGE
+[       OK ] FrontierControlNodeTests.RestartRequiredRefreshesInputInsteadOfUsingOldGoal (18 ms)
+[ RUN      ] FrontierControlNodeTests.StaleUnconfirmedTagCh2ResultDoesNotBlockCurrentDecision
+[INFO] [1797762994.971806318] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.971853527] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.971948845] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1564993893672 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.971979021] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.971987096] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.971997916] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.972005801] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.972012223] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.972019166] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[WARN] [1797762994.972103774] [frontier_explorer]: Ignoring TAG_CH2 result with stale or inactive request identity
+[       OK ] FrontierControlNodeTests.StaleUnconfirmedTagCh2ResultDoesNotBlockCurrentDecision (18 ms)
+[ RUN      ] FrontierControlNodeTests.FakeNavigateActionBindsDecisionDispatchUuidAndTerminalResult
+[INFO] [1797762994.991352758] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762994.991399786] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762994.991501135] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1565013446113 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762994.991531843] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762994.991539757] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762994.991549175] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762994.991557721] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762994.991564013] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762994.991571156] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[WARN] [1797762995.500589599] [frontier_explorer]: Could not transform base_footprint -> map: "map" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1797762995.500793149] [frontier_explorer]: FRONTIER_GRID_CHECK phase=selected decision=11 batch=42 current_dispatch=0 source=map target=map grid_ns=1797762994991636037 now_ns=1797762995500716857 tf_ns=0 x=2 y=3 threshold=50 dx=0 dy=0 yaw=0 local_x=2 local_y=3 origin_x=0 origin_y=0 origin_yaw=0 resolution=1 width=10 height=10 mx=2 my=3 cost=0 global_cost=0 result=PASS
+[INFO] [1797762995.501148393] [frontier_explorer]: FRONTIER_GRID_CHECK phase=dispatch decision=11 batch=42 current_dispatch=0 source=map target=map grid_ns=1797762994991636037 now_ns=1797762995501102558 tf_ns=0 x=2 y=3 threshold=50 dx=0 dy=0 yaw=0 local_x=2 local_y=3 origin_x=0 origin_y=0 origin_yaw=0 resolution=1 width=10 height=10 mx=2 my=3 cost=0 global_cost=0 result=PASS
+[INFO] [1797762995.501223163] [frontier_explorer]: Sending TAG_CH2 unified frontier goal (ONLINE_SELECTED): test
+[INFO] [1797762995.501300858] [frontier_explorer]: TAG_CH2 DECISION_ACCEPTED session=test-session batch=42 decision=11 opportunity=9 attempt=1 sequence_index=0 source_index=7 dispatch_id=1
+[INFO] [1797762995.513670341] [frontier_explorer]: TAG_CH2 dispatch_id=1 NavigateToPose goal accepted goal_uuid=a9f4c5a126cb5845d8fcd77e63b1c865
+[INFO] [1797762995.513807797] [frontier_explorer]: Frontier goal accepted
+[INFO] [1797762995.534918209] [frontier_explorer]: Frontier goal reached
+[INFO] [1797762995.535036280] [frontier_explorer]: TAG_CH2 dispatch_id=1 NavigateToPose terminal_status=4 goal_uuid=a9f4c5a126cb5845d8fcd77e63b1c865
+[INFO] [1797762996.044879742] [frontier_explorer]: FRONTIER_GRID_CHECK phase=selected decision=12 batch=42 current_dispatch=1 source=map target=map grid_ns=1797762995535216697 now_ns=1797762996044828566 tf_ns=0 x=2 y=3 threshold=50 dx=0 dy=0 yaw=0 local_x=2 local_y=3 origin_x=0 origin_y=0 origin_yaw=0 resolution=1 width=10 height=10 mx=2 my=3 cost=0 global_cost=0 result=PASS
+[INFO] [1797762996.045187277] [frontier_explorer]: FRONTIER_GRID_CHECK phase=dispatch decision=12 batch=42 current_dispatch=1 source=map target=map grid_ns=1797762995535216697 now_ns=1797762996045158553 tf_ns=0 x=2 y=3 threshold=50 dx=0 dy=0 yaw=0 local_x=2 local_y=3 origin_x=0 origin_y=0 origin_yaw=0 resolution=1 width=10 height=10 mx=2 my=3 cost=0 global_cost=0 result=PASS
+[INFO] [1797762996.045238042] [frontier_explorer]: Sending TAG_CH2 unified frontier goal (ONLINE_SELECTED): test
+[INFO] [1797762996.045270452] [frontier_explorer]: TAG_CH2 DECISION_ACCEPTED session=test-session batch=42 decision=12 opportunity=9 attempt=1 sequence_index=0 source_index=7 dispatch_id=2
+[INFO] [1797762996.056186758] [frontier_explorer]: TAG_CH2 dispatch_id=2 NavigateToPose goal accepted goal_uuid=ef82ed413f633f694ec1955e9120a572
+[INFO] [1797762996.056305239] [frontier_explorer]: Frontier goal accepted
+[INFO] [1797762996.077150815] [frontier_explorer]: Frontier goal reached
+[INFO] [1797762996.077257655] [frontier_explorer]: TAG_CH2 dispatch_id=2 NavigateToPose terminal_status=4 goal_uuid=ef82ed413f633f694ec1955e9120a572
+[       OK ] FrontierControlNodeTests.FakeNavigateActionBindsDecisionDispatchUuidAndTerminalResult (1121 ms)
+[ RUN      ] FrontierControlNodeTests.RosDecisionBridgePublishesRequestReceivesResultAndRefreshes
+[INFO] [1797762996.130190049] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762996.130239882] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[INFO] [1797762996.130355448] [frontier_explorer]: CONTROL_STATE {"state":"running","state_code":1,"reason":"start"}
+[INFO] [1797762996.131548227] [frontier_explorer]: Frontier explorer initialized with autostart=true, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762996.131571671] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762996.131583072] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762996.131590787] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762996.131597369] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[WARN] [1797762996.652362119] [frontier_explorer]: Could not transform base_footprint -> map: "map" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1797762996.652529773] [frontier_explorer]: FRONTIER_GRID_CHECK phase=selected decision=61 batch=42 current_dispatch=0 source=map target=map grid_ns=1797762996131681897 now_ns=1797762996652480541 tf_ns=0 x=2 y=3 threshold=50 dx=0 dy=0 yaw=0 local_x=2 local_y=3 origin_x=0 origin_y=0 origin_yaw=0 resolution=1 width=10 height=10 mx=2 my=3 cost=0 global_cost=0 result=PASS
+[INFO] [1797762996.652645860] [frontier_explorer]: FRONTIER_GRID_CHECK phase=dispatch decision=61 batch=42 current_dispatch=0 source=map target=map grid_ns=1797762996131681897 now_ns=1797762996652625041 tf_ns=0 x=2 y=3 threshold=50 dx=0 dy=0 yaw=0 local_x=2 local_y=3 origin_x=0 origin_y=0 origin_yaw=0 resolution=1 width=10 height=10 mx=2 my=3 cost=0 global_cost=0 result=PASS
+[INFO] [1797762996.652692006] [frontier_explorer]: Sending TAG_CH2 unified frontier goal (ONLINE_SELECTED): ONLINE_SELECTED:ROS_BRIDGE
+[INFO] [1797762996.652726681] [frontier_explorer]: TAG_CH2 DECISION_ACCEPTED session=test-session batch=42 decision=61 opportunity=9 attempt=1 sequence_index=0 source_index=7 dispatch_id=1
+[WARN] [1797762996.663567225] [frontier_explorer]: Published TAG_CH2 decision cancellation: MAP_REBUILD_REQUIRED: HARD_INVALIDATION:FINAL_OUTPUT_CURRENCY_CHECK:INPUT_REFRESH_REQUIRED:FORMAL_MAP_OR_COST_CHANGE
+[WARN] [1797762996.663633619] [frontier_explorer]: TAG_CH2 decision cancelled: MAP_REBUILD_REQUIRED: HARD_INVALIDATION:FINAL_OUTPUT_CURRENCY_CHECK:INPUT_REFRESH_REQUIRED:FORMAL_MAP_OR_COST_CHANGE
+[INFO] [1797762996.663862697] [frontier_explorer]: TAG_CH2 dispatch_id=1 NavigateToPose goal accepted goal_uuid=6ccd02424d4187ad97a40fbe30de84d5
+[INFO] [1797762996.663922238] [frontier_explorer]: Frontier goal accepted
+[INFO] [1797762996.684781149] [frontier_explorer]: Frontier goal reached
+[INFO] [1797762996.684908136] [frontier_explorer]: TAG_CH2 dispatch_id=1 NavigateToPose terminal_status=4 goal_uuid=6ccd02424d4187ad97a40fbe30de84d5
+[WARN] [1797762997.119835769] [frontier_explorer]: Ignoring TAG_CH2 result with stale or inactive request identity
+[       OK ] FrontierControlNodeTests.RosDecisionBridgePublishesRequestReceivesResultAndRefreshes (1044 ms)
+[ RUN      ] FrontierControlNodeTests.OursBoundaryDoesNotEmitFrontierExhausted
+[INFO] [1797762997.179139859] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762997.179210171] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762997.179353439] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="endgame-routing"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1567201292195 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762997.179408952] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762997.179426415] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762997.179445381] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762997.179463454] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762997.179477471] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762997.179492058] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[INFO] [1797762997.180476818] [frontier_explorer]: Published episode boundary event: {"schema":"tag_ch2_episode_boundary_event_v1","episode_id":"endgame-routing","event_seq":1,"event":"OURS_SATISFICING_STOP","clock_domain":"ROS_SIM_TIME","sim_time_ns":1797762997180426214,"dispatch_id":null,"goal_uuid":null,"terminal_status":null}
+[       OK ] FrontierControlNodeTests.OursBoundaryDoesNotEmitFrontierExhausted (46 ms)
+[ RUN      ] FrontierControlNodeTests.BaselineFallbackRemainsDisabledInFullPlanCostMode
+[INFO] [1797762997.204191666] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762997.204238734] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762997.204334774] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1567226279712 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762997.204365291] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762997.204373516] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762997.204382733] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762997.204391019] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762997.204397721] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762997.204404494] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[WARN] [1797762997.714459637] [frontier_explorer]: Could not transform base_footprint -> map: "map" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1797762997.714651034] [frontier_explorer]: FRONTIER_GRID_CHECK phase=selected decision=21 batch=42 current_dispatch=0 source=map target=map grid_ns=1797762997204464396 now_ns=1797762997714590100 tf_ns=0 x=2 y=3 threshold=50 dx=0 dy=0 yaw=0 local_x=2 local_y=3 origin_x=0 origin_y=0 origin_yaw=0 resolution=1 width=10 height=10 mx=2 my=3 cost=0 global_cost=0 result=PASS
+[INFO] [1797762997.714797228] [frontier_explorer]: FRONTIER_GRID_CHECK phase=dispatch decision=21 batch=42 current_dispatch=0 source=map target=map grid_ns=1797762997204464396 now_ns=1797762997714767332 tf_ns=0 x=2 y=3 threshold=50 dx=0 dy=0 yaw=0 local_x=2 local_y=3 origin_x=0 origin_y=0 origin_yaw=0 resolution=1 width=10 height=10 mx=2 my=3 cost=0 global_cost=0 result=PASS
+[INFO] [1797762997.714860746] [frontier_explorer]: Sending TAG_CH2 unified frontier goal (ONLINE_SELECTED): test
+[INFO] [1797762997.714907003] [frontier_explorer]: TAG_CH2 DECISION_ACCEPTED session=test-session batch=42 decision=21 opportunity=9 attempt=1 sequence_index=0 source_index=7 dispatch_id=1
+[INFO] [1797762997.736258363] [frontier_explorer]: TAG_CH2 dispatch_id=1 NavigateToPose goal accepted goal_uuid=a1c3d91f74b920efa1a506c517620207
+[INFO] [1797762997.736391752] [frontier_explorer]: Frontier goal accepted
+[INFO] [1797762997.757205136] [frontier_explorer]: Frontier goal reached
+[INFO] [1797762997.757320853] [frontier_explorer]: TAG_CH2 dispatch_id=1 NavigateToPose terminal_status=4 goal_uuid=a1c3d91f74b920efa1a506c517620207
+[       OK ] FrontierControlNodeTests.BaselineFallbackRemainsDisabledInFullPlanCostMode (589 ms)
+[ RUN      ] FrontierControlNodeTests.AutostartFalseKeepsSubscriptionsInactive
+[INFO] [1797762997.802400465] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762997.802468643] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762997.802611660] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1567824551208 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762997.802664799] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762997.802682112] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762997.802701458] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762997.802718530] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762997.802732185] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762997.802746502] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[       OK ] FrontierControlNodeTests.AutostartFalseKeepsSubscriptionsInactive (29 ms)
+[ RUN      ] FrontierControlNodeTests.AutostartTrueCreatesSubscriptions
+[INFO] [1797762997.820436618] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762997.820482284] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[INFO] [1797762997.820591478] [frontier_explorer]: CONTROL_STATE {"state":"running","state_code":1,"reason":"start"}
+[INFO] [1797762997.821213500] [frontier_explorer]: Frontier explorer initialized with autostart=true, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762997.821233147] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762997.821243446] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762997.821251221] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762997.821257743] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[       OK ] FrontierControlNodeTests.AutostartTrueCreatesSubscriptions (17 ms)
+[ RUN      ] FrontierControlNodeTests.ControlServiceCanBeDisabledWhenAutostartIsTrue
+[INFO] [1797762997.837373857] [frontier_explorer]: Control service is disabled by configuration
+[INFO] [1797762997.838127696] [frontier_explorer]: Frontier explorer initialized with autostart=true, control_service_enabled=false, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762997.838151731] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762997.838161870] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762997.838169555] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762997.838176047] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[       OK ] FrontierControlNodeTests.ControlServiceCanBeDisabledWhenAutostartIsTrue (17 ms)
+[ RUN      ] FrontierControlNodeTests.ColdIdleForcesControlServiceOn
+[WARN] [1797762997.852201212] [frontier_explorer]: control_service_enabled=false is ignored when autostart=false; control service remains enabled
+[INFO] [1797762997.855229984] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762997.855263336] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762997.855354977] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1567877299785 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762997.855385244] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762997.855393299] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762997.855403007] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762997.855410682] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762997.855416753] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762997.855423445] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[       OK ] FrontierControlNodeTests.ColdIdleForcesControlServiceOn (17 ms)
+[ RUN      ] FrontierControlNodeTests.StartServiceActivatesSubscriptions
+[INFO] [1797762997.872525683] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762997.872570086] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762997.872664733] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1567894609530 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762997.872694538] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762997.872702724] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762997.872712542] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762997.872720808] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762997.872727320] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762997.872734142] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[INFO] [1797762997.873410557] [frontier_explorer]: CONTROL_STATE {"state":"running","state_code":1,"reason":"start"}
+[       OK ] FrontierControlNodeTests.StartServiceActivatesSubscriptions (18 ms)
+[ RUN      ] FrontierControlNodeTests.DelayedStartServiceActivatesSubscriptionsLater
+[INFO] [1797762997.890955973] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762997.891000566] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762997.891114088] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1567913058605 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762997.891146419] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762997.891154504] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762997.891164252] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762997.891171966] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762997.891178198] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762997.891185081] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[INFO] [1797762997.994380073] [frontier_explorer]: CONTROL_STATE {"state":"running","state_code":1,"reason":"start"}
+[       OK ] FrontierControlNodeTests.DelayedStartServiceActivatesSubscriptionsLater (123 ms)
+[ RUN      ] FrontierControlNodeTests.StopServiceReturnsNodeToColdIdle
+[INFO] [1797762998.025788039] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762998.025855715] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[INFO] [1797762998.026019501] [frontier_explorer]: CONTROL_STATE {"state":"running","state_code":1,"reason":"start"}
+[INFO] [1797762998.027131039] [frontier_explorer]: Frontier explorer initialized with autostart=true, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762998.027164892] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762998.027187875] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762998.027206500] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762998.027221458] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[WARN] [1797762998.028177274] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Stopping exploration" reason_category=USER_OR_CONTROL_STOP run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1568050112324 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762998.029604412] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"idle_after_stop_request"}
+[       OK ] FrontierControlNodeTests.StopServiceReturnsNodeToColdIdle (33 ms)
+[ RUN      ] FrontierControlNodeTests.ControlStateTopicConfirmsApplicationStopBeforeCleanup
+[INFO] [1797762998.053044986] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762998.053118002] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762998.053230132] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1568075173938 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762998.053261711] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762998.053269936] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762998.053282740] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762998.053294141] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762998.053304431] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762998.053313728] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[INFO] [1797762998.053994581] [frontier_explorer]: CONTROL_STATE {"state":"running","state_code":1,"reason":"start"}
+[WARN] [1797762998.055928215] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Stopping exploration" reason_category=USER_OR_CONTROL_STOP run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1568077868484 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762998.056575495] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"idle_after_stop_request"}
+[       OK ] FrontierControlNodeTests.ControlStateTopicConfirmsApplicationStopBeforeCleanup (25 ms)
+[ RUN      ] FrontierControlNodeTests.DelayedStopKeepsRunningUntilDeadline
+[INFO] [1797762998.073530616] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762998.073575270] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[INFO] [1797762998.073700193] [frontier_explorer]: CONTROL_STATE {"state":"running","state_code":1,"reason":"start"}
+[INFO] [1797762998.074505228] [frontier_explorer]: Frontier explorer initialized with autostart=true, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762998.074533431] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762998.074546114] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762998.074554089] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762998.074562966] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[WARN] [1797762998.278357606] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Stopping exploration" reason_category=USER_OR_CONTROL_STOP run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1568300290632 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762998.279684426] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"idle_after_stop_request"}
+[       OK ] FrontierControlNodeTests.DelayedStopKeepsRunningUntilDeadline (231 ms)
+[ RUN      ] FrontierControlNodeTests.StartAfterCompletedImmediateStopRestartsExploration
+[INFO] [1797762998.316489099] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762998.316554732] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[INFO] [1797762998.316736071] [frontier_explorer]: CONTROL_STATE {"state":"running","state_code":1,"reason":"start"}
+[INFO] [1797762998.317894216] [frontier_explorer]: Frontier explorer initialized with autostart=true, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762998.317928981] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762998.317950862] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762998.317972973] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762998.317995385] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[WARN] [1797762998.318954207] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Stopping exploration" reason_category=USER_OR_CONTROL_STOP run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1568340890779 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762998.319982709] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"idle_after_stop_request"}
+[INFO] [1797762998.321372146] [frontier_explorer]: CONTROL_STATE {"state":"running","state_code":1,"reason":"start"}
+[       OK ] FrontierControlNodeTests.StartAfterCompletedImmediateStopRestartsExploration (34 ms)
+[ RUN      ] FrontierControlNodeTests.DelayedStopIsRejectedWhileColdIdle
+[INFO] [1797762998.339752552] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762998.339796324] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762998.339897803] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1568361842441 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762998.339933089] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762998.339942136] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762998.339954479] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762998.339964919] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762998.339973675] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762998.339982872] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[       OK ] FrontierControlNodeTests.DelayedStopIsRejectedWhileColdIdle (17 ms)
+[ RUN      ] FrontierControlNodeTests.ImmediateStartClearsPendingScheduledStop
+[INFO] [1797762998.356690712] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762998.356733642] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[INFO] [1797762998.356846272] [frontier_explorer]: CONTROL_STATE {"state":"running","state_code":1,"reason":"start"}
+[INFO] [1797762998.357475919] [frontier_explorer]: Frontier explorer initialized with autostart=true, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762998.357496398] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762998.357509923] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762998.357519621] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762998.357528317] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[       OK ] FrontierControlNodeTests.ImmediateStartClearsPendingScheduledStop (277 ms)
+[ RUN      ] FrontierControlNodeTests.StopWithQuitRequestsOnlyExplorerExit
+[INFO] [1797762998.644667290] [frontier_explorer]: Control service ready: '/control_exploration'
+[INFO] [1797762998.644735708] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"constructor"}
+[WARN] [1797762998.644890567] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Frontier exploration initialized in cold idle mode" reason_category=INITIALIZATION run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1568666830125 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762998.644946181] [frontier_explorer]: Frontier explorer initialized with autostart=false, control_service_enabled=true, map 'map', global costmap 'global_costmap/costmap', local costmap 'local_costmap/costmap', frontier action 'navigate_to_pose'
+[INFO] [1797762998.644967080] [frontier_explorer]: Decision-map config: optimization=true, sigma_s=2.00, sigma_r=30.00, dilation_radius=1, occ_threshold=50, min_frontier_size_cells=5, frontier_candidate_min_goal_distance_m=0.00, debug_outputs=disabled
+[INFO] [1797762998.644996265] [frontier_explorer]: MRTSP config: solver='dp', dp_candidate_limit=15, dp_planning_horizon=10, sensor_effective_range_m=1.50, weight_distance_wd=1.00, weight_gain_ws=1.00, max_linear_speed_vmax=0.50, max_angular_speed_wmax=1.00
+[INFO] [1797762998.645019148] [frontier_explorer]: Using post-goal settle config: enabled=true, post_goal_min_settle=0.80s, map_processing_rate_hz=1.00, all_frontiers_suppressed_behavior=stay
+[INFO] [1797762998.645037091] [frontier_explorer]: QoS config: map=[durability=transient_local,reliability=reliable,depth=1], costmap=[durability=volatile,reliability=reliable,depth=10], local_costmap=[durability=volatile,reliability=reliable,depth=10 (inherit reliability) (inherit depth)]
+[INFO] [1797762998.645070213] [frontier_explorer]: Explorer is in cold idle. Send a start request via the '/control_exploration' service or use 'frontier_exploration_ctl start' or 'ros2 run frontier_exploration_ros2 frontier_exploration_ctl start'.
+[WARN] [1797762998.646131457] [frontier_explorer]: EXPLORATION_SESSION_STOP_REQUESTED event_name=EXPLORATION_SESSION_STOP_REQUESTED reason="Stopping exploration and shutting down the node" reason_category=USER_OR_CONTROL_STOP run_id="NOT_AVAILABLE"  session_id="NOT_APPLICABLE" monotonic_timestamp_ns=1568668064823 source_component=frontier_explorer_core source_function=FrontierExplorerCore::stop_exploration_session navigation_opportunity_id=0 decision_id=0 candidate_batch_id=0 input_refresh_failure_count=0 nonrefresh_failure_count=0 goal_in_progress=false cancel_request_in_progress=false
+[INFO] [1797762998.646297928] [frontier_explorer]: CONTROL_STATE {"state":"idle","state_code":0,"reason":"idle_after_stop_request"}
+[INFO] [1797762998.657726900] [frontier_explorer]: CONTROL_STATE {"state":"shutdown pending","state_code":5,"reason":"shutdown_pending"}
+[       OK ] FrontierControlNodeTests.StopWithQuitRequestsOnlyExplorerExit (45 ms)
+[----------] 29 tests from FrontierControlNodeTests (3989 ms total)
+
+[----------] 3 tests from ControlCliParserTests
+[ RUN      ] ControlCliParserTests.ParsesImmediateStart
+[       OK ] ControlCliParserTests.ParsesImmediateStart (0 ms)
+[ RUN      ] ControlCliParserTests.ParsesDelayedStopWithQuit
+[       OK ] ControlCliParserTests.ParsesDelayedStopWithQuit (0 ms)
+[ RUN      ] ControlCliParserTests.RejectsQuitOnStart
+[       OK ] ControlCliParserTests.RejectsQuitOnStart (0 ms)
+[----------] 3 tests from ControlCliParserTests (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 45 tests from 3 test suites ran. (3993 ms total)
+[  PASSED  ] 44 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] FrontierControlNodeTests.FrontierExhaustedBoundaryPublishedOncePerEpisode
+
+ 1 FAILED TEST
+-- run_test.py: return code 1
+-- run_test.py: inject classname prefix into gtest result file '/work/build/frontier_exploration_ros2/test_results/frontier_exploration_ros2/test_control_service_and_idle.gtest.xml'
+-- run_test.py: verify result file '/work/build/frontier_exploration_ros2/test_results/frontier_exploration_ros2/test_control_service_and_idle.gtest.xml'
+
+      Start 11: test_candidate_export
+11/13 Test #11: test_candidate_export ...........................   Passed    0.22 sec
+      Start 12: test_frontier_selection_policy
+12/13 Test #12: test_frontier_selection_policy ..................   Passed    0.10 sec
+      Start 13: test_tag_ch2_v6_1_explorer_acceptance
+13/13 Test #13: test_tag_ch2_v6_1_explorer_acceptance ...........   Passed    0.48 sec
+
+92% tests passed, 1 tests failed out of 13
+
+Label Time Summary:
+gtest     =   9.56 sec*proc (12 tests)
+pytest    =  42.87 sec*proc (1 test)
+
+Total Test time (real) =  52.44 sec
+
+The following tests FAILED:
+	 10 - test_control_service_and_idle (Failed)
+Errors while running CTest
