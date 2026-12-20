@@ -1,0 +1,9 @@
+set -eo pipefail
+p=runs/B2O_87037
+test "$(cat B2O.watchrc)" = 0
+test "$(cat B2O.rc)" = 2
+python3 hold_sessions.py "$p"
+python3 closure.py "$p"
+python3 trace.py B2O_87037
+python3 hold.py "$p" "$PWD"
+python3 hold_check.py B2O_87037

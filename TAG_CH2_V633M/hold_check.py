@@ -1,0 +1,68 @@
+from pathlib import Path
+import sys, json, gzip, hashlib, subprocess, re
+assert __debug__
+p=Path('runs')/sys.argv[1]
+e=p/'episode'
+def j(f): return json.loads(f.read_bytes())
+def get(name): return j(e/(name+'.json'))
+a=j(p.with_suffix('.identity.json'))['entry']
+reg=j(Path('../TAG_CH2_RUN_ID_REGISTRY.json'))['reservations']
+for k in ('run_id','plan_key','identity_sha256'):
+ assert [x for x in reg if x.get(k)==a[k]]==[a]
+assert a['output']==str(p.resolve())
+assert get('episode_request')['episode_id']==a['episode_id']
+assert get('episode_request')['seed_recorded']==a['run_id']-23800
+s=dict(x.split('=',1) for x in (e/'process_cleanup_summary.txt').read_text().splitlines() if '=' in x)
+assert s['start_request_state']=='SENT_CONFIRMED' and s['application_stop']=='CONFIRMED'
+adm=get('metrics/episode_metric_admission')
+cv=adm['cleanup_validation']
+assert cv['process_cleanup_pass'] and cv['collector_closed'] and adm['episode_final_admission']=='NOT_GRANTED'
+if p.name.startswith('B1J'):
+ assert s['oracle_before']=='IDLE' and s['oracle_reason']=='OK' and s['oracle_cleanup']=='CONFIRMED'
+ assert cv['parsed']['oracle_recheck']=='OK'
+ rows=get('decision_navigation_closure_summary')['decisions']
+ assert rows and len(rows)==len({x['decision_id'] for x in rows})
+ assert {int(x.stem[9:]) for x in e.glob('decision_*.json') if x.stem[9:].isdigit()}=={x['decision_id'] for x in rows}
+ for x in rows:
+  raw=get('decision_'+str(x['decision_id']))
+  assert all(x[k]==raw[k] for k in ['session_id','batch_id','decision_id'])
+  assert x['query_cleanup_confirmed'] is raw['query_cleanup_confirmed'] is True
+ print('decision cleanup confirmed',len(rows))
+ o=get('oracle_cleanup_status')
+ assert o['status']=='ORACLE_IDLE_CONFIRMED' and o['active_decision'] is False
+ assert 'process has finished cleanly' in (e/'tag_ch2_online.log').read_text()
+else:
+ assert s['oracle_cleanup']=='NOT_APPLICABLE' and not (e/'oracle_cleanup_status.json').exists()
+print('oracle',s.get('oracle_before'),s.get('oracle_reason'),s['oracle_cleanup'])
+for k in ('cleanup_benchmark_process','cleanup_control_session','nav_stall_observer_flush'):
+ assert s[k]=='CONFIRMED'
+obs=get('nav_diagnostic/observer_shutdown')
+assert obs['shutdown_observed'] and obs['flush_complete'] and not obs['truncated']
+c=get('metrics/collector_status')
+assert c['samples']>0 and c['shutdown_observed'] and c['status']=='PASS'
+m=get('metrics/full_map_artifacts/cleanup_final')
+data=gzip.decompress((e/'metrics/full_map_artifacts/cleanup_final.int8.gz').read_bytes())
+assert len(data)==m['width']*m['height']>0 and hashlib.sha256(data).hexdigest()==m['data_sha256']
+assert m['run_id']==a['episode_id']
+assert [m['source_identity'][k+'_runtime_sha'] for k in ('algorithm','explorer')]==Path('freeze').read_text().split()
+print('collector samples',c['samples'],'map bytes',len(data))
+lines=(e/'benchmark.log').read_text().splitlines()
+pid,=[int(re.search(r'pid \[(\d+)\]',l)[1]) for l in lines if 'rviz2-' in l and 'process started with pid' in l]
+signal,=[i for i,l in enumerate(lines,1) if 'rviz2-' in l and 'signal_handler(' in l]
+end,=[i for i,l in enumerate(lines,1) if 'rviz2-' in l and 'process has ' in l and f'pid {pid}' in l]
+print('rviz',pid,signal,end,lines[end-1][:75])
+assert signal<end
+for i,l in enumerate(lines,1):
+ if 'process has died' in l:
+  print('death',i,l[:95])
+  assert i==end and 'exit code -11,' in l
+for t in ['rviz_imu_plugin/Imu\' failed','active samplers with a different type','Failed to meet update rate','failed to send response']:
+ print(t,sum(t in l for l in lines))
+trace=[json.loads(l) for l in (e/'process_cleanup_trace.jsonl').read_text().splitlines()]
+b=[x for x in trace if x['identity_file']=='benchmark_process_identity.json']
+assert b[0]['action']=='SIGINT' and any(x['pid']==pid and x['state']!='Z' for x in b[0]['members'])
+assert b[-1]['event']=='EMPTY' and not b[-1]['members']
+container=j(p.with_suffix('.container_state.json'))[0]
+assert container['State']['ExitCode']==2 and container['Id'] in p.with_suffix('.after_remove.log').read_text()
+assert container['Id'] not in subprocess.check_output(['docker','ps','-aq','--no-trunc'],text=True)
+print('no active groups, container absent',container['Id'])

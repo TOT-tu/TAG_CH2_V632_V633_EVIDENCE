@@ -1,0 +1,12 @@
+set -eo pipefail
+test -s runs/B2O_87037.blocked
+test ! -e B2O.review
+test ! -e B1J.log
+test -z "$(docker ps -q)"
+test $(( $(date +%s)-$(stat -c%Y B2O.hold) )) -ge 21
+sha256sum --quiet -c runs.sha256
+bash hold_review |cmp - B2O.hold
+test "$(git -C explorer rev-parse HEAD)" = "$(tail -1 freeze)"
+test -z "$(git -C explorer status --porcelain)"
+! grep -q 87038 ../TAG_CH2_RUN_ID_REGISTRY.json || exit 3
+echo '87037 HOLD preserved. Separate user authorization: 87038 only.'

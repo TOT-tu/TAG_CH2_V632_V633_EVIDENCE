@@ -1,0 +1,13 @@
+门禁	核验依据	B2O 87037	B1J 87038
+G0	冻结双仓、登记唯一、生产 engineering_pilot 身份	PASS	PASS 87038
+G1–2	L 部署逐项摘要、挂载、图形、写探针	PASS	PASS
+G3–5	Persistent 双阶段、稳定就绪、实参及五组身份	PASS 44/44	FAIL 0/180 ACTIVE，参数未读回
+G6	Start 接受及 EXPLORATION_STARTED	PASS 1次	NOT_RUN 未发Start
+导航	13个唯一 UUID 配对终态	PASS 12取消 1中止	NOT_RUN
+返航	RETURN_SUCCEEDED	FAIL dispatch 13 ABORTED	NOT_RUN
+恢复	无 ENDPOINT_WAIT_EXHAUSTED	FAIL 31轮 NO_VERIFIED_ENDPOINT	NOT_RUN
+指标	episode_final_admission	FAIL NOT_GRANTED	NOT_RUN
+G7	Stop、idle、Oracle	PASS O不适用Oracle	FAIL 控制会话确认，Oracle未确认
+G8	QUIT ACK、无活跃成员、刷盘、容器删除	PASS	FAIL 组内574仍存活，容器已移除
+显示	RViz 正常退出	FAIL SIGINT 后 -11	FAIL 信号后 -11
+证据	内外索引中有摘要的文件、地图解压及绑定	PASS	PARTIAL 摘要通过，缺runtime_stop_trigger.json，未采地图

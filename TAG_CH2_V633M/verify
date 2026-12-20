@@ -1,0 +1,32 @@
+set -eo pipefail
+cd /home/robot/TAG_CH2_V633M
+I=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59
+a=$(git -C source rev-parse HEAD)
+x=$(git -C explorer rev-parse HEAD)
+f=deploy/install/frontier_exploration_ros2/lib
+l=$f/libfrontier_exploration_ros2_node.so
+t=deploy/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_online_decision_node
+grep -aFq "$a" "$t"; grep -aFq "$x" "$l"
+sha256sum --quiet -c ../TAG_CH2_V633L/deployment.sha256 ../TAG_CH2_V633L/install.sha256
+test "$(docker image inspect autonomous-exploration-benchmark:jazzy-harmonic --format '{{.Id}}')" = "$I"
+id; xdpyinfo >/dev/null; echo HOST_DISPLAY_PASS
+test -S /tmp/.X11-unix/X0
+docker run --rm --runtime runc --network bridge --shm-size 1g -v "$PWD/deploy:/validation:ro" -v "$PWD/runs:/evidence_parent:rw" -v /tmp/.X11-unix:/tmp/.X11-unix:rw -v "$XAUTHORITY:/tmp/c1_xauth:ro" -e DISPLAY=:0 -e XAUTHORITY=/tmp/c1_xauth -e LIBGL_ALWAYS_SOFTWARE=0 -e QT_X11_NO_MITSHM=1 -e NVIDIA_DRIVER_CAPABILITIES=all -e ROS_DOMAIN_ID=223 -e ROS_LOCALHOST_ONLY=0 "$I" bash -ec '
+set +u; source /opt/ros/jazzy/setup.bash; source /opt/benchmark_ws/install/setup.bash; source /validation/install/setup.bash
+id; touch /evidence_parent/write_probe; chown 1000:1000 /evidence_parent/write_probe
+glxinfo -B
+ros2 pkg prefix bme_ros2_navigation
+for p in frontier_exploration_ros2 tag_ch2_ros_adapter;do prefix=$(ros2 pkg prefix "$p"); echo "$prefix"; test "$prefix" = /validation/install/$p; done
+python3 -c "from rclpy.utilities import get_rmw_implementation_identifier as get; print(get())"
+sha256sum /opt/benchmark_ws/simulation/worlds/{bookstore/bookstore,corridor/corridor}.world
+'
+test -w runs/write_probe
+sha256sum ../autonomous-exploration-demo-benchmark/simulation/worlds/{bookstore/bookstore,corridor/corridor}.world
+grep -aFq 'TAG_CH2_BLOCK_RELEASE' "$f/libfrontier_exploration_ros2_core.so"
+grep -aFq 'ALL_ENDPOINTS_BLOCKED' "$f/libfrontier_exploration_ros2_core.so"
+sha256sum "$l" "$t" "$f/libfrontier_exploration_ros2_core.so" "$f/frontier_exploration_ros2/frontier_explorer" deploy/deployment_manifest.json >deployment.sha256
+cmp source/src/tag_ch2_ros_adapter/launch/tag_ch2_online_decision.launch.py deploy/install/tag_ch2_ros_adapter/share/tag_ch2_ros_adapter/launch/tag_ch2_online_decision.launch.py
+grep -aFq 'ENDPOINT_WAIT_EXHAUSTED' "$f/libfrontier_exploration_ros2_core.so"
+grep -aFq 'MRTSP_ENDPOINTS' "$f/libfrontier_exploration_ros2_core.so"
+find deploy/install -type f -print0 |sort -z|xargs -0 sha256sum >install.sha256
+sha256sum -c --quiet deployment.sha256 install.sha256
