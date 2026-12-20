@@ -1,0 +1,10 @@
+set -eo pipefail
+test "$(cat build.rc)" = 0
+bash verify >environment.log 2>&1
+diff -u ../TAG_CH2_V633C/environment.log environment.log >environment.diff || true
+grep -E 'renderer|HOST_DISPLAY|rmw_|/validation' environment.log
+grep -q 'rmw_fastrtps_cpp' environment.log
+test "$(grep -c '^ff40af6491f64be438fbf6d40298d981ef7a5f5ffb7f4489aeee00d885121498 ' environment.log)" = 2
+test -z "$(ps -eo comm= | grep -E '^(gz|gzserver|gzclient|frontier_explor|slam_toolbox|bt_navigator|planner_server|controller_server|ros2|rviz2)$' || true)"
+stat -c '%u %g %A %n' runs runs/write_probe
+test "$(stat -c %u runs/write_probe)" = "$(id -u)"

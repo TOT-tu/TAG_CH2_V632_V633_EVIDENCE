@@ -1,0 +1,10 @@
+检查	输入和断言	结果	证据
+G0	双仓干净副本、旧容器不存在、87032未Start且原阻断保留	PASS	freeze old.log
+构建	顺序三包 Debug，宿主及容器并发2，未定义NDEBUG，双嵌入版本	PASS	build.log deployment.sha256
+G1-2	宿主X11、容器GLX、部署和world比对、RMW直接读取	PASS	environment.log *.live runs/*.runtime_environment_comparison.json
+G3-5 O	87033 B2原生DP 12/8 导出关闭，44项、位姿、传感器与TF两轮间隔13.224秒	PASS	B2O.audit B2O.cross
+G3-5 J	87034 B1 FULL 4/3 回退关闭，86项、位姿、传感器与TF两轮间隔13.858秒	PASS	B1J.audit B1J.cross
+G6-8	两局未授权未发Start、零Action、各组退出、QUIT ACK、外层删除	PASS	*.trace *.live runs/*.readiness_final.json
+Oracle汇总	J原件IDLE且无活动决策，汇总NOT_VERIFIED，未证明汇总一致	FAIL	process_cleanup_summary.txt oracle_cleanup_status.json
+显示及退出	两局IMU插件、GLSL报错，关闭信号后RViz -11	FAIL	benchmark.log
+有Start探索及真实Stop	超出任务范围	NOT_RUN	无

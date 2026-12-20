@@ -1,0 +1,12 @@
+set -eo pipefail
+p=../TAG_CH2_V633F/runs/B1J_87032
+id=$(python3 -c 'import sys,json;print(json.load(open(sys.argv[1]))[0]["Id"])' "$p.container_state.json")
+grep -F "$id" "$p.blocked" "$p.cleanup.txt"
+test -z "$(docker ps -aq --no-trunc --filter id=$id)"
+grep -F 'start_request_state=NOT_SENT' "$p/episode/process_cleanup_summary.txt"
+test ! -f "$p/episode/explorer_start.log"
+test ! -f "$p/episode/tag_ch2_process_identity.json"
+test ! -f "$p/episode/explorer_process_identity.json"
+grep -F NAV2_LIFECYCLE_WAIT "$p/episode/runner_exit_diagnostics.jsonl"|tail -1
+cat "$p/episode/runtime_stop_timeline.json"
+sha256sum "$p.blocked" "$p.cleanup.txt"
