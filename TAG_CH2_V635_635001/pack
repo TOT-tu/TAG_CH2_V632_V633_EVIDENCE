@@ -1,0 +1,13 @@
+set -eo pipefail
+name=TAG_CH2_V635_635001
+p=archive/$name
+mkdir "$p"
+cp -r runs B0-R1_P.* *.py first.sh first.trace env env.log matrix freeze audit pilot_tools review review.log pack "$p/"
+python3 scan.py "$p"
+cd archive
+find "$name" -type f -print0|sort -z|xargs -0 sha256sum >"$name.sha256"
+sha256sum --quiet -c "$name.sha256"
+git add --sparse -f -- "$name" "$name.sha256"
+git diff --cached --name-status >../archive.files
+git diff --cached --stat |tail -1
+git diff --cached --check >../archive.check || head -3 ../archive.check

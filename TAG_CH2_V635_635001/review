@@ -1,0 +1,7 @@
+set -o pipefail
+p=runs/B0-R1_P_635001
+e=$p/episode
+for task in 'formal.py' 'check.py B0-R1_P_635001' 'trace.py B0-R1_P_635001' "closure.py $p" "bridge.py $p --capture" "reason.py $p" "snapshots.py $p" "../TAG_CH2_V634A/source/scripts/e1/readiness_responses.py $e"; do
+ echo "$task"
+ python3 -B $task && echo PASS || echo FAIL
+done

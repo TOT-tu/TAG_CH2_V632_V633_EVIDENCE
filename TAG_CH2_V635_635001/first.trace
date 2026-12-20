@@ -1,0 +1,90 @@
++ set -eo pipefail
++ export PYTHONDONTWRITEBYTECODE=1
++ PYTHONDONTWRITEBYTECODE=1
++ D=/home/robot/TAG_CH2_V634A
++ name=B0-R1_P
++ id=635001
++ E=/home/robot/TAG_CH2_V635
++ cname=tag_ch2_formal_s0_635001
++ test '!' -e B0-R1_P.rc
++ cd /home/robot/TAG_CH2_V634A
++ sha256sum -c deployment.sha256 install.sha256
+++ git -C source status --porcelain
++ test -z ''
+++ git -C source rev-parse HEAD
+++ head -1 freeze
++ test 3ddaef61fe51986ed3ae5f58af3bc4f7102c25a1 = 3ddaef61fe51986ed3ae5f58af3bc4f7102c25a1
+++ git -C ../frontier_exploration_ros2 rev-parse HEAD
+++ tail -1 freeze
++ test 4f3ef6f4c329c3103f03750f5b693da1f17d2ed7 = 4f3ef6f4c329c3103f03750f5b693da1f17d2ed7
+++ git -C ../frontier_exploration_ros2 status --porcelain
++ test -z ''
+++ docker ps -q
++ test -z ''
+++ docker ps -aq --filter name=tag_ch2_formal_s0_635001
++ test -z ''
+++ ps -eo comm=
+++ grep -E '^(gz|gzserver|gzclient|frontier_explor|slam_toolbox|bt_navigator|planner_server|controller_server|ros2|rviz2)$'
+++ true
++ test -z ''
++ xdpyinfo
++ test -w runs/write_probe
++ test '!' -e B0-R1_P.log
++ grep -q 635001 ../TAG_CH2_RUN_ID_REGISTRY.json
++ p=/home/robot/TAG_CH2_V635/runs/B0-R1_P_635001
++ export D
++ watch=127606
++ (( i=0 ))
++ rc=0
++ (( i<200 ))
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001.container_prestart_state.json ]]
++ test '!' -e B0-R1_P.rc
++ sleep 1
++ (( i++ ))
++ (( i<200 ))
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001.container_prestart_state.json ]]
++ test '!' -e B0-R1_P.rc
++ sleep 1
++ (( i++ ))
++ (( i<200 ))
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001.container_prestart_state.json ]]
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001/episode/control_session_identity.json ]]
++ test '!' -e B0-R1_P.rc
++ sleep 1
++ (( i++ ))
++ (( i<200 ))
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001.container_prestart_state.json ]]
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001/episode/control_session_identity.json ]]
++ test '!' -e B0-R1_P.rc
++ sleep 1
++ (( i++ ))
++ (( i<200 ))
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001.container_prestart_state.json ]]
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001/episode/control_session_identity.json ]]
++ test '!' -e B0-R1_P.rc
++ sleep 1
++ (( i++ ))
++ (( i<200 ))
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001.container_prestart_state.json ]]
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001/episode/control_session_identity.json ]]
+++ python3 -c 'import sys,json;print(json.load(open(sys.argv[1]))[0]["Id"])' /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001.container_prestart_state.json
++ cid=56594be9e678b21a6b243c4e0211c343ca255bea91cc0815b3daf701f7a71965
++ timeout 260 docker exec -i 56594be9e678b21a6b243c4e0211c343ca255bea91cc0815b3daf701f7a71965 bash -ec 'set +u; source /opt/ros/jazzy/setup.bash; source /opt/benchmark_ws/install/setup.bash; source /validation/install/setup.bash; python3 - "$1"' watch B0-R1_P_635001
++ [[ -s /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001/episode/prestart_start_gate_audit.json ]]
++ bash pilot_tools/getparams 56594be9e678b21a6b243c4e0211c343ca255bea91cc0815b3daf701f7a71965 B0-R1_P
++ docker top 56594be9e678b21a6b243c4e0211c343ca255bea91cc0815b3daf701f7a71965 -eo pid,ppid,comm
++ exit
++ rc=78
++ echo 78
++ watchrc=0
++ wait 127606
++ echo 0
++ cut -c1-180
++ tail -3 B0-R1_P.log
++ cd /home/robot/TAG_CH2_V634A/source
++ bash scripts/e2/run_ch2_formal_bookstore.sh --real-execution-authorized --formal-slot 1 --seed 20263401 --deployment /home/robot/TAG_CH2_V634A/deploy --run-id 635001 --repetition
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "full_plancost_dp", "algorithm_id": "FULL_PLANCOST_DP_V1", "candidate_gain_exponent": 0.0, "endgame": "off", "expected_par
++ cat /home/robot/TAG_CH2_V635/runs/B0-R1_P_635001.cleanup.txt
+run_exit=0 remove_exit=0 absent_exit=1
+id=56594be9e678b21a6b243c4e0211c343ca255bea91cc0815b3daf701f7a71965 phase=finished inspect_exit=0 absent_verified=true
++ test 78 = 0

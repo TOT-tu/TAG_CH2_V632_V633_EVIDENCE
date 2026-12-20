@@ -1,0 +1,44 @@
+formal.py
+slot 1 {'seed': 20263401, 'pid': 260, 'status': 'GAZEBO_CLI_CONFIRMED', 'simulator_rng_readback': 'NOT_VERIFIED'}
+parameters {'/frontier_explorer': 46, '/tag_ch2_online_decision_node': 40}
+navigation 13 preempted 12 return ('13', '4', '4c96d93e1869424272cc8b27e95e1d55')
+PASS
+check.py B0-R1_P_635001
+decision cleanup confirmed 17
+oracle IDLE OK CONFIRMED
+collector samples 111 map bytes 95748
+RViz disabled; Gazebo and Nav2 observed
+rviz_imu_plugin/Imu' failed 0
+active samplers with a different type 0
+Failed to meet update rate 0
+failed to send response 1
+no active groups, container absent 56594be9e678b21a6b243c4e0211c343ca255bea91cc0815b3daf701f7a71965
+PASS
+trace.py B0-R1_P_635001
+B0-R1_P_635001 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('BRIDGE_SIGINT', None, None), ('BRIDGE_EXITED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B0-R1_P_635001 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B0-R1_P_635001 explorer_launch_identity.json [('EMPTY', None, None)]
+B0-R1_P_635001 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B0-R1_P_635001 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B0-R1_P_635001 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B0-R1_P_635001 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+B0-R1_P_635001 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B0-R1_P_635001 PERSISTENT_GET_STATE PASS
+PASS
+closure.py runs/B0-R1_P_635001
+B0-R1_P_635001 shutdown_line 625 post_signal_exits []
+repeat_shutdown False
+local_veto_lead_ms [] reasons Counter({'active frontier considered complete by goal_preemption_complete_if_within_m': 7, 'TAG_CH2_PREEMPTION_REQUIRES_TRUSTED_TERMINAL: TAG_CH2_STABLE_REPLACEMENT_REQUIRED': 2, 'GLOBAL_COST_UNVERIFIED': 1, 'Current frontier target is blocked in global costmap': 1, 'Current frontier target is blocked in local costmap': 1})
+PASS
+bridge.py runs/B0-R1_P_635001 --capture
+B0-R1_P_635001 PASS pid 262 signal/end lines 625 626 wait_ms 138.42 files 18 min_margin_ms 424.86
+PASS
+reason.py runs/B0-R1_P_635001
+NO_FRONTIERS
+PASS
+snapshots.py runs/B0-R1_P_635001
+active 13 stall 0 bytes 619316 return 4c96d93e1869424272cc8b27e95e1d55
+PASS
+../TAG_CH2_V634A/source/scripts/e1/readiness_responses.py runs/B0-R1_P_635001/episode
+{"parameters": 86, "run_id": "CH2_FORMAL_FULL_PLANCOST_DP_V1_S0_635001", "status": "WARN", "warning": {"line": 343, "node": "bt_navigator", "text": "[bt_navigator-7] [WARN] [1797780658.248131004] [bt_navigator.rclcpp]: failed to send response to /bt_navigator/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:153, at ./src/rcl/service.c:400"}}
+PASS
