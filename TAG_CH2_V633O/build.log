@@ -1,0 +1,75 @@
+ALG=066eec1c6226bc3c6436189c1bb2a20c0090221b
+MAKEFLAGS=-j2
+CMAKE_BUILD_PARALLEL_LEVEL=2
+EXP=19ebdf8a4ea4d463a5cded81d8b51a4586a1b42b
+ALG=066eec1c6226bc3c6436189c1bb2a20c0090221b
+MAKEFLAGS=-j2
+CMAKE_BUILD_PARALLEL_LEVEL=2
+EXP=19ebdf8a4ea4d463a5cded81d8b51a4586a1b42b
++ colcon build --base-paths /exp /algo/src/tag_ch2_path_refinement /algo/src/tag_ch2_ros_adapter --executor sequential --install-base /validation/install --packages-up-to tag_ch2_ros_adapter --cmake-args -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DFRONTIER_EXPLORATION_SOURCE_REVISION_OVERRIDE=19ebdf8a4ea4d463a5cded81d8b51a4586a1b42b -DTAG_CH2_BUILD_SOURCE_REVISION_OVERRIDE=066eec1c6226bc3c6436189c1bb2a20c0090221b
+Starting >>> frontier_exploration_ros2
+Finished <<< frontier_exploration_ros2 [46.5s]
+--- stderr: frontier_exploration_ros2
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    TAG_CH2_BUILD_SOURCE_REVISION_OVERRIDE
+
+
+/exp/src/frontier_explorer_core_dispatch.cpp: In member function ‘void frontier_exploration_ros2::FrontierExplorerCore::dispatch_goal_request(const std::string&, const geometry_msgs::msg::PoseStamped&, const std::string&, const std::optional<frontier_exploration_ros2::FrontierCandidate>&, const frontier_exploration_ros2::FrontierSequence&, const std::string&)’:
+/exp/src/frontier_explorer_core_dispatch.cpp:1944:3: warning: missing initializer for member ‘frontier_exploration_ros2::GoalDispatchRequest::tag_ch2_session_id’ [-Wmissing-field-initializers]
+ 1944 |   };
+      |   ^
+---
+Starting >>> tag_ch2_path_refinement
+--- stderr: tag_ch2_path_refinement
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    TAG_CH2_BUILD_SOURCE_REVISION_OVERRIDE
+
+
+/algo/src/tag_ch2_path_refinement/tools/tag_ch2_offline_strategy_evaluator.cpp: In function ‘int main(int, char**)’:
+/algo/src/tag_ch2_path_refinement/tools/tag_ch2_offline_strategy_evaluator.cpp:377:34: warning: missing initializer for member ‘tag_ch2::OfflineProblem::physical_path_lengths_m’ [-Wmissing-field-initializers]
+  377 |       parsed.horizon, tie_epsilon};
+      |                                  ^
+/algo/src/tag_ch2_path_refinement/tools/tag_ch2_offline_strategy_evaluator.cpp:377:34: warning: missing initializer for member ‘tag_ch2::OfflineProblem::points’ [-Wmissing-field-initializers]
+---
+Finished <<< tag_ch2_path_refinement [11.1s]
+Starting >>> tag_ch2_ros_adapter
+--- stderr: tag_ch2_ros_adapter
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_planner_action_executor.cpp: In member function ‘void tag_ch2::ros_adapter::PlannerActionExecutor::on_goal_response(uint64_t, bool)’:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_planner_action_executor.cpp:440:101: warning: missing initializer for member ‘tag_ch2::ros_adapter::PlannerExecutionResult::raw_action_terminal’ [-Wmissing-field-initializers]
+  440 |         "late goal response rejected after client timeout", elapsed_since_submission(), std::nullopt},
+      |                                                                                                     ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_planner_action_executor.cpp: In member function ‘void tag_ch2::ros_adapter::PlannerActionExecutor::handle_lifecycle_event(const tag_ch2::ros_adapter::LifecycleEvent&, std::chrono::_V2::steady_clock::time_point)’:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_planner_action_executor.cpp:532:49: warning: missing initializer for member ‘tag_ch2::ros_adapter::PlannerExecutionResult::raw_action_terminal’ [-Wmissing-field-initializers]
+  532 |         elapsed_since_submission(), std::nullopt},
+      |                                                 ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp: In lambda function:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp:525:34: warning: missing initializer for member ‘tag_ch2::ros_adapter::RealRosCurrencyDiagnostic::session_id’ [-Wmissing-field-initializers]
+  525 |         std::move(full), decision};
+      |                                  ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp: In member function ‘tag_ch2::OracleQueryResponse tag_ch2::ros_adapter::RealRosDecisionOracle::make_response(const std::shared_ptr<QueryExchange>&, tag_ch2::SteadyTimePoint)’:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp:1111:29: warning: missing initializer for member ‘tag_ch2::ros_adapter::RealRosQueryDiagnostic::source_identity’ [-Wmissing-field-initializers]
+ 1111 |       SteadyDuration::zero()};
+      |                             ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp:1111:29: warning: missing initializer for member ‘tag_ch2::ros_adapter::RealRosQueryDiagnostic::edge’ [-Wmissing-field-initializers]
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp:1180:25: warning: missing initializer for member ‘tag_ch2::ros_adapter::RealRosQueryDiagnostic::source_identity’ [-Wmissing-field-initializers]
+ 1180 |       admission_duration};
+      |                         ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_real_decision_oracle.cpp:1180:25: warning: missing initializer for member ‘tag_ch2::ros_adapter::RealRosQueryDiagnostic::edge’ [-Wmissing-field-initializers]
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_single_edge_query.cpp: In constructor ‘tag_ch2::ros_adapter::BoundedEdgeQuery::BoundedEdgeQuery()’:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_single_edge_query.cpp:245:96: warning: missing initializer for member ‘tag_ch2::ros_adapter::PlannerActionExecutorConfig::submission_counter’ [-Wmissing-field-initializers]
+  245 |       PlannerActionExecutorConfig{server_wait_timeout_s_, query_deadline_s_, cleanup_timeout_s_},
+      |                                                                                                ^
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_controlled_query_probe.cpp: In member function ‘int {anonymous}::Probe::run()’:
+/algo/src/tag_ch2_ros_adapter/src/tag_ch2_controlled_query_probe.cpp:75:99: warning: missing initializer for member ‘tag_ch2::ros_adapter::PlannerActionExecutorConfig::submission_counter’ [-Wmissing-field-initializers]
+   75 |           get_parameter("query_seconds").as_double(), get_parameter("cleanup_seconds").as_double()},
+      |                                                                                                   ^
+---
+Finished <<< tag_ch2_ros_adapter [1min 43s]
+
+Summary: 3 packages finished [2min 40s]
+  3 packages had stderr output: frontier_exploration_ros2 tag_ch2_path_refinement tag_ch2_ros_adapter
++ grep -q -- -DNDEBUG build/frontier_exploration_ros2/compile_commands.json build/tag_ch2_path_refinement/compile_commands.json build/tag_ch2_ros_adapter/compile_commands.json

@@ -1,0 +1,31 @@
+set -eo pipefail; name=$1
+python3 - "$D/runs/$name" <<'PY'
+import json,sys,hashlib
+from pathlib import Path
+p=Path(sys.argv[1]); e=p/'episode'
+def load(f):return json.loads(f.read_bytes())
+r=load(p.with_suffix('.readiness_final.json'))
+assert r['status']=='READY_NO_START' and all(r['checks'].values()) and all(r['outer_cleanup_checks'].values()) and not r['explorer_start_sent']
+assert load(e/'prestart_parameter_readback.json')['all_required_parameters_verified']
+assert load(e/'persistent_lifecycle_gate_summary.json')['phase_results']=={'INITIAL_WAIT':True,'FINAL_CONFIRMATION':True}
+for d in (p,e):
+ for k,v in load(d/'critical_evidence_index.json')['files'].items():
+  if v.get('sha256'):assert hashlib.sha256((d/k).read_bytes()).hexdigest()==v['sha256'],k
+pose=load(e/'gazebo_initial_entity_pose.json')
+print(p.name,pose['status'],pose['position_error_m'],pose['yaw_error_rad'])
+PY
+python3 - "$D/runs/$name" <<'PY'
+import json,sys
+from pathlib import Path
+p=Path(sys.argv[1]);e=p/'episode'
+def get(n):return json.loads((e/(n+'.json')).read_text())
+a=get('prestart_start_gate_audit')
+assert a['start_authorized'] is False and a['start_attempted_monotonic_ns'] is None
+r,s=[get('environment_readiness'+suffix) for suffix in ('','_stable')]
+assert s['checked_ns']-r['checked_ns']>=10**10
+for v in (r,s):
+ assert v['status']=='PASS' and all(v['transforms'].values()) and all(x==3 for x in v['lifecycle_states'].values())
+ assert len(v['samples'])==5 and all(t['valid'] and 0<=v['clock_last_ns']-t['stamp']<=3000000000 and 0<=v['checked_ns']-t['received']<=3000000000 for t in v['samples'].values())
+assert 'cold idle' in (e/'frontier_explorer.log').read_text()
+print('verified',p.name,s['samples']['scan']['valid'],s['samples']['global_raw']['valid'])
+PY

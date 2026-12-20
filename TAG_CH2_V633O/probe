@@ -1,0 +1,10 @@
+set -eo pipefail
+I=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59
+docker run --rm --runtime runc --network bridge --shm-size 1g -v "$HOME/TAG_CH2_V633N/deploy:/validation:ro" "$I" bash -ec '
+set +u; source /opt/ros/jazzy/setup.bash; source /opt/benchmark_ws/install/setup.bash; source /validation/install/setup.bash
+dpkg-query -W "*cyclone*" "*fastrtps*" "*fastdds*" "ros-jazzy-*-rmw*" 2>&1 || true
+env|grep -E "^(RMW|FAST|CYCLONE|ROS_)" 
+df -h /dev/shm
+python3 -c "from rclpy.utilities import get_rmw_implementation_identifier as get; print(get())"
+ls /opt/ros/jazzy/lib/librmw*
+'

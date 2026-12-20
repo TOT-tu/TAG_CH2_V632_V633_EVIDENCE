@@ -1,0 +1,5 @@
+set -eo pipefail
+(cd ../TAG_CH2_V633N; test -s runs/B1J_87040.blocked; python3 startup.py|cmp - B1J.startup; python3 shutdown.py B2O_87039|cmp - B2O.shutdown; python3 j_cleanup.py|cmp - B1J.cleanup)
+test -z "$(grep -E '8704[2-9]|8705[0-4]' ../TAG_CH2_RUN_ID_REGISTRY.json || true)"
+test -z "$(find ../TAG_CH2_V633*/runs -maxdepth 1 -name '*870*'|grep -E '8704[2-9]|8705[0-4]' || true)"
+echo "N HOLD preserved, identities available"

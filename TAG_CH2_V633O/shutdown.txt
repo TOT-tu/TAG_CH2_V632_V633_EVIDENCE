@@ -1,0 +1,66 @@
+ros-jazzy-nav2-lifecycle-manager	1.3.13-1noble.20260921.025008
+ros-jazzy-ros-gz-bridge	1.0.24-1noble.20260920.234644
+uint8 STARTUP = 0
+uint8 PAUSE = 1
+uint8 RESUME = 2
+uint8 RESET = 3
+uint8 SHUTDOWN = 4
+uint8 CONFIGURE = 5
+uint8 CLEANUP = 6
+
+uint8 command
+---
+bool success
+  # Prevent recursive trap calls while we are already in cleanup.
+  trap - EXIT INT TERM
+  # Best-effort shutdown of launched child processes.
+  [[ -n "${SPAWN_PID:-}" ]] && kill "${SPAWN_PID}" 2>/dev/null || true
+  [[ -n "${NAV_PID:-}" ]] && kill "${NAV_PID}" 2>/dev/null || true
+  [[ -n "${TRACKER_PID:-}" ]] && kill "${TRACKER_PID}" 2>/dev/null || true
+}
+trap cleanup EXIT INT TERM
+
+# Ensure a clean process baseline before starting the new run.
+cleanup_existing_nav2
+
+# 1) Start world + robot spawning.
+ros2 launch bme_ros2_navigation spawn_robot.launch.py \
+  world:="${WORLD}" \
+  x:="${SPAWN_X}" \
+  y:="${SPAWN_Y}" \
+  z:="${SPAWN_Z}" \
+  yaw:="${SPAWN_YAW}" &
+SPAWN_PID=$!
+
+# Give simulation/spawn a short head start before Nav2 + tracker.
+echo "spawn_robot.launch.py started (pid=${SPAWN_PID}, world=${WORLD}, x=${SPAWN_X}, y=${SPAWN_Y}, z=${SPAWN_Z}, yaw=${SPAWN_YAW}). Waiting 5 seconds..."
+sleep 5
+
+# 2) Start Nav2 + SLAM stack.
+ros2 launch bme_ros2_navigation navigation_with_slam.launch.py &
+NAV_PID=$!
+echo "navigation_with_slam.launch.py started (pid=${NAV_PID})."
+
+# Prefer installed tracker params; fall back to source file for pre-install/dev runs.
+TRACKER_PARAMS_FILE="${PROJECT_ROOT}/install/rviz_autonomous_exploration_benchmark/share/rviz_autonomous_exploration_benchmark/config/frontier_path_tracker.yaml"
+if [[ ! -f "${TRACKER_PARAMS_FILE}" ]]; then
+  TRACKER_PARAMS_FILE="${PROJECT_ROOT}/rviz/src/frontier_path_tracker.yaml"
+fi
+
+# 3) Start path tracker for traveled-path telemetry and reset integration.
+19:        os.path.join(workspace_root, 'simulation', 'Week-7-8-ROS2-Navigation', 'gazebo_models'),
+81:    gz_bridge_params_path = os.path.join(
+84:        'gz_bridge.yaml'
+116:        package="ros_gz_sim",
+129:    # Node to bridge /cmd_vel and /odom
+130:    gz_bridge_node = Node(
+131:        package="ros_gz_bridge",
+132:        executable="parameter_bridge",
+135:            f'config_file:={gz_bridge_params_path}'
+143:    # Node to bridge /cmd_vel and /odom
+144:    gz_image_bridge_node = Node(
+146:        executable="image_bridge",
+217:    launchDescriptionObject.add_action(gz_bridge_node)
+218:    launchDescriptionObject.add_action(gz_image_bridge_node)
+a867ef966408d1c3e7674a87f5aa92b7c038297a84b3c581e962f2193469a689  /opt/benchmark_ws/install/bme_ros2_navigation/share/bme_ros2_navigation/launch/spawn_robot.launch.py
+8813cea52654d9c1c880886f18f6007addbf59a55d0bdce9c29f7862dc829fdb  /opt/benchmark_ws/launch.sh

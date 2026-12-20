@@ -1,0 +1,372 @@
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B1J87042.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B1J87042.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633N/deployment.sha256 deployment.sha256
++ test 1 = 1
++ test -s B1J87042.deploydiff
++ bash run B1J87042
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "full_plancost", "algorithm_id": "FULL_PLANCOST_DA_DIRECTION_V1", "candidate_gain_exponent": 0.0, "endgame": "off", "expec
+run_exit=0 remove_exit=0 absent_exit=1
+id=4f63ca0081c562e0f808dd5ca48adc224b9ee89b5f852e6f60d9c0517bd9db35 phase=finished inspect_exit=0 absent_verified=true
+B1J_87042 PASS 0.0033818383463394457 4.706562517498014e-08
+verified B1J_87042 687 66123
+87042 066eec1c6226bc3c6436189c1bb2a20c0090221b 19ebdf8a4ea4d463a5cded81d8b51a4586a1b42b FULL_PLANCOST_DA_DIRECTION_V1 86 None 13.556087849
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 6 groups verified
+B1J_87042 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87042 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B1J_87042 explorer_launch_identity.json [('EMPTY', None, None)]
+B1J_87042 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87042 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87042 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87042 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+B1J_87042 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87042 PERSISTENT_GET_STATE PASS
+not produced episode/currency_trace.jsonl
+not produced episode/decision_currency_trace.jsonl
+not produced episode/decision_navigation_closure_summary.json
+not produced episode/goal_dispatch_records.jsonl
+not produced episode/nav_diagnostic/costmap_snapshots/snapshot.jsonl
+not produced episode/nav_diagnostic/observer_runtime_parameters.json
+not produced episode/navigate_feedback.jsonl
+not produced episode/navigate_status.jsonl
+not produced episode/raw_costmap_pairs
+not produced episode/runtime_stop_trigger.json
+not produced episode/selection_trace.jsonl
+not produced episode/working_matrix_trace.jsonl
+B1J_87042 runs/B1J_87042 51 []
+B1J_87042 runs/B1J_87042/episode 69 ['runtime_stop_trigger.json']
+B1J_87042 INITIAL_WAIT 13 last ACTIVE
+B1J_87042 FINAL_CONFIRMATION 1 last ACTIVE
+B1J_87042 63242 NOT_VERIFIED 0.0033818383463394457
+oracle MISSING OK CONFIRMED
+collector samples 13 map bytes 66123
+no active groups, container absent 4f63ca0081c562e0f808dd5ca48adc224b9ee89b5f852e6f60d9c0517bd9db35
+samples 18 RMW {'1': ['python3', True], '142': ['python3', True], '178': ['python3', True], '207': ['python3', True], '263': ['create', True], '265': ['parameter_bridg', True], '266': ['image_bridge', True], '267': ['relay', True], '268': ['robot_state_pub', True], '269': ['ekf_node', True], '490': ['ros2', True], '509': ['python3', True], '531': ['async_slam_tool', True], '532': ['controller_serv', True], '533': ['smoother_server', True], '534': ['planner_server', True], '535': ['route_server', True], '536': ['behavior_server', True], '537': ['bt_navigator', True], '538': ['waypoint_follow', True], '539': ['velocity_smooth', True], '540': ['collision_monit', True], '541': ['opennav_docking', True], '542': ['lifecycle_manag', True], '790': ['python3', True], '872': ['python3', True], '979': ['tag_ch2_online_', True], '980': ['frontier_explor', True], '1142': ['python3', True], '1176': ['python3', True], '1212': ['python3', True]}
+errors []
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B1J87043.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B1J87043.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633N/deployment.sha256 deployment.sha256
++ test 1 = 1
++ test -s B1J87043.deploydiff
++ bash run B1J87043
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "full_plancost", "algorithm_id": "FULL_PLANCOST_DA_DIRECTION_V1", "candidate_gain_exponent": 0.0, "endgame": "off", "expec
+run_exit=0 remove_exit=0 absent_exit=1
+id=0ab713bbe3bfb702b46f84e8ae165df5f200f1a5639e888777d17317bec0a3e2 phase=finished inspect_exit=0 absent_verified=true
+B1J_87043 PASS 0.0033818383463394457 4.706562517498014e-08
+verified B1J_87043 687 66402
+87043 066eec1c6226bc3c6436189c1bb2a20c0090221b 19ebdf8a4ea4d463a5cded81d8b51a4586a1b42b FULL_PLANCOST_DA_DIRECTION_V1 86 None 13.476209645
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 6 groups verified
+B1J_87043 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('GRACE_EXPIRED', 'SIGINT', None), ('BEFORE', 'SIGTERM', None), ('AFTER', 'SIGTERM', 'SENT'), ('EMPTY', 'SIGTERM', None)]
+B1J_87043 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B1J_87043 explorer_launch_identity.json [('EMPTY', None, None)]
+B1J_87043 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87043 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87043 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87043 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+B1J_87043 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87043 PERSISTENT_GET_STATE PASS
+not produced episode/currency_trace.jsonl
+not produced episode/decision_currency_trace.jsonl
+not produced episode/decision_navigation_closure_summary.json
+not produced episode/goal_dispatch_records.jsonl
+not produced episode/nav_diagnostic/costmap_snapshots/snapshot.jsonl
+not produced episode/nav_diagnostic/observer_runtime_parameters.json
+not produced episode/navigate_feedback.jsonl
+not produced episode/navigate_status.jsonl
+not produced episode/raw_costmap_pairs
+not produced episode/runtime_stop_trigger.json
+not produced episode/selection_trace.jsonl
+not produced episode/working_matrix_trace.jsonl
+B1J_87043 runs/B1J_87043 51 []
+B1J_87043 runs/B1J_87043/episode 69 ['runtime_stop_trigger.json']
+B1J_87043 INITIAL_WAIT 11 last ACTIVE
+B1J_87043 FINAL_CONFIRMATION 1 last ACTIVE
+B1J_87043 63243 NOT_VERIFIED 0.0033818383463394457
+oracle MISSING OK CONFIRMED
+collector samples 11 map bytes 66402
+no active groups, container absent 0ab713bbe3bfb702b46f84e8ae165df5f200f1a5639e888777d17317bec0a3e2
+samples 17 RMW {'1': ['python3', True], '142': ['python3', True], '178': ['python3', True], '185': ['python3', True], '262': ['create', True], '263': ['parameter_bridg', True], '264': ['image_bridge', True], '265': ['relay', True], '267': ['robot_state_pub', True], '268': ['ekf_node', True], '502': ['ros2', True], '508': ['python3', True], '530': ['async_slam_tool', True], '531': ['controller_serv', True], '532': ['smoother_server', True], '533': ['planner_server', True], '534': ['route_server', True], '535': ['behavior_server', True], '536': ['bt_navigator', True], '537': ['waypoint_follow', True], '538': ['velocity_smooth', True], '539': ['collision_monit', True], '540': ['opennav_docking', True], '541': ['lifecycle_manag', True], '790': ['python3', True], '872': ['python3', True], '979': ['tag_ch2_online_', True], '980': ['frontier_explor', True], '1142': ['python3', True], '1176': ['python3', True], '1208': ['python3', True], '1238': ['python3', True]}
+errors []
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B1J87044.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B1J87044.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633N/deployment.sha256 deployment.sha256
++ test 1 = 1
++ test -s B1J87044.deploydiff
++ bash run B1J87044
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "full_plancost", "algorithm_id": "FULL_PLANCOST_DA_DIRECTION_V1", "candidate_gain_exponent": 0.0, "endgame": "off", "expec
+run_exit=0 remove_exit=0 absent_exit=1
+id=4c718e9201911b158c62a2d5d0b4510c18f1196b10aec8e25bfe63e7b6cb2e1d phase=finished inspect_exit=0 absent_verified=true
+B1J_87044 PASS 0.0033818383463394457 4.706562517498014e-08
+verified B1J_87044 687 66123
+87044 066eec1c6226bc3c6436189c1bb2a20c0090221b 19ebdf8a4ea4d463a5cded81d8b51a4586a1b42b FULL_PLANCOST_DA_DIRECTION_V1 86 None 11.751448315
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 6 groups verified
+B1J_87044 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('GRACE_EXPIRED', 'SIGINT', None), ('BEFORE', 'SIGTERM', None), ('AFTER', 'SIGTERM', 'SENT'), ('EMPTY', 'SIGTERM', None)]
+B1J_87044 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B1J_87044 explorer_launch_identity.json [('EMPTY', None, None)]
+B1J_87044 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87044 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87044 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87044 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+B1J_87044 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87044 PERSISTENT_GET_STATE PASS
+not produced episode/currency_trace.jsonl
+not produced episode/decision_currency_trace.jsonl
+not produced episode/decision_navigation_closure_summary.json
+not produced episode/goal_dispatch_records.jsonl
+not produced episode/nav_diagnostic/costmap_snapshots/snapshot.jsonl
+not produced episode/nav_diagnostic/observer_runtime_parameters.json
+not produced episode/navigate_feedback.jsonl
+not produced episode/navigate_status.jsonl
+not produced episode/raw_costmap_pairs
+not produced episode/runtime_stop_trigger.json
+not produced episode/selection_trace.jsonl
+not produced episode/working_matrix_trace.jsonl
+B1J_87044 runs/B1J_87044 51 []
+B1J_87044 runs/B1J_87044/episode 69 ['runtime_stop_trigger.json']
+B1J_87044 INITIAL_WAIT 13 last ACTIVE
+B1J_87044 FINAL_CONFIRMATION 1 last ACTIVE
+B1J_87044 63244 NOT_VERIFIED 0.0033818383463394457
+oracle MISSING OK CONFIRMED
+collector samples 9 map bytes 66123
+no active groups, container absent 4c718e9201911b158c62a2d5d0b4510c18f1196b10aec8e25bfe63e7b6cb2e1d
+samples 17 RMW {'1': ['python3', True], '142': ['python3', True], '179': ['python3', True], '189': ['python3', True], '264': ['create', True], '266': ['parameter_bridg', True], '267': ['image_bridge', True], '268': ['relay', True], '269': ['robot_state_pub', True], '270': ['ekf_node', True], '418': ['ros2', True], '424': ['python3', True], '442': ['async_slam_tool', True], '443': ['controller_serv', True], '444': ['smoother_server', True], '445': ['planner_server', True], '446': ['route_server', True], '447': ['behavior_server', True], '448': ['bt_navigator', True], '449': ['waypoint_follow', True], '450': ['velocity_smooth', True], '451': ['collision_monit', True], '452': ['opennav_docking', True], '453': ['lifecycle_manag', True], '778': ['python3', True], '792': ['python3', True], '874': ['python3', True], '981': ['tag_ch2_online_', True], '982': ['frontier_explor', True], '1144': ['python3', True], '1187': ['python3', True]}
+errors []
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B1J87045.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B1J87045.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633N/deployment.sha256 deployment.sha256
++ test 1 = 1
++ test -s B1J87045.deploydiff
++ bash run B1J87045
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "full_plancost", "algorithm_id": "FULL_PLANCOST_DA_DIRECTION_V1", "candidate_gain_exponent": 0.0, "endgame": "off", "expec
+run_exit=0 remove_exit=0 absent_exit=1
+id=2fbc22d805f2214840e4552aa139845e331615fe55ec63fe167dc8c4aef10210 phase=finished inspect_exit=0 absent_verified=true
+B1J_87045 PASS 0.0033818383463394457 4.706562517498014e-08
+verified B1J_87045 687 66123
+87045 066eec1c6226bc3c6436189c1bb2a20c0090221b 19ebdf8a4ea4d463a5cded81d8b51a4586a1b42b FULL_PLANCOST_DA_DIRECTION_V1 86 None 13.032222561
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 6 groups verified
+B1J_87045 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87045 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B1J_87045 explorer_launch_identity.json [('EMPTY', None, None)]
+B1J_87045 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87045 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87045 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87045 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+B1J_87045 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87045 PERSISTENT_GET_STATE PASS
+not produced episode/currency_trace.jsonl
+not produced episode/decision_currency_trace.jsonl
+not produced episode/decision_navigation_closure_summary.json
+not produced episode/goal_dispatch_records.jsonl
+not produced episode/nav_diagnostic/costmap_snapshots/snapshot.jsonl
+not produced episode/nav_diagnostic/observer_runtime_parameters.json
+not produced episode/navigate_feedback.jsonl
+not produced episode/navigate_status.jsonl
+not produced episode/raw_costmap_pairs
+not produced episode/runtime_stop_trigger.json
+not produced episode/selection_trace.jsonl
+not produced episode/working_matrix_trace.jsonl
+B1J_87045 runs/B1J_87045 51 []
+B1J_87045 runs/B1J_87045/episode 69 ['runtime_stop_trigger.json']
+B1J_87045 INITIAL_WAIT 11 last ACTIVE
+B1J_87045 FINAL_CONFIRMATION 1 last ACTIVE
+B1J_87045 63245 NOT_VERIFIED 0.0033818383463394457
+oracle MISSING OK CONFIRMED
+collector samples 7 map bytes 66123
+no active groups, container absent 2fbc22d805f2214840e4552aa139845e331615fe55ec63fe167dc8c4aef10210
+samples 16 RMW {'1': ['python3', True], '142': ['python3', True], '176': ['python3', True], '189': ['python3', True], '262': ['create', True], '263': ['parameter_bridg', True], '264': ['image_bridge', True], '266': ['relay', True], '267': ['robot_state_pub', True], '268': ['ekf_node', True], '502': ['ros2', True], '508': ['python3', True], '530': ['async_slam_tool', True], '531': ['controller_serv', True], '532': ['smoother_server', True], '533': ['planner_server', True], '534': ['route_server', True], '535': ['behavior_server', True], '536': ['bt_navigator', True], '537': ['waypoint_follow', True], '538': ['velocity_smooth', True], '539': ['collision_monit', True], '540': ['opennav_docking', True], '541': ['lifecycle_manag', True], '775': ['python3', True], '789': ['python3', True], '871': ['python3', True], '978': ['tag_ch2_online_', True], '979': ['frontier_explor', True], '1141': ['python3', True], '1166': ['python3', True], '1224': ['python3', True]}
+errors []
++ set -eo pipefail
+++ cat build.rc
++ test 0 = 0
+++ docker ps -q
++ test -z ''
+++ grep -c '^MAKEFLAGS=-j2$' build.log
++ test 2 = 2
+++ grep -c '^CMAKE_BUILD_PARALLEL_LEVEL=2$' build.log
++ test 2 = 2
++ test :0 = :0
++ test /run/user/1000/gdm/Xauthority = /run/user/1000/gdm/Xauthority
++ test -r /run/user/1000/gdm/Xauthority
++ test -w runs
+++ git -C source status --porcelain
++ test -z ''
++ bash pre
++ tee B1J87046.pre
+HOST_DISPLAY_PASS
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+/validation/install/frontier_exploration_ros2
+/validation/install/tag_ch2_ros_adapter
+rmw_fastrtps_cpp
+1000 1000 drwxrwxr-x runs
+1000 1000 -rw-r--r-- runs/write_probe
++ cp environment.log B1J87046.environment
+++ docker ps -q
++ test -z ''
++ grep -q llvmpipe environment.log
++ grep -q HOST_DISPLAY_PASS environment.log
++ grep -q uid=0 environment.log
++ test -s install.sha256
++ diff -u ../TAG_CH2_V633N/deployment.sha256 deployment.sha256
++ test 1 = 1
++ test -s B1J87046.deploydiff
++ bash run B1J87046
+{"actual_ros_parameter_readback": "NOT_RUN", "algorithm": "full_plancost", "algorithm_id": "FULL_PLANCOST_DA_DIRECTION_V1", "candidate_gain_exponent": 0.0, "endgame": "off", "expec
+run_exit=0 remove_exit=0 absent_exit=1
+id=b160255786c0937e44dcb56f7fbe5ca5df49badf14db5c965ef871bd5fcc22f1 phase=finished inspect_exit=0 absent_verified=true
+B1J_87046 PASS 0.0033818383463394457 4.706562517498014e-08
+verified B1J_87046 687 66123
+87046 066eec1c6226bc3c6436189c1bb2a20c0090221b 19ebdf8a4ea4d463a5cded81d8b51a4586a1b42b FULL_PLANCOST_DA_DIRECTION_V1 86 None 12.214395046
+{'actual': 'rmw_fastrtps_cpp', 'configured': None, 'uid': 0} 6 groups verified
+B1J_87046 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87046 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+B1J_87046 explorer_launch_identity.json [('EMPTY', None, None)]
+B1J_87046 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87046 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87046 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87046 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+B1J_87046 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+B1J_87046 PERSISTENT_GET_STATE PASS
+not produced episode/currency_trace.jsonl
+not produced episode/decision_currency_trace.jsonl
+not produced episode/decision_navigation_closure_summary.json
+not produced episode/goal_dispatch_records.jsonl
+not produced episode/nav_diagnostic/costmap_snapshots/snapshot.jsonl
+not produced episode/nav_diagnostic/observer_runtime_parameters.json
+not produced episode/navigate_feedback.jsonl
+not produced episode/navigate_status.jsonl
+not produced episode/raw_costmap_pairs
+not produced episode/runtime_stop_trigger.json
+not produced episode/selection_trace.jsonl
+not produced episode/working_matrix_trace.jsonl
+B1J_87046 runs/B1J_87046 51 []
+B1J_87046 runs/B1J_87046/episode 69 ['runtime_stop_trigger.json']
+B1J_87046 INITIAL_WAIT 12 last ACTIVE
+B1J_87046 FINAL_CONFIRMATION 1 last ACTIVE
+B1J_87046 63246 NOT_VERIFIED 0.0033818383463394457
+oracle MISSING OK CONFIRMED
+collector samples 12 map bytes 66123
+420 [ERROR] [parameter_bridge-3]: process has died [pid 263, exit code -6, cmd '/opt/ros/jazzy/lib/ros_gz_bridge/parameter_bridge --ros-args -p 
+Traceback (most recent call last):
+  File "/home/robot/TAG_CH2_V633O/check.py", line 45, in <module>
+    assert not any('process has died' in l or 'failed to send response' in l for l in lines)
+AssertionError

@@ -1,0 +1,9 @@
+set -eo pipefail
+I=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59
+docker run --rm --network bridge --shm-size 1g -v "$HOME/tag_ch2_ws:/workspace/tag_ch2_ws:ro" -v "$PWD/smoke.py:/smoke.py:ro" "$I" bash -ec '
+source /opt/ros/jazzy/setup.bash
+dpkg-query -s ros-jazzy-rmw-cyclonedds-cpp || true
+if RMW_IMPLEMENTATION=rmw_cyclonedds_cpp python3 -c "import rclpy; rclpy.init()";then exit 4;fi
+python3 /smoke.py default
+export FASTRTPS_DEFAULT_PROFILES_FILE=/workspace/tag_ch2_ws/scripts/e2/config/fastdds_udp.xml
+python3 /smoke.py udp'

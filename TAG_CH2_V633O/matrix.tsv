@@ -1,0 +1,14 @@
+项	入口或证据	判定
+O1	probe / before / 上轮原件与身份核查	PASS CycloneDDS 不可加载
+O2	统一入口、容器 XML、库映射、SHM 采样	PASS UDPv4 候选
+O3-01/08	smoke 无效 CycloneDDS 拒绝、FastDDS 成功	PASS
+O3-02/07	五次 live 与 live.err，含算法和 Explorer 进程	PASS
+O3-03/04/05	smoke 服务求和、Fibonacci Action 回包与结果，现场关键样本	PASS 已测通信
+O3-06/09/10	regress、isolated、before、crosscheck、audit	PASS
+O4/G0–5	87042–87046 预检、两轮 readiness、节点参数 86 项、传感器、Persistent	5/5 PASS，连续10次 NOT_RUN 完整批次未达标
+O4/G6–8	87042–87046 Start 禁止，Action 0，Oracle 确认，地图摘要、清空与删除	PASS
+O5	87042–87045 check.py / transport.py	PASS
+O5	87046 benchmark.log 341、386、387、420	FAIL parameter_bridge -6
+O4/O5	87047–87051	NOT_RUN
+O6	B2-O B1-J C1-J 有 Start	NOT_RUN
+O7	五组共用 Docker 入口、无算法差异	STATIC_REVIEW PASS，在线仅 B1-J 无 Start

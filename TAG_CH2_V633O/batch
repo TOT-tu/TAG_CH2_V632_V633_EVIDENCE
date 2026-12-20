@@ -1,0 +1,8 @@
+set -eo pipefail
+for id in $(seq 87042 87051);do
+ name=B1J$id
+ test ! -e "$name.audit"
+ test -z "$(find runs -name '*.blocked' -print -quit)"
+ bash -x start "$name" 2>&1|tee "$name.audit"
+ bash review "$name" "$id" 2>&1|tee "$name.accept"
+done
