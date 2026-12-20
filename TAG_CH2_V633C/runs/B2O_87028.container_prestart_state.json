@@ -1,0 +1,324 @@
+[
+    {
+        "Id": "fb8e66be5f1eb21a4a5915fab50f765c1961f6facbe284f73324db1f32ed672d",
+        "Created": "2026-12-20T00:49:22.472579415Z",
+        "Path": "/opt/benchmark_ws/docker/entrypoint.sh",
+        "Args": [
+            "bash",
+            "-lc",
+            "\n    set -eo pipefail\n    source /opt/ros/jazzy/setup.bash\n    source /opt/benchmark_ws/install/setup.bash\n    source /validation/install/setup.bash\n    cd /workspace/tag_ch2_ws\n    python3 scripts/e2/prepare_multistart_spawn.py --scene \"$7\" --start \"$4\" \\\n      --config \"scripts/e2/config/${7}_multistart_starts.json\" \\\n      --output \"/evidence_parent/$2.spawn_override_manifest.json\"\n    bash -n /opt/benchmark_ws/launch.sh\n    if [[ \"$1\" == --readiness-only ]]; then\n      glxinfo -B || { echo BLOCKED_X11_ACCESS >&2; exit 78; }\n    elif [[ \"$1\" == --real-execution-authorized ]]; then glxinfo -B; fi\n    exec python3 scripts/e2/capture_e2_runner.py --run-id \"$3\" --require-runtime-fingerprint \\\n      --evidence-root \"/evidence_parent/$2\" -- bash scripts/e2/run_e2_experiment.sh \"$1\" \\\n      --algorithm-id \"$5\" --episode-id \"$8\" \\\n      --output \"/evidence_parent/$2/episode\" --configuration scripts/e2/e2_pilot_configuration.json \\\n      --scene \"$7\" --start-name \"$4\" --start-alias \"$9\" \\\n      --repetition \"${10}\" --seed \"${11}\" --plan-key \"${12}\" \\\n      --identity-manifest \"/evidence_parent/$2.identity_manifest.json\" \\\n      --scene-sha \"$(sha256sum \"/opt/benchmark_ws/simulation/worlds/$7/$7.world\" | cut -d \" \" -f1)\" \\\n      --source-revision \"$TAG_CH2_EXPLORER_RUNTIME_SHA\" \\\n      --deployment-manifest /validation/deployment_manifest.json --lifecycle-gate-mode persistent \\\n      --ours-endgame-policy-mode off \"${@:13}\" --enable-nav-stall-observer \\\n      --nav-stall-observer-config scripts/e2/nav_stall_observer_bookstore_velocity_v1.json \\\n      --enable-raw-costmap-pair-observability\n  ",
+            "pilot",
+            "--real-execution-authorized",
+            "B2O_87028",
+            "87028",
+            "S2",
+            "ORIGINAL_MRTSP",
+            "CH2_FORMAL",
+            "bookstore",
+            "CH2_FORMAL_ORIGINAL_MRTSP_S2_87028",
+            "B2",
+            "1",
+            "63328",
+            "49dff28729e3b016f07f65096ddb79253483eb5fbd5d1c1c095bad46dc2261cc",
+            "--engineering-pilot",
+            "--candidate-gain-exponent",
+            "0.0"
+        ],
+        "State": {
+            "Status": "created",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "0001-01-01T00:00:00Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59",
+        "ResolvConfPath": "",
+        "HostnamePath": "",
+        "HostsPath": "",
+        "LogPath": "",
+        "Name": "/tag_ch2_formal_s2_87028",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/robot/TAG_CH2_V633C/source:/workspace/tag_ch2_ws:ro",
+                "/home/robot/frontier_exploration_ros2:/workspace/frontier_exploration_ros2:ro",
+                "/home/robot/TAG_CH2_V633C/source:/runtime_source:ro",
+                "/home/robot/TAG_CH2_V633C/deploy:/validation:ro",
+                "/home/robot/TAG_CH2_V633C/runs:/evidence_parent:rw",
+                "/tmp/.X11-unix:/tmp/.X11-unix:rw",
+                "/run/user/1000/gdm/Xauthority:/tmp/c1_xauth:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "bridge",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 1073741824,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/home/robot/TAG_CH2_V633C/runs",
+                "Destination": "/evidence_parent",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/robot/TAG_CH2_V633C/source",
+                "Destination": "/runtime_source",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/robot/TAG_CH2_V633C/deploy",
+                "Destination": "/validation",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/tmp/.X11-unix",
+                "Destination": "/tmp/.X11-unix",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/run/user/1000/gdm/Xauthority",
+                "Destination": "/tmp/c1_xauth",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/robot/frontier_exploration_ros2",
+                "Destination": "/workspace/frontier_exploration_ros2",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/robot/TAG_CH2_V633C/source",
+                "Destination": "/workspace/tag_ch2_ws",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "fb8e66be5f1e",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "QT_X11_NO_MITSHM=1",
+                "TAG_CH2_IMAGE_ID=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59",
+                "TAG_CH2_BENCHMARK_WORLDS=/opt/benchmark_ws/simulation/worlds",
+                "ROS_LOCALHOST_ONLY=0",
+                "NVIDIA_DRIVER_CAPABILITIES=all",
+                "TAG_CH2_ALGORITHM_CHECKOUT=/runtime_source",
+                "TAG_CH2_FORMAL_SEED=63328",
+                "TAG_CH2_EVIDENCE_OWNER_GID=1000",
+                "DISPLAY=:0",
+                "ROS_DOMAIN_ID=223",
+                "LIBGL_ALWAYS_SOFTWARE=0",
+                "TAG_CH2_OVERLAY=/validation",
+                "TAG_CH2_EXPLORER_RUNTIME_SHA=bb7b0cf573ceaebd3579c55299327944470beeff",
+                "GIT_CONFIG_COUNT=2",
+                "GIT_CONFIG_KEY_0=safe.directory",
+                "GIT_CONFIG_VALUE_0=/workspace/tag_ch2_ws",
+                "XAUTHORITY=/tmp/c1_xauth",
+                "TAG_CH2_ALGORITHM_RUNTIME_SHA=370a4aec84d5102c3018ad931d8c9837d8a4483f",
+                "TAG_CH2_EVIDENCE_OWNER_UID=1000",
+                "GIT_CONFIG_KEY_1=safe.directory",
+                "GIT_CONFIG_VALUE_1=/workspace/frontier_exploration_ros2",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "LC_ALL=C.UTF-8",
+                "ROS_DISTRO=jazzy",
+                "DEBIAN_FRONTEND=noninteractive",
+                "WORKSPACE_DIR=/opt/benchmark_ws",
+                "ROSDISTRO_INDEX_URL=https://mirrors.ustc.edu.cn/rosdistro/index-v4.yaml"
+            ],
+            "Cmd": [
+                "bash",
+                "-lc",
+                "\n    set -eo pipefail\n    source /opt/ros/jazzy/setup.bash\n    source /opt/benchmark_ws/install/setup.bash\n    source /validation/install/setup.bash\n    cd /workspace/tag_ch2_ws\n    python3 scripts/e2/prepare_multistart_spawn.py --scene \"$7\" --start \"$4\" \\\n      --config \"scripts/e2/config/${7}_multistart_starts.json\" \\\n      --output \"/evidence_parent/$2.spawn_override_manifest.json\"\n    bash -n /opt/benchmark_ws/launch.sh\n    if [[ \"$1\" == --readiness-only ]]; then\n      glxinfo -B || { echo BLOCKED_X11_ACCESS >&2; exit 78; }\n    elif [[ \"$1\" == --real-execution-authorized ]]; then glxinfo -B; fi\n    exec python3 scripts/e2/capture_e2_runner.py --run-id \"$3\" --require-runtime-fingerprint \\\n      --evidence-root \"/evidence_parent/$2\" -- bash scripts/e2/run_e2_experiment.sh \"$1\" \\\n      --algorithm-id \"$5\" --episode-id \"$8\" \\\n      --output \"/evidence_parent/$2/episode\" --configuration scripts/e2/e2_pilot_configuration.json \\\n      --scene \"$7\" --start-name \"$4\" --start-alias \"$9\" \\\n      --repetition \"${10}\" --seed \"${11}\" --plan-key \"${12}\" \\\n      --identity-manifest \"/evidence_parent/$2.identity_manifest.json\" \\\n      --scene-sha \"$(sha256sum \"/opt/benchmark_ws/simulation/worlds/$7/$7.world\" | cut -d \" \" -f1)\" \\\n      --source-revision \"$TAG_CH2_EXPLORER_RUNTIME_SHA\" \\\n      --deployment-manifest /validation/deployment_manifest.json --lifecycle-gate-mode persistent \\\n      --ours-endgame-policy-mode off \"${@:13}\" --enable-nav-stall-observer \\\n      --nav-stall-observer-config scripts/e2/nav_stall_observer_bookstore_velocity_v1.json \\\n      --enable-raw-costmap-pair-observability\n  ",
+                "pilot",
+                "--real-execution-authorized",
+                "B2O_87028",
+                "87028",
+                "S2",
+                "ORIGINAL_MRTSP",
+                "CH2_FORMAL",
+                "bookstore",
+                "CH2_FORMAL_ORIGINAL_MRTSP_S2_87028",
+                "B2",
+                "1",
+                "63328",
+                "49dff28729e3b016f07f65096ddb79253483eb5fbd5d1c1c095bad46dc2261cc",
+                "--engineering-pilot",
+                "--candidate-gain-exponent",
+                "0.0"
+            ],
+            "Image": "autonomous-exploration-benchmark:jazzy-harmonic",
+            "Volumes": null,
+            "WorkingDir": "/opt/benchmark_ws",
+            "Entrypoint": [
+                "/opt/benchmark_ws/docker/entrypoint.sh"
+            ],
+            "Labels": {
+                "org.opencontainers.image.version": "24.04"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:e3e6c3aac342c32cc699cbd15470c0565f40cf1aa4a3bd91b43fbc167fcedcb8",
+            "size": 3919,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

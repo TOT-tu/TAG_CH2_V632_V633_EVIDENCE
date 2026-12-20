@@ -1,0 +1,3 @@
+set -eo pipefail
+timeout 17 docker exec -i "$1" bash -ec 'set +u;source /opt/ros/jazzy/setup.bash;source /opt/benchmark_ws/install/setup.bash;source /validation/install/setup.bash;python3 -' <params.py >"$2.mode.json"
+cat "$2.mode.json"

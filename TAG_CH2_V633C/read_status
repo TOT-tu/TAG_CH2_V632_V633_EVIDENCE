@@ -1,0 +1,12 @@
+set -eo pipefail
+n=$1
+p=$(find runs -mindepth 1 -maxdepth 1 ! -name B2O_87026 -name "${n}_*" -type d|head -1)
+if [[ ! -d $p/episode ]]; then tail -2 "$n.log"|cut -c1-110; exit;fi
+e=$p/episode
+if [[ ! -s "$p.rmw" && -f "$e/benchmark.log" && ! -e "$n.rc" ]]; then bash observe "$p";fi
+if [[ -s $e/frontier_explorer.log ]]; then
+ grep -E 'config: solver|goal accepted|terminal_status|ENDPOINT_WAIT|SESSION_STOP_REQUESTED|No more frontiers|Returning to|started' "$e/frontier_explorer.log" |tail -4 |cut -c1-210 || true
+ if [[ -s $e/metrics/episode_timeseries.csv ]];then tail -1 "$e/metrics/episode_timeseries.csv" |cut -c1-115; fi
+else
+ ls -t "$e" |head -6 || true
+fi

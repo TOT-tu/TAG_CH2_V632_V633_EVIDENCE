@@ -1,0 +1,6 @@
+p=$(ls -dt runs/*/episode |head -1)
+echo "$p"; date; ls -lt "$p"|head -4
+if test -e "$p/frontier_explorer.log";then
+ grep -E 'goal accepted|terminal_status|Return-to-start|exploration started|decision requested|cancelled:|termination' "$p"/frontier_explorer.log|tail -3|cut -c1-190
+ tail -1 "$p"/nav_diagnostic/odom_pose.jsonl|python3 -c 'import json,sys;v=json.load(sys.stdin);print(v["latest_clock_ns"]/1e9,v["payload"]["position"])'
+else tail -1 "$p/benchmark.log"|cut -c1-120;fi

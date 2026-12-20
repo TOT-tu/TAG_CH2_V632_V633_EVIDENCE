@@ -1,0 +1,24 @@
+set -eo pipefail
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/source"
+name=$1
+p=$2
+test -s "$name.closed"
+test -z "$(docker ps -q)"
+test ! -e "$p.blocked"
+grep -q 'None rmw_fastrtps_cpp' "$p.rmw"
+grep -q 'run_exit=0 remove_exit=0 absent_exit=1' "$p.cleanup.txt"
+grep -q 'oracle_cleanup=' "$p/episode/process_cleanup_summary.txt"
+python3 audit.py "$p" "$PWD" |tee "$name.checked"
+python3 project.py "$p" |tee "$name.roi"
+python3 motion.py "$p" |tee "$name.motion"
+log="$p/episode/frontier_explorer.log"
+if [[ $name == B2O ]];then
+ grep -q "MRTSP config: solver='dp', dp_candidate_limit=12, dp_planning_horizon=8" "$log"
+ grep -q 'MRTSP_ENDPOINTS .*clusters=[1-9]' "$log"
+ grep -q 'oracle_cleanup=NOT_APPLICABLE' "$p/episode/process_cleanup_summary.txt"
+else
+ grep -q 'FULL_ENDPOINTS .*clusters=[1-9]' "$log"
+fi
+! grep -q 'ENDPOINT_WAIT_EXHAUSTED' "$log" || exit 2
+python3 endpoints.py "$p" | tee "$name.endpoints"
+cp "$name.checked" "$name.review"

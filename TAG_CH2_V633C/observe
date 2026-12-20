@@ -1,0 +1,5 @@
+set -eo pipefail
+p=$1
+cid=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))[0]["Id"])' "$p.container_prestart_state.json")
+timeout 15 docker exec "$cid" bash -ec 'set +u;source /opt/ros/jazzy/setup.bash;source /opt/benchmark_ws/install/setup.bash;source /validation/install/setup.bash; id; python3 -c "import os,rclpy.utilities as u;print(os.getenv(\"RMW_IMPLEMENTATION\"),u.get_rmw_implementation_identifier())"' >"$p.rmw"
+cat "$p.rmw"
