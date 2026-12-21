@@ -1,0 +1,29 @@
+["bash", "/home/robot/TAG_CH2_V647/runner/scripts/e2/v635/one.sh", "647005", "647005", "--real-execution-authorized", "--v641-pilot", "--engineering-pilot", "--seed", "20263405", "--deployment", "/home/robot/TAG_CH2_V647/deploy", "--run-id", "647005", "--repetition", "1", "--scene", "bookstore", "--start", "B2", "--evidence", "/home/robot/TAG_CH2_V647/runs/647005", "--algorithm", "full_plancost_da_direction"]
+{"parameters": 91, "run_id": "CH2_V647_PILOT_FULL_PLANCOST_DA_DIRECTION_V1_S2_647005", "status": "PASS", "warning": null}
+decision cleanup confirmed 18
+oracle IDLE OK CONFIRMED
+collector samples 116 map bytes 96822
+RViz disabled; Gazebo and Nav2 observed
+rviz_imu_plugin/Imu' failed 0
+active samplers with a different type 0
+Failed to meet update rate 0
+failed to send response 0
+no active groups, container absent a0baf53ec5c7042b3a0f06693c024e63d3ec5f4a16056de208daa0ec32044186
+647005 benchmark_process_identity.json [('BEFORE', 'SIGINT', None), ('PINNED', None, None), ('BRIDGE_SIGINT', None, None), ('BRIDGE_EXITED', None, None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+647005 control_session_identity.json [('BEFORE', 'QUIT', None), ('AFTER', 'QUIT', 'ACK'), ('EMPTY', 'QUIT', None)]
+647005 explorer_launch_identity.json [('EMPTY', None, None)]
+647005 explorer_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+647005 metrics_collector_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+647005 nav_stall_observer_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+647005 tag_ch2_launch_identity.json [('EMPTY', None, None)]
+647005 tag_ch2_process_identity.json [('BEFORE', 'SIGINT', None), ('AFTER', 'SIGINT', 'SENT'), ('EMPTY', 'SIGINT', None)]
+647005 PERSISTENT_GET_STATE PASS
+NO_FRONTIERS
+active 17 stall 0 bytes 811112 last 6ee9e7f108bf0e274a7652d3640d3f71
+647005 PASS controller_no_progress 0 pid 264 signal/end lines 592 593 wait_ms 126.0 files 18 min_margin_ms 367.55
+Traceback (most recent call last):
+  File "/home/robot/TAG_CH2_V647/runner/docs/chapter2/v641/pilot.py", line 89, in <module>
+    audit(int(arg))
+  File "/home/robot/TAG_CH2_V647/runner/docs/chapter2/v641/pilot.py", line 71, in audit
+    assert log.count('Return-to-start goal accepted')==1 and all(x['episode_id']==q['episode_id'] for x in events)
+AssertionError
