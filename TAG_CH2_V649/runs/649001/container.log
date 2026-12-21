@@ -1,0 +1,20 @@
+[WARN] [1797859541.736071012] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797859541.736088915] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+PERSISTENT_GATE_RESULT_VALID
+[WARN] [1797859556.194875337] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797859556.194890645] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+E1_RUNTIME_READINESS_PASS
+E1_RUNTIME_READINESS_PASS
+[WARN] [1797859561.053189470] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797859561.053212142] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+{"algorithm_runtime_sha": "3ddaef61fe51986ed3ae5f58af3bc4f7102c25a1", "document_count": 1, "entity_name": "mogi_bot", "episode_id": "CH2_V649_PILOT_O12_S0_649001", "expected_world_pose": [1.23, 6.35, 0.11, -3.1], "first_document_count": 1, "first_stamp_ns": 11160000000, "frame": "world", "gazebo_stamp": {"nsec": 340000000, "sec": "11"}, "orientation_xyzw": [-0.0003308141512240617, -6.880944771039598e-06, 0.9997837098736831, -0.020794806704197207], "position_error_m": 0.003380836494045948, "position_xyz": [1.229933917781212, 6.3499972494210555, 0.11338018948790574], "raw_first_sha256": "40a73edb6c51d4143cc5d5439bc4b3bb2b0fe4b5133f7b34240f74a4993beeeb", "raw_second_sha256": "ec50ab987391d7b8280205d0a8805b2346251cb44ff78890201f7dd0020443b9", "read_monotonic_ns": 27504968250278, "scene_id": "bookstore", "scene_sha256": "ff40af6491f64be438fbf6d40298d981ef7a5f5ffb7f4489aeee00d885121498", "schema": "tag_ch2_gazebo_entity_pose_readback_v1", "selected_stamp_ns": 11340000000, "source_topic": "/world/default/pose/info", "source_type": "gz.msgs.Pose_V", "start_alias": "B0", "start_config_sha256": "4f6e2b6afcfc5a15bac4cb894af86d65c1e21f5b637311f8c30f5189701eac69", "start_name": "S0", "start_pose_sha256": "f645b07631a3e15e975b33bf779c8427ba05e82aeebc241653711c19fe18937f", "status": "PASS", "world_sha256": "ff40af6491f64be438fbf6d40298d981ef7a5f5ffb7f4489aeee00d885121498", "yaw_error_rad": 3.992985675438376e-08, "yaw_rad": -3.100000039929857}
+Traceback (most recent call last):
+  File "/src/scripts/eval49/episode.py", line 49, in <module>
+    main()
+  File "/src/scripts/eval49/episode.py", line 44, in main
+    stack.close()
+  File "/src/scripts/eval49/runtime.py", line 53, in close
+    require(not failed,'CLEANUP_FAILED:'+str(failed))
+  File "/src/scripts/eval49/contracts.py", line 16, in require
+    raise ValueError(reason)
+ValueError: CLEANUP_FAILED:['benchmark']
