@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/robot/TAG_CH2_V644W/runner/scripts/e1/readiness_responses.py", line 84, in <module>
+    print(json.dumps(assess(args.episode, args.before_start), sort_keys=True))
+  File "/home/robot/TAG_CH2_V644W/runner/scripts/e1/readiness_responses.py", line 74, in assess
+    check(exit_status["runner_exit_code"] == 0 and not exit_status["timeout_triggered"], "RUNNER_FAILURE")
+  File "/home/robot/TAG_CH2_V644W/runner/scripts/e1/readiness_responses.py", line 20, in check
+    raise ValueError(reason)
+ValueError: RUNNER_FAILURE
+Traceback (most recent call last):
+  File "/home/robot/TAG_CH2_V644W/audit.py", line 73, in <module>
+    audit(int(sys.argv[1]))
+  File "/home/robot/TAG_CH2_V644W/audit.py", line 31, in audit
+    sp.run([sys.executable,'-B',W/'runner/scripts/e1/readiness_responses.py',e],check=True)
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-B', PosixPath('/home/robot/TAG_CH2_V644W/runner/scripts/e1/readiness_responses.py'), PosixPath('runs/644002/episode')]' returned non-zero exit status 1.

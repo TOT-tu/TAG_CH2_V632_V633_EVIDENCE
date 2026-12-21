@@ -1,0 +1,1552 @@
+spawn_robot.launch.py started (pid=246, world=warehouse, x=-12.97, y=8.23, z=0.10, yaw=1.58). Waiting 5 seconds...
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-21-09-33-36-036823-4897237f801e-246
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [259]
+[INFO] [create-2]: process started with pid [260]
+[INFO] [parameter_bridge-3]: process started with pid [261]
+[INFO] [image_bridge-4]: process started with pid [262]
+[INFO] [relay-5]: process started with pid [263]
+[INFO] [robot_state_publisher-6]: process started with pid [264]
+[INFO] [ekf_node-7]: process started with pid [265]
+[robot_state_publisher-6] [WARN] [1797845616.570831877] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot_state_publisher-6] [WARN] [1797845616.570850222] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[relay-5] [WARN] [1797845616.575441660] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[relay-5] [WARN] [1797845616.575460566] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[ekf_node-7] [WARN] [1797845616.591084837] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[ekf_node-7] [WARN] [1797845616.591111608] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[create-2] [WARN] [1797845616.595358939] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[create-2] [WARN] [1797845616.595387553] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot_state_publisher-6] [INFO] [1797845616.604539400] [robot_state_publisher]: Robot initialized
+[image_bridge-4] [WARN] [1797845616.616587404] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[image_bridge-4] [WARN] [1797845616.616605308] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[create-2] [INFO] [1797845616.621432096] [ros_gz_sim]: Requesting list of world names.
+[parameter_bridge-3] [WARN] [1797845616.622263946] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[parameter_bridge-3] [WARN] [1797845616.622288914] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[ekf_node-7] [INFO] [1797845616.625602288] [ekf_filter_node]: Waiting for clock to start...
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/world[@name="warehouse"]/physics/gravity:/opt/benchmark_ws/simulation/worlds/warehouse/warehouse.sdf:L8]: XML Element[gravity], child of element[physics], not defined in SDF. Copying[gravity] as children of [physics].
+[parameter_bridge-3] [INFO] [1797845617.641950203] [ros_gz_bridge]: Creating GZ->ROS Bridge: [clock (gz.msgs.Clock) -> clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797845617.663590504] [ros_gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797845617.668135994] [ros_gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797845617.670571871] [ros_gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797845617.671727570] [ros_gz_bridge]: Creating GZ->ROS Bridge: [camera/camera_info (gz.msgs.CameraInfo) -> camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797845617.672866879] [ros_gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797845617.674023029] [ros_gz_bridge]: Creating GZ->ROS Bridge: [scan/points (gz.msgs.PointCloudPacked) -> scan/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797845617.675134785] [ros_gz_bridge]: Creating GZ->ROS Bridge: [imu (gz.msgs.IMU) -> imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[create-2] [INFO] [1797845617.767264738] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-2] [INFO] [1797845617.780564243] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-2]: process has finished cleanly [pid 260]
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="navsat"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="gpu_lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mogi_bot"]/link[@name="base_footprint"]/sensor[@name="gpu_lidar"]/lidar/frame_id:<urdf-string>:L0]: XML Element[frame_id], child of element[lidar], not defined in SDF. Copying[frame_id] as children of [lidar].
+[ekf_node-7] [INFO] [1797845618.897371119] [ekf_filter_node]: Detected a initial_estimate_covariance parameter with length 15. Assuming diagonal values specified.
+[gazebo-1] pci id for fd 34: 10de:1f95, driver (null)
+[gazebo-1] pci id for fd 35: 10de:1f95, driver (null)
+[gazebo-1] pci id for fd 36: 10de:1f95, driver (null)
+[gazebo-1] glx: failed to create dri3 screen
+[gazebo-1] failed to load driver: nvidia-drm
+navigation_with_slam.launch.py started (pid=439).
+frontier_path_tracker.py started (pid=440).
+All processes are running. Press Ctrl+C to stop all.
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-21-09-33-41-063307-4897237f801e-439
+[INFO] [launch]: Default logging verbosity is set to INFO
+[WARN] [1797845621.126735230] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797845621.126762281] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[INFO] [async_slam_toolbox_node-1]: process started with pid [458]
+[INFO] [controller_server-2]: process started with pid [459]
+[INFO] [smoother_server-3]: process started with pid [460]
+[INFO] [planner_server-4]: process started with pid [461]
+[INFO] [route_server-5]: process started with pid [462]
+[INFO] [behavior_server-6]: process started with pid [463]
+[INFO] [bt_navigator-7]: process started with pid [464]
+[INFO] [waypoint_follower-8]: process started with pid [465]
+[INFO] [velocity_smoother-9]: process started with pid [466]
+[INFO] [collision_monitor-10]: process started with pid [467]
+[INFO] [opennav_docking-11]: process started with pid [468]
+[INFO] [lifecycle_manager-12]: process started with pid [469]
+[collision_monitor-10] [WARN] [1797845621.454846613] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[collision_monitor-10] [WARN] [1797845621.454874166] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[behavior_server-6] [WARN] [1797845621.456960525] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[behavior_server-6] [WARN] [1797845621.456986634] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[planner_server-4] [WARN] [1797845621.458484117] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[planner_server-4] [WARN] [1797845621.458504667] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[controller_server-2] [WARN] [1797845621.458607553] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[controller_server-2] [WARN] [1797845621.458620468] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[lifecycle_manager-12] [WARN] [1797845621.460350445] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[lifecycle_manager-12] [WARN] [1797845621.461226440] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[velocity_smoother-9] [WARN] [1797845621.465044619] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[velocity_smoother-9] [WARN] [1797845621.465076690] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[smoother_server-3] [WARN] [1797845621.466965060] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[smoother_server-3] [WARN] [1797845621.466992212] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[route_server-5] [WARN] [1797845621.474959342] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[route_server-5] [WARN] [1797845621.474998157] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[waypoint_follower-8] [WARN] [1797845621.477286511] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[waypoint_follower-8] [WARN] [1797845621.477311710] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[opennav_docking-11] [WARN] [1797845621.488090395] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[opennav_docking-11] [WARN] [1797845621.488129650] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[async_slam_toolbox_node-1] [WARN] [1797845621.495798079] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[async_slam_toolbox_node-1] [WARN] [1797845621.496841364] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[WARN] [1797845621.511752920] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797845621.511823565] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[velocity_smoother-9] [INFO] [1797845621.522901152] [velocity_smoother]: 
+[velocity_smoother-9] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-9] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-7] [WARN] [1797845621.523571614] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[bt_navigator-7] [WARN] [1797845621.523592944] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[route_server-5] [INFO] [1797845621.538016828] [route_server]: 
+[route_server-5] 	route_server lifecycle node launched. 
+[route_server-5] 	Waiting on external lifecycle transitions to activate
+[route_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-6] [INFO] [1797845621.548938216] [behavior_server]: 
+[behavior_server-6] 	behavior_server lifecycle node launched. 
+[behavior_server-6] 	Waiting on external lifecycle transitions to activate
+[behavior_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-12] [INFO] [1797845621.549877903] [lifecycle_manager_navigation]: Creating
+[smoother_server-3] [INFO] [1797845621.553525806] [smoother_server]: 
+[smoother_server-3] 	smoother_server lifecycle node launched. 
+[smoother_server-3] 	Waiting on external lifecycle transitions to activate
+[smoother_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-2] [INFO] [1797845621.556919244] [controller_server]: 
+[controller_server-2] 	controller_server lifecycle node launched. 
+[controller_server-2] 	Waiting on external lifecycle transitions to activate
+[controller_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-3] [INFO] [1797845621.560599910] [smoother_server]: Creating smoother server
+[collision_monitor-10] [INFO] [1797845621.561668593] [collision_monitor]: 
+[collision_monitor-10] 	collision_monitor lifecycle node launched. 
+[collision_monitor-10] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-12] [INFO] [1797845621.569326262] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-2] [INFO] [1797845621.579783022] [controller_server]: Creating controller server
+[async_slam_toolbox_node-1] [INFO] [1797845621.593243674] [slam_toolbox]: Node using stack size 40000000
+[waypoint_follower-8] [INFO] [1797845621.597808721] [waypoint_follower]: 
+[waypoint_follower-8] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-8] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-11] [INFO] [1797845621.599713162] [docking_server]: 
+[opennav_docking-11] 	docking_server lifecycle node launched. 
+[opennav_docking-11] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-11] [INFO] [1797845621.599921089] [docking_server]: Creating docking_server
+[waypoint_follower-8] [INFO] [1797845621.610478522] [waypoint_follower]: Creating
+[planner_server-4] [INFO] [1797845621.610856114] [planner_server]: 
+[planner_server-4] 	planner_server lifecycle node launched. 
+[planner_server-4] 	Waiting on external lifecycle transitions to activate
+[planner_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-4] [INFO] [1797845621.617038432] [planner_server]: Creating
+[bt_navigator-7] [INFO] [1797845621.630708726] [bt_navigator]: 
+[bt_navigator-7] 	bt_navigator lifecycle node launched. 
+[bt_navigator-7] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-7] [INFO] [1797845621.637520287] [bt_navigator]: Creating
+[async_slam_toolbox_node-1] [INFO] [1797845621.652105008] [slam_toolbox]: Configuring
+[planner_server-4] [INFO] [1797845621.666717302] [global_costmap.global_costmap]: 
+[planner_server-4] 	global_costmap lifecycle node launched. 
+[planner_server-4] 	Waiting on external lifecycle transitions to activate
+[planner_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-2] [INFO] [1797845621.670921790] [local_costmap.local_costmap]: 
+[controller_server-2] 	local_costmap lifecycle node launched. 
+[controller_server-2] 	Waiting on external lifecycle transitions to activate
+[controller_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-4] [INFO] [1797845621.673601212] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-2] [INFO] [1797845621.674106177] [local_costmap.local_costmap]: Creating Costmap
+[async_slam_toolbox_node-1] [INFO] [1797845621.703138789] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1797845621.704468350] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1797845621.743101334] [slam_toolbox]: Activating
+[lifecycle_manager-12] [INFO] [1797845621.778083489] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-12] [INFO] [1797845621.778126862] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-2] [INFO] [1797845621.778419571] [controller_server]: Configuring controller interface
+[controller_server-2] [INFO] [1797845621.778443307] [controller_server]: getting progress checker plugins..
+[controller_server-2] [INFO] [1797845621.778711469] [controller_server]: getting goal checker plugins..
+[controller_server-2] [INFO] [1797845621.778968070] [controller_server]: Controller frequency set to 12.5000Hz
+[controller_server-2] [INFO] [1797845621.779036651] [local_costmap.local_costmap]: Configuring
+[controller_server-2] [INFO] [1797845621.792938156] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-2] [INFO] [1797845621.804616892] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1797845621.814299683] [frontier_path_tracker]: Frontier path tracker enabled: frame='map', base='base_footprint', default_package='frontier_exploration_ros2_mrtsp', active_package_topic='/explore/path_tracker/active_package', initial_pose_topic='/explore/path_tracker/initial_pose', reset_topic='/explore/reset_traveled_path', rate=5.00 Hz
+[controller_server-2] [INFO] [1797845621.820782606] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-2] [INFO] [1797845621.820828143] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-2] [INFO] [1797845621.822045079] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-2] [INFO] [1797845621.855747167] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-2] [INFO] [1797845621.856329941] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-2] [INFO] [1797845621.859878024] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-2] [INFO] [1797845621.860885009] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-2] [INFO] [1797845621.865334755] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-2] [INFO] [1797845621.872466719] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-2] [INFO] [1797845621.884988397] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-2] [INFO] [1797845621.885039114] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-2] [INFO] [1797845621.887278304] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.011811 weights. Critic will collision check based on footprint cost.
+[controller_server-2] [INFO] [1797845621.887324763] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-2] [INFO] [1797845621.888166643] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-2] [INFO] [1797845621.888218381] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-2] [INFO] [1797845621.889387116] [controller_server]: GoalAngleCritic instantiated with 1 power, 2.800000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-2] [INFO] [1797845621.889433524] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-2] [INFO] [1797845621.891137662] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 8.000000 weight
+[controller_server-2] [INFO] [1797845621.891186235] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-2] [INFO] [1797845621.892289063] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-2] [INFO] [1797845621.893893310] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-2] [INFO] [1797845621.893936843] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-2] [INFO] [1797845621.894832215] [controller_server]: PreferForwardCritic instantiated with 1 power and 8.000000 weight.
+[controller_server-2] [INFO] [1797845621.894886809] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-2] [INFO] [1797845621.895748036] [controller_server]: Optimizer reset
+[controller_server-2] [INFO] [1797845621.902527636] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-2] [INFO] [1797845621.902627066] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-12] [INFO] [1797845621.915542626] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-3] [INFO] [1797845621.915869291] [smoother_server]: Configuring smoother server
+[smoother_server-3] [INFO] [1797845621.939544230] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-3] [INFO] [1797845621.940693467] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-12] [INFO] [1797845621.952527580] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-4] [INFO] [1797845621.952788088] [planner_server]: Configuring
+[planner_server-4] [INFO] [1797845621.952822794] [global_costmap.global_costmap]: Configuring
+[planner_server-4] [INFO] [1797845621.964961209] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-4] [INFO] [1797845621.969672566] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-4] [INFO] [1797845621.971841101] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-4] [INFO] [1797845621.971885797] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-4] [INFO] [1797845621.973212102] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-4] [INFO] [1797845621.979306162] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-4] [INFO] [1797845621.979345307] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-4] [INFO] [1797845621.980687292] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-4] [INFO] [1797845622.013858855] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-4] [INFO] [1797845622.013914151] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-4] [INFO] [1797845622.014877322] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-12] [INFO] [1797845622.029905782] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-5] [INFO] [1797845622.030159517] [route_server]: Configuring
+[route_server-5] [INFO] [1797845622.074747243] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-5] [INFO] [1797845622.074805043] [route_server]: Configuring geojson graph file loader
+[route_server-5] [INFO] [1797845622.074812467] [route_server]: No graph file provided to load yet.
+[route_server-5] [INFO] [1797845622.082721787] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-5] [INFO] [1797845622.082793975] [route_server]: Configuring distance scorer.
+[route_server-5] [INFO] [1797845622.083278321] [route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-5] [INFO] [1797845622.083325461] [route_server]: Configuring adjust edges scorer.
+[route_server-5] [INFO] [1797845622.090896725] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-5] [INFO] [1797845622.090940990] [route_server]: Configuring Adjust speed limit operation.
+[route_server-5] [INFO] [1797845622.092569362] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-5] [INFO] [1797845622.092602476] [route_server]: Configuring Rerouting service operation.
+[lifecycle_manager-12] [INFO] [1797845622.096873380] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-6] [INFO] [1797845622.097238598] [behavior_server]: Configuring
+[behavior_server-6] [INFO] [1797845622.104624888] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-6] [INFO] [1797845622.109572697] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-6] [INFO] [1797845622.115340072] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-6] [INFO] [1797845622.121572526] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-6] [INFO] [1797845622.126409423] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-6] [INFO] [1797845622.141189988] [behavior_server]: Configuring spin
+[behavior_server-6] [INFO] [1797845622.152729097] [behavior_server]: Configuring backup
+[behavior_server-6] [INFO] [1797845622.159910766] [behavior_server]: Configuring drive_on_heading
+[behavior_server-6] [INFO] [1797845622.167787133] [behavior_server]: Configuring assisted_teleop
+[behavior_server-6] [INFO] [1797845622.177682058] [behavior_server]: Configuring wait
+[lifecycle_manager-12] [INFO] [1797845622.185978308] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-9] [INFO] [1797845622.186184161] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-12] [INFO] [1797845622.192140578] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-10] [INFO] [1797845622.192344898] [collision_monitor]: Configuring
+[collision_monitor-10] [INFO] [1797845622.200631560] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-10] [INFO] [1797845622.203888797] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-10] [INFO] [1797845622.204138905] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-10] [INFO] [1797845622.205546075] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[lifecycle_manager-12] [INFO] [1797845622.220286964] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-7] [INFO] [1797845622.220468621] [bt_navigator]: Configuring
+[bt_navigator-7] [INFO] [1797845622.228647767] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-7] [INFO] [1797845622.498541790] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-12] [INFO] [1797845622.533861830] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-8] [INFO] [1797845622.534119994] [waypoint_follower]: Configuring
+[waypoint_follower-8] [INFO] [1797845622.570291130] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-12] [INFO] [1797845622.571972595] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[opennav_docking-11] [INFO] [1797845622.572320971] [docking_server]: Configuring docking_server
+[opennav_docking-11] [INFO] [1797845622.572353873] [docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-11] [INFO] [1797845622.626097903] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-11] [WARN] [1797845622.635483345] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-11] [INFO] [1797845622.635535775] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-12] [INFO] [1797845622.637975619] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-2] [INFO] [1797845622.638250515] [controller_server]: Activating
+[controller_server-2] [INFO] [1797845622.638291083] [local_costmap.local_costmap]: Activating
+[controller_server-2] [INFO] [1797845622.638300310] [local_costmap.local_costmap]: Checking transform
+[controller_server-2] [INFO] [1797845622.638436751] [local_costmap.local_costmap]: start
+[controller_server-2] [WARN] [1797845622.739756439] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-2] [INFO] [1797845622.740723969] [controller_server]: Optimizer reset
+[controller_server-2] [INFO] [1797845622.741365245] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-2] [INFO] [1797845622.741427924] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-12] [INFO] [1797845622.863412576] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-12] [INFO] [1797845622.863475056] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-3] [INFO] [1797845622.863932270] [smoother_server]: Activating
+[smoother_server-3] [INFO] [1797845622.863975032] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-12] [INFO] [1797845622.972272308] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-12] [INFO] [1797845622.972329718] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-4] [INFO] [1797845622.972792132] [planner_server]: Activating
+[planner_server-4] [INFO] [1797845622.972860613] [global_costmap.global_costmap]: Activating
+[planner_server-4] [INFO] [1797845622.972878678] [global_costmap.global_costmap]: Checking transform
+[planner_server-4] [INFO] [1797845622.972940806] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[async_slam_toolbox_node-1] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-1] [WARN] [1797845623.351199886] [slam_toolbox]: maximum laser range setting (15.0 m) exceeds the capabilities of the used Lidar (10.0 m)
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar]
+[planner_server-4] [INFO] [1797845623.473482064] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.320000 but the earliest data is at time 0.500000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-4] [INFO] [1797845623.559241704] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 254 X 88 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845623.973125785] [global_costmap.global_costmap]: start
+[planner_server-4] [INFO] [1797845624.324729190] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-4] [INFO] [1797845624.326575359] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-12] [INFO] [1797845624.436750851] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-12] [INFO] [1797845624.436853887] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-5] [INFO] [1797845624.437231199] [route_server]: Activating
+[route_server-5] [INFO] [1797845624.437377849] [route_server]: Creating bond (route_server) to lifecycle manager.
+[lifecycle_manager-12] [INFO] [1797845624.544858058] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-12] [INFO] [1797845624.544899227] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-6] [INFO] [1797845624.545248695] [behavior_server]: Activating
+[behavior_server-6] [INFO] [1797845624.545275145] [behavior_server]: Activating spin
+[behavior_server-6] [INFO] [1797845624.545284443] [behavior_server]: Activating backup
+[behavior_server-6] [INFO] [1797845624.545290975] [behavior_server]: Activating drive_on_heading
+[behavior_server-6] [INFO] [1797845624.545297678] [behavior_server]: Activating assisted_teleop
+[behavior_server-6] [INFO] [1797845624.545304191] [behavior_server]: Activating wait
+[behavior_server-6] [INFO] [1797845624.545314110] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-12] [INFO] [1797845624.651485276] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-12] [INFO] [1797845624.651543718] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-9] [INFO] [1797845624.651981074] [velocity_smoother]: Activating
+[velocity_smoother-9] [INFO] [1797845624.652057771] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-12] [INFO] [1797845624.761388136] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-12] [INFO] [1797845624.761422241] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-10] [INFO] [1797845624.761739157] [collision_monitor]: Activating
+[collision_monitor-10] [INFO] [1797845624.761799703] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-12] [INFO] [1797845624.873388456] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-12] [INFO] [1797845624.873447999] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-7] [INFO] [1797845624.874443863] [bt_navigator]: Activating
+[bt_navigator-7] [INFO] [1797845625.006321229] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-12] [INFO] [1797845625.114035974] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-12] [INFO] [1797845625.114102982] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-8] [INFO] [1797845625.114785416] [waypoint_follower]: Activating
+[waypoint_follower-8] [INFO] [1797845625.114860279] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-12] [INFO] [1797845625.225984882] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-12] [INFO] [1797845625.226039677] [lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[opennav_docking-11] [INFO] [1797845625.226544872] [docking_server]: Activating docking_server
+[opennav_docking-11] [INFO] [1797845625.243539008] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[lifecycle_manager-12] [INFO] [1797845625.352529551] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[lifecycle_manager-12] [INFO] [1797845625.352572733] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-12] [INFO] [1797845625.352580779] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-7] [INFO] [1797845648.311326389] [bt_navigator]: Begin navigating from current location (-0.00, -0.00) to (2.07, -0.57)
+[controller_server-2] [INFO] [1797845648.332620031] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [WARN] [1797845648.332659055] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-2] [WARN] [1797845648.332668834] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[parameter_bridge-3] [INFO] [1797845648.373243580] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[planner_server-4] [INFO] [1797845649.306636986] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 258 X 89 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845649.372809217] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845649.640719094] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 263 X 90 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845649.973296997] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 268 X 90 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845650.306614405] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 272 X 97 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845650.412785768] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845650.640155250] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 275 X 97 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845650.974833087] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 279 X 97 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845651.306623348] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 286 X 97 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845651.452826986] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845651.640351061] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 289 X 97 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845651.973300397] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 294 X 97 at 0.050000 m/pix
+[bt_navigator-7] [ERROR] [1797845652.282222903] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845652.282415360] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845652.282877523] [bt_navigator]: Goal canceled
+[planner_server-4] [INFO] [1797845652.306613990] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 297 X 97 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845652.332782515] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845652.332826408] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845652.333390957] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845652.347360541] [bt_navigator]: Begin navigating from current location (1.91, -0.57) to (6.18, -0.78)
+[controller_server-2] [INFO] [1797845652.368724965] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845652.640713515] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 298 X 97 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845652.973313715] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 304 X 97 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845653.306616820] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 306 X 97 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845653.408921126] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845653.639949120] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 308 X 97 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845653.978329266] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 308 X 97 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845654.306615706] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 315 X 97 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845654.448917797] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845654.640293327] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 318 X 97 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845654.973285439] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 327 X 97 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845655.491817718] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845655.639946408] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 332 X 97 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845655.648926477] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845655.648976022] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845655.649211472] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845655.649216151] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845655.650024044] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845655.717055527] [bt_navigator]: Begin navigating from current location (3.83, -0.66) to (7.64, 0.54)
+[controller_server-2] [INFO] [1797845655.737907620] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845655.973306795] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 345 X 97 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845656.306610656] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 345 X 98 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845656.641392229] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 347 X 98 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845656.778062301] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845656.973332684] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 348 X 98 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845657.306656925] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 353 X 98 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845657.818062490] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845657.973318982] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 356 X 98 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845658.306642242] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 363 X 98 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845658.639946045] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 370 X 98 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845658.858076677] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845658.973278633] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 377 X 98 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845659.306626562] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 381 X 98 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845659.639951978] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 383 X 98 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845659.898070548] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845659.978092333] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 393 X 98 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845660.639997601] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 399 X 98 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845660.858078566] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845660.973295124] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 98 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845661.639969978] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 98 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845661.898064799] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845661.973294244] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 106 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845662.139832152] [controller_server]: Reached the goal!
+[controller_server-2] [INFO] [1797845662.140133117] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845662.167418408] [bt_navigator]: Goal succeeded
+[bt_navigator-7] [INFO] [1797845662.260614528] [bt_navigator]: Begin navigating from current location (7.56, 0.49) to (12.87, -2.07)
+[controller_server-2] [INFO] [1797845662.281878936] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845662.306637559] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 109 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845662.640747378] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 112 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845663.306854432] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 114 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845663.322015077] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845663.640188610] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 116 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845663.973455470] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 118 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845664.362024169] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845665.306629672] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 185 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845665.402042009] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845666.442018313] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845667.482018255] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845668.306617349] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 217 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845668.442027462] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845668.640077105] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 219 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845669.402023541] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845669.402073116] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845669.402437833] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845669.402601415] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845669.402741713] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845669.404824833] [bt_navigator]: Begin navigating from current location (11.42, -1.46) to (15.57, -3.31)
+[controller_server-2] [INFO] [1797845669.425547462] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845670.465696170] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845671.505693132] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845672.545808973] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845673.585695640] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845674.625690347] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845675.585695745] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845675.973630455] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 219 at 0.050000 m/pix
+[bt_navigator-7] [ERROR] [1797845676.285391816] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845676.285577150] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845676.285813943] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845676.305686945] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845676.305738243] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845676.306055289] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845676.406532575] [bt_navigator]: Begin navigating from current location (15.48, -3.02) to (13.37, -4.80)
+[controller_server-2] [INFO] [1797845676.427153857] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845677.467328794] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845678.507317008] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845679.547309775] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845680.587335397] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845681.287610187] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845681.287826230] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845681.288086217] [bt_navigator]: Goal canceled
+[planner_server-4] [INFO] [1797845681.306757371] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 219 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845681.307328051] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845681.307394488] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845681.307780896] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845681.397401532] [bt_navigator]: Begin navigating from current location (13.68, -4.62) to (12.12, -6.96)
+[controller_server-2] [INFO] [1797845681.418067337] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845681.639940431] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 221 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845682.458348890] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845682.973476564] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 221 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845683.307302597] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 222 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845683.499392543] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845683.639954597] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 228 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845684.538207102] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845684.639957570] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 280 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845684.973275143] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 281 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845685.578201739] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845686.289323191] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845686.289475262] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845686.289729066] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845686.298207530] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845686.298264960] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845686.298556607] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845686.438681305] [bt_navigator]: Begin navigating from current location (12.15, -6.76) to (15.52, -9.93)
+[controller_server-2] [INFO] [1797845686.459343159] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845687.499513162] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845688.539554353] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845689.579491639] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845690.622051579] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845690.640837648] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 288 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845690.973284339] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 308 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845691.306628898] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 349 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845691.639945793] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 385 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845691.659486885] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845691.973289029] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 394 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845692.306624172] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 395 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845692.639936801] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 404 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845692.699500579] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845693.306643197] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 406 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845693.640191678] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 418 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845693.659475828] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845694.289308285] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845694.289441459] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845694.289638826] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845694.299492996] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845694.299559162] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845694.300638183] [controller_server]: Optimizer reset
+[planner_server-4] [INFO] [1797845694.306623013] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 419 at 0.050000 m/pix
+[bt_navigator-7] [INFO] [1797845694.461632701] [bt_navigator]: Begin navigating from current location (15.43, -9.60) to (15.72, -13.53)
+[controller_server-2] [INFO] [1797845694.482700296] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845694.639946587] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 428 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845694.973278186] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 431 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845695.522927438] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845695.640305405] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 433 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845696.306628270] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 439 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845696.562936508] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845696.641412959] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 442 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845696.973310644] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 444 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845697.306617122] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 448 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845697.602932537] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845697.639949079] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 450 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845697.973462692] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 453 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845698.306627702] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 472 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845698.642927007] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845698.973282692] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 479 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845699.682928415] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845700.282170044] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845700.282342584] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845700.282721547] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845700.322930874] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845700.322980508] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845700.323276524] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845700.477347147] [bt_navigator]: Begin navigating from current location (15.70, -13.30) to (15.97, -16.76)
+[controller_server-2] [INFO] [1797845700.498135175] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845700.639939043] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 502 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845701.306845084] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 507 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845701.538285272] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845701.639947009] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 509 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845702.578288322] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845702.973281408] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 524 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845703.618287359] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845704.306618155] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 541 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845704.658740027] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845705.306620825] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 559 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845705.698297731] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845706.258398344] [controller_server]: Reached the goal!
+[controller_server-2] [INFO] [1797845706.258630407] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845706.267585457] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845706.267847818] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845706.383043978] [bt_navigator]: Begin navigating from current location (15.96, -16.66) to (13.67, -18.18)
+[controller_server-2] [INFO] [1797845706.403809320] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845707.443953842] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845708.306617773] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 562 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845708.483961828] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845708.639953801] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 564 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845708.973277977] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 566 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845709.306611152] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 569 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845709.523966222] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845709.640900723] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 570 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845709.973325915] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 574 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845710.306632742] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 578 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845710.564564826] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845710.640198413] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 587 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845711.603958133] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845711.640744072] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 588 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845711.973757071] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 591 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845712.083993986] [controller_server]: Reached the goal!
+[controller_server-2] [INFO] [1797845712.084268480] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845712.113450229] [bt_navigator]: Goal succeeded
+[planner_server-4] [INFO] [1797845712.306634262] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 593 at 0.050000 m/pix
+[bt_navigator-7] [INFO] [1797845712.320281380] [bt_navigator]: Begin navigating from current location (13.73, -18.12) to (14.82, -20.84)
+[controller_server-2] [INFO] [1797845712.341238846] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845712.640829280] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 602 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845712.973474027] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 602 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845713.381396540] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845713.641411984] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 602 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845713.973282756] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 602 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845714.421391859] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845714.639942507] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 602 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845715.461450384] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845716.501397812] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845717.541392847] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845718.102301502] [controller_server]: Reached the goal!
+[controller_server-2] [INFO] [1797845718.102638074] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845718.130649655] [bt_navigator]: Goal succeeded
+[bt_navigator-7] [INFO] [1797845718.346496901] [bt_navigator]: Begin navigating from current location (14.78, -20.78) to (11.27, -24.16)
+[controller_server-2] [INFO] [1797845718.367324727] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845718.973276860] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 603 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845719.407546249] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845719.973288439] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 603 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845720.447519583] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845721.487506860] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845722.527775268] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845722.639962592] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 409 X 603 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845723.567519231] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845724.527744810] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845725.567573368] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845726.287140110] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845726.287269827] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845726.287538440] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845726.287600689] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845726.287562626] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845726.287965445] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845726.516098246] [bt_navigator]: Begin navigating from current location (11.44, -24.02) to (8.72, -25.12)
+[controller_server-2] [INFO] [1797845726.536785339] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845727.576935644] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845728.616927663] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845729.656992146] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845730.696936195] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845731.496955584] [controller_server]: Reached the goal!
+[controller_server-2] [INFO] [1797845731.497243614] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845731.526549117] [bt_navigator]: Goal succeeded
+[bt_navigator-7] [INFO] [1797845731.712375882] [bt_navigator]: Begin navigating from current location (8.80, -25.12) to (6.32, -25.87)
+[controller_server-2] [INFO] [1797845731.733039258] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845732.773181928] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845733.813186340] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845734.853242177] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845735.893194492] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845736.283045891] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845736.283164487] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845736.283370521] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845736.293183582] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845736.293239168] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845736.293563367] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845736.483400076] [bt_navigator]: Begin navigating from current location (6.41, -25.87) to (4.47, -25.67)
+[controller_server-2] [INFO] [1797845736.505031397] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845737.545326839] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845737.973275458] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 411 X 603 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845738.307538982] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 411 X 603 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845738.585192568] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845738.639950941] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 413 X 603 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845738.973273608] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 417 X 603 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845739.306873197] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 423 X 603 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845739.625194693] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845740.265188695] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845740.265236066] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845740.265592075] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845740.265668331] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845740.265889012] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845740.564213672] [bt_navigator]: Begin navigating from current location (4.54, -25.73) to (3.59, -20.17)
+[controller_server-2] [INFO] [1797845740.585336400] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845741.625546817] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845742.665549054] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845743.706302821] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845744.745548096] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845745.785551885] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845746.745540762] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845747.785539987] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845748.825541324] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845749.014754273] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845749.014887377] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845749.015092138] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845749.065538989] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845749.065581500] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845749.065817500] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845750.817328885] [bt_navigator]: Begin navigating from current location (3.66, -20.58) to (5.89, -17.62)
+[controller_server-2] [INFO] [1797845750.838122160] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845751.878279907] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845752.918723406] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845753.958293586] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845754.998299634] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845756.038280511] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845756.998284678] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845757.288202135] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845757.288369284] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845757.288595766] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845757.318284333] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845757.318345620] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845757.319135518] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845757.535620717] [bt_navigator]: Begin navigating from current location (5.82, -17.72) to (6.94, -13.77)
+[controller_server-2] [INFO] [1797845757.557668002] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845758.597935891] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845759.637886261] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845760.678115019] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845761.717810888] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845762.757924252] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845763.717837549] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845764.117851320] [controller_server]: Reached the goal!
+[controller_server-2] [INFO] [1797845764.118093703] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845764.146003271] [bt_navigator]: Goal succeeded
+[bt_navigator-7] [INFO] [1797845764.399578596] [bt_navigator]: Begin navigating from current location (6.90, -13.83) to (6.44, -10.57)
+[controller_server-2] [INFO] [1797845764.420456045] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845765.460607963] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845766.500613089] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845767.540597873] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845768.580596211] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845769.290179306] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845769.290334833] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845769.290600059] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845769.300609849] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845769.300655045] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845769.301141103] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845769.556593503] [bt_navigator]: Begin navigating from current location (6.58, -10.88) to (3.19, -8.57)
+[controller_server-2] [INFO] [1797845769.577644992] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845770.617934181] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845771.657857240] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845772.698346837] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845773.737857003] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845774.698172410] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845775.737911070] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845776.287229065] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845776.287392116] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845776.287810795] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845776.297871881] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845776.297938829] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845776.298249241] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845776.540647006] [bt_navigator]: Begin navigating from current location (3.31, -8.66) to (0.49, -6.57)
+[controller_server-2] [INFO] [1797845776.562463783] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845777.603138228] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845778.642671535] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845779.682698051] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845780.722688025] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845781.639943913] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 498 X 603 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845781.762672577] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845782.291497616] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845782.291623346] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845782.291861250] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845782.322678766] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845782.322734783] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845782.323108105] [controller_server]: Optimizer reset
+[planner_server-4] [INFO] [1797845782.639951474] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 505 X 603 at 0.050000 m/pix
+[bt_navigator-7] [INFO] [1797845782.715238333] [bt_navigator]: Begin navigating from current location (0.73, -6.62) to (-1.25, -6.37)
+[controller_server-2] [INFO] [1797845782.735982811] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845783.639935721] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 506 X 603 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845783.776112538] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845784.816124639] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845785.856112933] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845786.285998621] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845786.286162183] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845786.286509095] [bt_navigator]: Goal canceled
+[planner_server-4] [INFO] [1797845786.307408527] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 507 X 603 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845786.336110224] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845786.336146854] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845786.336391691] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845786.691125162] [bt_navigator]: Begin navigating from current location (-1.13, -6.44) to (-3.39, -6.22)
+[controller_server-2] [INFO] [1797845786.711884727] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845787.752976106] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845787.973282151] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 538 X 603 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845788.306632023] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 541 X 603 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845788.639946067] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 546 X 603 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845788.792049073] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845788.973279958] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 547 X 603 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845789.306636075] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 549 X 603 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845789.639952817] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 549 X 603 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845789.832018528] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845789.973281451] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 583 X 603 at 0.050000 m/pix
+[bt_navigator-7] [ERROR] [1797845790.282020249] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845790.282205342] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845790.282657916] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845790.312021874] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845790.312074013] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845790.312394064] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845790.776105285] [bt_navigator]: Begin navigating from current location (-3.20, -6.21) to (-6.06, -5.97)
+[controller_server-2] [INFO] [1797845790.796812779] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845791.306784206] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 583 X 604 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845791.837203287] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845791.973276714] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 584 X 604 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845792.639949093] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 595 X 604 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845792.876952891] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845792.973279471] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 597 X 604 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845793.307035095] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 599 X 604 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845793.639955173] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 607 X 604 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845793.916956538] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845794.306581795] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 611 X 604 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845794.639937448] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 616 X 604 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845794.956949564] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845794.973286048] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 621 X 604 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845795.276957699] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845795.277012133] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845795.277403870] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845795.278593329] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845795.278918550] [bt_navigator]: Goal canceled
+[planner_server-4] [INFO] [1797845795.306627388] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 625 X 604 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845795.640000367] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 648 X 604 at 0.050000 m/pix
+[bt_navigator-7] [INFO] [1797845795.823934644] [bt_navigator]: Begin navigating from current location (-5.89, -6.00) to (-8.10, -1.47)
+[controller_server-2] [INFO] [1797845795.844739452] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845796.884894568] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845797.306612702] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 648 X 604 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845797.639944641] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 648 X 604 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845797.924876572] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845798.965033349] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845799.639959741] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 655 X 604 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845800.005692232] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845800.639939074] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 655 X 605 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845801.044890558] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845802.084886884] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845802.639948717] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 673 X 605 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845803.124863152] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845803.639943020] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 675 X 605 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845804.084884259] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845804.284677905] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845804.284825576] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845804.285045877] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845804.324884957] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845804.324944050] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845804.325232851] [controller_server]: Optimizer reset
+[planner_server-4] [INFO] [1797845804.639953815] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 677 X 605 at 0.050000 m/pix
+[bt_navigator-7] [INFO] [1797845804.794579756] [bt_navigator]: Begin navigating from current location (-8.03, -1.51) to (-12.26, 0.08)
+[controller_server-2] [INFO] [1797845804.815293346] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845804.973260650] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 686 X 605 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845805.855428202] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845806.306622076] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 696 X 605 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845806.639935932] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 698 X 605 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845806.895448629] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845806.973276068] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 699 X 605 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845807.306823042] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 703 X 605 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845807.639952230] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 706 X 605 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845807.935430452] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845807.973279415] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 718 X 605 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845808.639956876] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 721 X 605 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845808.973373636] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 723 X 605 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845808.975472188] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845809.306614734] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 728 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845809.639940474] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 734 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845809.973285690] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 736 X 606 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845810.015431266] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845810.306634037] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 740 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845810.639951955] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 752 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845810.973284040] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 755 X 606 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845811.055429378] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845811.306626490] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 762 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845811.642835977] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 762 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845811.973366302] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 766 X 606 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845812.095451735] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845812.095736929] [controller_server]: Reached the goal!
+[controller_server-2] [INFO] [1797845812.096132313] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845812.135020544] [bt_navigator]: Goal succeeded
+[planner_server-4] [INFO] [1797845812.306631226] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 770 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845812.639949994] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 773 X 606 at 0.050000 m/pix
+[bt_navigator-7] [INFO] [1797845812.695068481] [bt_navigator]: Begin navigating from current location (-12.20, 0.06) to (-14.68, 0.63)
+[controller_server-2] [INFO] [1797845812.716830267] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845813.639953473] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 775 X 606 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845813.756992889] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845814.306659960] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 780 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845814.639945421] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 785 X 606 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845814.796987180] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845815.306618402] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 787 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845815.639938563] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 794 X 606 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845815.836988083] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845815.973299983] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 802 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845816.278225182] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 192.550 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-4] [INFO] [1797845816.639962545] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 810 X 606 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845816.876986031] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845817.276989530] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845817.277039174] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845817.277319940] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845817.277358323] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845817.277736805] [bt_navigator]: Goal canceled
+[planner_server-4] [INFO] [1797845817.639945790] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 815 X 606 at 0.050000 m/pix
+[bt_navigator-7] [INFO] [1797845817.845969168] [bt_navigator]: Begin navigating from current location (-14.62, 0.62) to (-19.08, 1.43)
+[controller_server-2] [INFO] [1797845817.868400910] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845817.973452154] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 823 X 606 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845818.908567499] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845819.639943885] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 825 X 606 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845819.948562882] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845819.973274040] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 831 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845820.306681887] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 839 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845820.973510346] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 839 X 606 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845820.988552904] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845821.306635828] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 850 X 606 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845821.973497628] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 864 X 607 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845822.028590376] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845822.306621181] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 864 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845822.639936709] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 872 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845822.973284900] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 874 X 607 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845823.068555389] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845823.307760575] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 875 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845823.641335081] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 877 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845823.973277785] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 879 X 607 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845824.108565259] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845824.306662774] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 880 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845824.639937182] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 883 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845824.973283567] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 886 X 607 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845825.068565505] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845825.286918385] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845825.287159225] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845825.287679206] [bt_navigator]: Goal canceled
+[planner_server-4] [INFO] [1797845825.306625999] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 890 X 607 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845825.308900216] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845825.308951824] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845825.309285831] [controller_server]: Optimizer reset
+[planner_server-4] [INFO] [1797845825.639941769] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 911 X 607 at 0.050000 m/pix
+[bt_navigator-7] [INFO] [1797845825.918739421] [bt_navigator]: Begin navigating from current location (-18.98, 1.40) to (-21.40, 0.08)
+[controller_server-2] [INFO] [1797845825.939422244] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845826.979853282] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845827.639933705] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 912 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845827.973409719] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 916 X 607 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845828.019692500] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845828.306652302] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 917 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845828.639955370] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 921 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845828.973279097] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 929 X 607 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845829.059602224] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845829.639937901] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 935 X 607 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845830.099582652] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845830.306660972] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 943 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845830.973276350] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 948 X 607 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845830.978069240] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 207.250 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-2] [INFO] [1797845831.062176238] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845831.290216748] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845831.290319524] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845831.290511059] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845831.299553673] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845831.299604490] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845831.299914611] [controller_server]: Optimizer reset
+[planner_server-4] [INFO] [1797845831.306638273] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 949 X 607 at 0.050000 m/pix
+[bt_navigator-7] [INFO] [1797845831.906174102] [bt_navigator]: Begin navigating from current location (-21.34, 0.13) to (-25.07, -0.97)
+[controller_server-2] [INFO] [1797845831.926938910] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845831.973284478] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 956 X 607 at 0.050000 m/pix
+[bt_navigator-7] [ERROR] [1797845832.356745840] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845832.356858044] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845832.357066181] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845832.407074543] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845832.407117024] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845832.407355228] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845832.958910391] [bt_navigator]: Begin navigating from current location (-21.47, 0.07) to (-25.78, 1.18)
+[controller_server-2] [INFO] [1797845832.979911890] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-4] [INFO] [1797845833.306633136] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 956 X 608 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845834.020073700] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845834.973323359] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 960 X 608 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845835.060076186] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845835.306612779] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 967 X 608 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845835.639940070] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 970 X 608 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845835.973283082] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 972 X 608 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845836.100069846] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845836.306609666] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 978 X 608 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845836.639941931] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 985 X 608 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845836.973281760] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 993 X 608 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845837.140063696] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845837.306609611] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 993 X 608 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845837.973305860] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 993 X 608 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845838.180076844] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845838.639934678] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 993 X 608 at 0.050000 m/pix
+[planner_server-4] [INFO] [1797845838.973312848] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 993 X 608 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845839.220084512] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845839.306630838] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 993 X 608 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845840.260084797] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845840.291233120] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845840.291339182] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845840.291574591] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845840.340061224] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845840.340092393] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845840.340362889] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845840.953797613] [bt_navigator]: Begin navigating from current location (-25.70, 1.12) to (-6.63, -9.77)
+[planner_server-4] [INFO] [1797845840.973291314] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 994 X 608 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845840.985761712] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845842.026048610] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845842.979360851] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 219.250 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-2] [INFO] [1797845843.067390209] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845844.106054956] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845845.146045531] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845845.754592771] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845845.754743709] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845845.754964330] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845845.756143328] [bt_navigator]: Begin navigating from current location (-24.58, 0.81) to (-31.28, -3.72)
+[controller_server-2] [INFO] [1797845845.786054439] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845846.826054432] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845847.866592070] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845848.906054500] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845849.946040428] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845850.973274926] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 994 X 608 at 0.050000 m/pix
+[controller_server-2] [INFO] [1797845850.986059621] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845851.728338648] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 228.000 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-2] [INFO] [1797845851.946048170] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845852.986052497] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845854.026065122] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845854.228859225] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 230.500 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [ERROR] [1797845855.016666915] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845855.016807002] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845855.017011311] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845855.068524903] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845855.068589346] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845855.069005619] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845855.817797281] [bt_navigator]: Begin navigating from current location (-28.76, -1.41) to (-2.44, -25.32)
+[controller_server-2] [INFO] [1797845855.850511651] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845856.890867078] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845857.930875504] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845859.050873197] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845860.010968175] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845861.050868167] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845862.090880696] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845863.214863385] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845864.170873436] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845865.211113122] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845866.250876722] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845867.290885431] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845868.330868603] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845869.371101092] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845870.411036937] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845871.450871981] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845872.490875840] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845873.530873858] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845874.570874905] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845875.610917793] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845876.650880220] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845877.690869139] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845878.730882136] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845879.770878764] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845880.810888138] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845881.850875282] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845882.890878929] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845883.930870516] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845884.970876142] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845886.010888332] [controller_server]: Passing new path to controller.
+[async_slam_toolbox_node-1] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-1] W20261221 09:38:06.962201   458 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[controller_server-2] [INFO] [1797845887.050874495] [controller_server]: Passing new path to controller.
+[async_slam_toolbox_node-1] W20261221 09:38:07.302169   627 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[planner_server-4] [INFO] [1797845887.306647561] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 994 X 608 at 0.050000 m/pix
+[controller_server-2] [ERROR] [1797845887.872706485] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 264.320000 but the latest data is at time 264.300000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845887.877132561] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845887.878015884] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845887.878070959] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[async_slam_toolbox_node-1] W20261221 09:38:07.878614   458 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[bt_navigator-7] [INFO] [1797845887.888149178] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845887.889313788] [bt_navigator]: Goal canceled
+[async_slam_toolbox_node-1] W20261221 09:38:08.195567   458 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[bt_navigator-7] [INFO] [1797845888.524440514] [bt_navigator]: Begin navigating from current location (-7.82, -4.23) to (-3.25, -9.97)
+[controller_server-2] [INFO] [1797845888.545720733] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845888.707278175] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845888.707369960] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845888.707703736] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845888.707776956] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845888.708058342] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845889.121280594] [bt_navigator]: Begin navigating from current location (-7.79, -4.24) to (-3.25, -9.97)
+[controller_server-2] [INFO] [1797845889.142044358] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845890.182201013] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845891.222209838] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845892.262204148] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845893.302214170] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845894.262197365] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845895.302214377] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845896.342192838] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845897.382204274] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845898.422207979] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845899.463628807] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845900.022258832] [controller_server]: Reached the goal!
+[controller_server-2] [INFO] [1797845900.022663353] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845900.051684942] [bt_navigator]: Goal succeeded
+[bt_navigator-7] [INFO] [1797845900.506361197] [bt_navigator]: Begin navigating from current location (-3.27, -9.91) to (-2.55, -12.57)
+[controller_server-2] [INFO] [1797845900.527212104] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845901.567369058] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845902.607371691] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845903.647401930] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845904.687369232] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845905.287341104] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845905.287508693] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845905.287815548] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845905.327370958] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845905.327418729] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845905.327710235] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845905.750244131] [bt_navigator]: Begin navigating from current location (-2.60, -12.51) to (-4.75, -14.87)
+[controller_server-2] [INFO] [1797845905.771361644] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845906.811520446] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845907.851522912] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845908.891514461] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845909.931517054] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845910.971905346] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845911.280916204] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845911.281048677] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845911.281292251] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845911.291522335] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845911.291569736] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845911.291890817] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845911.779352099] [bt_navigator]: Begin navigating from current location (-4.60, -14.78) to (-5.95, -17.32)
+[controller_server-2] [INFO] [1797845911.800081931] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845912.840214595] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845913.880221202] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845914.920236308] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845915.960226139] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845916.280220232] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845916.280263765] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845916.280530183] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845916.280579557] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845916.280846125] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845916.777831487] [bt_navigator]: Begin navigating from current location (-5.89, -17.11) to (-5.15, -19.47)
+[controller_server-2] [INFO] [1797845916.798690494] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845917.840796467] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845918.878859069] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845919.918866279] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845920.958928729] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845921.278873724] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845921.278928769] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845921.279184145] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845921.279230193] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845921.279570792] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845921.800687907] [bt_navigator]: Begin navigating from current location (-5.19, -19.35) to (-7.70, -24.27)
+[controller_server-2] [INFO] [1797845921.821432395] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845922.861604543] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845923.901591381] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845924.941596087] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845925.981594515] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845927.021747450] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845928.062807788] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845929.101589187] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845930.062740762] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845930.281287088] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845930.281454467] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845930.281810185] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845930.301586545] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845930.301627072] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845930.301919519] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845930.820814178] [bt_navigator]: Begin navigating from current location (-7.63, -24.19) to (-10.90, -24.92)
+[controller_server-2] [INFO] [1797845930.841633876] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845931.881800963] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845932.921812126] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845933.961850785] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845935.001797984] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845936.041798908] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845936.281528313] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845936.281701713] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845936.281807315] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845936.281859053] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845936.282001805] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845936.282150949] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845936.786793940] [bt_navigator]: Begin navigating from current location (-10.64, -25.04) to (-12.65, -23.32)
+[controller_server-2] [INFO] [1797845936.807475583] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845937.847643689] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845938.887654589] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845939.927639153] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845940.259559412] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 316.720000 but the latest data is at time 316.700000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845940.259691123] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845940.259914548] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845940.259940858] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845940.286960906] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845940.287311844] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845940.889339337] [bt_navigator]: Begin navigating from current location (-12.00, -23.83) to (-14.65, -22.62)
+[controller_server-2] [INFO] [1797845940.910131720] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [WARN] [1797845941.015394200] [controller_server]: Control loop missed its desired rate of 12.5000 Hz. Current loop rate is 10.0000 Hz.
+[controller_server-2] [INFO] [1797845941.015445207] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845941.015452752] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845941.015623988] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845941.016172403] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845941.017295543] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845941.579990412] [bt_navigator]: Begin navigating from current location (-12.05, -23.78) to (-14.80, -22.57)
+[controller_server-2] [INFO] [1797845941.600653168] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-7] [ERROR] [1797845941.660694575] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845941.660848047] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845941.661089557] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845941.680798085] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845941.680857899] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845941.681270244] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845942.221853225] [bt_navigator]: Begin navigating from current location (-12.05, -23.79) to (-15.45, -22.27)
+[controller_server-2] [INFO] [1797845942.242861829] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845943.283064617] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845943.712367194] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845943.712583195] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845943.712909226] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845943.764803180] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845943.764865098] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845943.765212540] [controller_server]: Optimizer reset
+[planner_server-4] [INFO] [1797845945.138717234] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 321.400 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845946.547207308] [bt_navigator]: Begin navigating from current location (-12.78, -23.37) to (-16.10, -21.97)
+[controller_server-2] [INFO] [1797845946.568631752] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845947.609336792] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845947.870711022] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 324.320000 but the latest data is at time 324.250000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845947.870826873] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845947.871011104] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845947.871026724] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [INFO] [1797845947.897380829] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [ERROR] [1797845947.897666193] [bt_navigator]: Goal failed
+[planner_server-4] [INFO] [1797845947.978387290] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 324.250 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845948.425504724] [bt_navigator]: Begin navigating from current location (-13.35, -23.10) to (-16.40, -25.17)
+[controller_server-2] [INFO] [1797845948.446299850] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-7] [ERROR] [1797845948.516243234] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845948.516422165] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845948.516701197] [bt_navigator]: Goal canceled
+[controller_server-2] [ERROR] [1797845948.541655826] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 325.000000 but the latest data is at time 324.850000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845948.541793408] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845948.541979733] [controller_server]: Optimizer reset
+[controller_server-2] [INFO] [1797845948.542004039] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845949.027250911] [bt_navigator]: Begin navigating from current location (-13.40, -23.07) to (-16.70, -21.82)
+[controller_server-2] [INFO] [1797845949.058493879] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845949.058670295] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-2] [ERROR] [1797845949.058710562] [tf_help]: Data time: 325s 620000000ns, Transform time: 325s 150000000ns
+[controller_server-2] [ERROR] [1797845949.058737934] [controller_server]: Failed to transform end pose to global frame
+[controller_server-2] [INFO] [1797845949.058995485] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845949.059027425] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845949.077465540] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845949.077776904] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845949.689075078] [bt_navigator]: Begin navigating from current location (-13.39, -23.08) to (-16.75, -25.17)
+[controller_server-2] [INFO] [1797845949.709906202] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845949.790067871] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845949.790103820] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845949.790328037] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845949.790375998] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845949.790613070] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845950.301641915] [bt_navigator]: Begin navigating from current location (-13.38, -23.08) to (-15.95, -24.57)
+[controller_server-2] [INFO] [1797845950.322634666] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845951.362795602] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845952.402796007] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845952.665134184] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 329.120000 but the latest data is at time 329.050000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845952.665238794] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845952.665510020] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845952.665526251] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [INFO] [1797845952.691818818] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [ERROR] [1797845952.692098501] [bt_navigator]: Goal failed
+[planner_server-4] [INFO] [1797845952.778117104] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 329.050 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845953.247434539] [bt_navigator]: Begin navigating from current location (-14.13, -23.56) to (-18.60, -23.97)
+[controller_server-2] [INFO] [1797845953.270874291] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-7] [ERROR] [1797845953.338294113] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845953.338424200] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845953.338674507] [bt_navigator]: Goal canceled
+[controller_server-2] [INFO] [1797845953.351046285] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845953.351087073] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845953.351307643] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845953.874152151] [bt_navigator]: Begin navigating from current location (-14.22, -23.63) to (-18.15, -25.52)
+[controller_server-2] [INFO] [1797845953.894889816] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845953.895042176] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-2] [ERROR] [1797845953.895081902] [tf_help]: Data time: 330s 460000000ns, Transform time: 329s 900000000ns
+[controller_server-2] [ERROR] [1797845953.895100497] [controller_server]: Failed to transform end pose to global frame
+[controller_server-2] [INFO] [1797845953.895302512] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845953.895325506] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845953.924352050] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845953.924638526] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845954.616664479] [bt_navigator]: Begin navigating from current location (-14.22, -23.63) to (-18.30, -21.47)
+[controller_server-2] [INFO] [1797845954.637597666] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845955.677777073] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845956.409607574] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 332.880000 but the latest data is at time 332.850000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845956.409743323] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845956.410075235] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845956.410118628] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845956.436833838] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845956.437118561] [bt_navigator]: Goal failed
+[planner_server-4] [INFO] [1797845956.579890209] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 332.850 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845957.053312749] [bt_navigator]: Begin navigating from current location (-14.66, -23.49) to (-19.20, -21.87)
+[controller_server-2] [INFO] [1797845957.074677668] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845957.176012521] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 333.640000 but the latest data is at time 333.550000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845957.176145644] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845957.176458079] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845957.176487996] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [INFO] [1797845957.194094776] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845957.194400047] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845957.797377291] [bt_navigator]: Begin navigating from current location (-14.66, -23.51) to (-19.15, -21.92)
+[controller_server-2] [INFO] [1797845957.819911096] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [WARN] [1797845958.712811124] [controller_server]: Control loop missed its desired rate of 12.5000 Hz. Current loop rate is 11.1111 Hz.
+[controller_server-2] [INFO] [1797845958.712857452] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845958.712864346] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845958.713084114] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845958.713171741] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845958.713418962] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845959.252634885] [bt_navigator]: Begin navigating from current location (-15.00, -23.33) to (-19.20, -21.92)
+[controller_server-2] [INFO] [1797845959.283468940] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-7] [ERROR] [1797845959.615643191] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845959.616389853] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845959.616838959] [bt_navigator]: Goal canceled
+[controller_server-2] [ERROR] [1797845959.626573882] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 336.080000 but the latest data is at time 336.050000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845959.626749196] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845959.627006366] [controller_server]: Optimizer reset
+[controller_server-2] [INFO] [1797845959.627037435] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[planner_server-4] [INFO] [1797845959.788407575] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 336.050 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845960.362504143] [bt_navigator]: Begin navigating from current location (-15.05, -23.30) to (-11.90, -17.12)
+[controller_server-2] [INFO] [1797845960.393289414] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845960.495756440] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 336.960000 but the latest data is at time 336.950000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845960.495873563] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845960.496042044] [controller_server]: Optimizer reset
+[controller_server-2] [INFO] [1797845960.496054017] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845960.496300747] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845960.496563627] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845961.265992930] [bt_navigator]: Begin navigating from current location (-15.05, -23.30) to (-9.20, -19.97)
+[controller_server-2] [INFO] [1797845961.297024039] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845962.417200548] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845963.377204169] [controller_server]: Passing new path to controller.
+[planner_server-4] [INFO] [1797845963.588863892] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 339.850 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-2] [INFO] [1797845964.417210597] [controller_server]: Passing new path to controller.
+[controller_server-2] [WARN] [1797845965.310599444] [controller_server]: Control loop missed its desired rate of 12.5000 Hz. Current loop rate is 10.0000 Hz.
+[controller_server-2] [INFO] [1797845965.470728837] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845965.892252391] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 342.360000 but the latest data is at time 342.350000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845965.892374002] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845965.892582449] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845965.892604051] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845965.916160471] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845965.916417701] [bt_navigator]: Goal failed
+[planner_server-4] [INFO] [1797845966.128104758] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 342.400 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845966.436602518] [bt_navigator]: Begin navigating from current location (-13.38, -22.28) to (-19.55, -21.82)
+[controller_server-2] [INFO] [1797845966.457603891] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845967.498104655] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845968.538042813] [controller_server]: Passing new path to controller.
+[async_slam_toolbox_node-1] [INFO] [1797845969.316989927] [slam_toolbox]: Message Filter dropping message: frame 'scan_link' at time 345.800 for reason 'discarding message because the queue is full'
+[controller_server-2] [INFO] [1797845969.577825790] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845970.617807871] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845970.869173512] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 347.320000 but the latest data is at time 347.250000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845970.869358284] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845970.869660230] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845970.869702089] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [INFO] [1797845970.896790114] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [ERROR] [1797845970.897040251] [bt_navigator]: Goal failed
+[planner_server-4] [INFO] [1797845971.288630317] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 347.550 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845971.449847368] [bt_navigator]: Begin navigating from current location (-15.09, -22.13) to (-20.00, -21.67)
+[controller_server-2] [INFO] [1797845971.470973898] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845972.053539013] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 348.520000 but the latest data is at time 348.500000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845972.053636288] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845972.053801202] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845972.053824086] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845972.080020712] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845972.080339960] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845972.586509207] [bt_navigator]: Begin navigating from current location (-15.33, -22.13) to (-20.00, -21.67)
+[controller_server-2] [INFO] [1797845972.611765012] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845973.651961728] [controller_server]: Passing new path to controller.
+[bt_navigator-7] [ERROR] [1797845974.117114093] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845974.117247968] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845974.117515447] [bt_navigator]: Goal canceled
+[controller_server-2] [ERROR] [1797845974.154477397] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 350.600000 but the latest data is at time 350.550000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845974.154608747] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845974.154830309] [controller_server]: Optimizer reset
+[controller_server-2] [INFO] [1797845974.154849696] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[planner_server-4] [INFO] [1797845974.578670363] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 350.850 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845974.638589278] [bt_navigator]: Begin navigating from current location (-16.02, -22.10) to (-20.15, -21.62)
+[controller_server-2] [INFO] [1797845974.670433771] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845974.670587745] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-2] [ERROR] [1797845974.670622992] [tf_help]: Data time: 351s 230000000ns, Transform time: 350s 850000000ns
+[controller_server-2] [ERROR] [1797845974.670639714] [controller_server]: Failed to transform end pose to global frame
+[controller_server-2] [INFO] [1797845974.670955205] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845974.671004579] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845974.679533503] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845974.679744666] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845975.294459337] [bt_navigator]: Begin navigating from current location (-16.26, -22.08) to (-20.15, -21.62)
+[controller_server-2] [INFO] [1797845975.315750540] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845975.315926795] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-2] [ERROR] [1797845975.315960760] [tf_help]: Data time: 351s 880000000ns, Transform time: 351s 500000000ns
+[controller_server-2] [ERROR] [1797845975.315981229] [controller_server]: Failed to transform end pose to global frame
+[controller_server-2] [INFO] [1797845975.316161142] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845975.316178014] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845975.334594751] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845975.334929359] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845976.017227599] [bt_navigator]: Begin navigating from current location (-16.25, -22.08) to (-20.15, -21.62)
+[controller_server-2] [INFO] [1797845976.038147103] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845977.078331737] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845977.580197352] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 354.040000 but the latest data is at time 354.000000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845977.580291481] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845977.580536338] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845977.580555985] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [INFO] [1797845977.597422028] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845977.597693866] [bt_navigator]: Goal canceled
+[planner_server-4] [INFO] [1797845977.728022032] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 354.000 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845978.123045472] [bt_navigator]: Begin navigating from current location (-17.09, -22.00) to (-20.45, -21.52)
+[controller_server-2] [INFO] [1797845978.143698929] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845979.183812898] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845979.526335094] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 355.960000 but the latest data is at time 355.950000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845979.526471003] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845979.526655164] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845979.526669782] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845979.553275004] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845979.553580025] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845980.055906744] [bt_navigator]: Begin navigating from current location (-17.75, -21.95) to (-20.60, -21.47)
+[controller_server-2] [INFO] [1797845980.077052919] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845980.249823434] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 356.720000 but the latest data is at time 356.650000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845980.249912885] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845980.250086425] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845980.250100622] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845980.276110030] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845980.276484362] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845980.857309312] [bt_navigator]: Begin navigating from current location (-17.88, -21.95) to (-20.75, -21.42)
+[controller_server-2] [INFO] [1797845980.878257610] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845981.918482442] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845982.899741035] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 359.360000 but the latest data is at time 359.350000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845982.899849842] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845982.900047258] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845982.900071274] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845982.927485876] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845982.927835312] [bt_navigator]: Goal failed
+[planner_server-4] [INFO] [1797845983.078844867] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 359.350 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845983.457194760] [bt_navigator]: Begin navigating from current location (-18.68, -21.89) to (-21.75, -21.07)
+[async_slam_toolbox_node-1] [INFO] [1797845983.471032254] [slam_toolbox]: Message Filter dropping message: frame 'scan_link' at time 359.800 for reason 'discarding message because the queue is full'
+[controller_server-2] [INFO] [1797845983.479016481] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845983.479192596] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-2] [ERROR] [1797845983.479235257] [tf_help]: Data time: 360s 40000000ns, Transform time: 359s 350000000ns
+[controller_server-2] [ERROR] [1797845983.479255656] [controller_server]: Failed to transform end pose to global frame
+[controller_server-2] [INFO] [1797845983.479424087] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845983.479442272] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845983.497371338] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845983.497661541] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845984.040220467] [bt_navigator]: Begin navigating from current location (-19.11, -21.83) to (-21.95, -21.02)
+[controller_server-2] [INFO] [1797845984.060955207] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845984.163438078] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 360.600000 but the latest data is at time 360.450000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845984.163586321] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845984.164026068] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845984.164065403] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845984.190386061] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845984.190645926] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845984.715626377] [bt_navigator]: Begin navigating from current location (-19.10, -21.83) to (-21.95, -21.07)
+[controller_server-2] [INFO] [1797845984.736373811] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845985.776523826] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845985.878992198] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 362.320000 but the latest data is at time 362.300000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845985.879101817] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845985.879311677] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845985.879331915] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845985.905863225] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845985.906190688] [bt_navigator]: Goal failed
+[planner_server-4] [INFO] [1797845986.029749678] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 362.300 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845986.433051387] [bt_navigator]: Begin navigating from current location (-19.53, -21.74) to (-22.50, -21.02)
+[controller_server-2] [INFO] [1797845986.453909882] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845986.454057202] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-2] [ERROR] [1797845986.454095004] [tf_help]: Data time: 363s 20000000ns, Transform time: 362s 650000000ns
+[controller_server-2] [ERROR] [1797845986.454112027] [controller_server]: Failed to transform end pose to global frame
+[controller_server-2] [INFO] [1797845986.454278885] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845986.454293162] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845986.483244750] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845986.483511328] [bt_navigator]: Goal failed
+[bt_navigator-7] [INFO] [1797845987.053473681] [bt_navigator]: Begin navigating from current location (-19.65, -21.71) to (-22.20, -21.12)
+[controller_server-2] [INFO] [1797845987.074779408] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [ERROR] [1797845987.176016863] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 363.640000 but the latest data is at time 363.600000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845987.176137664] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845987.176365207] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845987.176454247] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [INFO] [1797845987.193737703] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845987.194039187] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845987.712083085] [bt_navigator]: Begin navigating from current location (-19.62, -21.72) to (-22.85, -20.97)
+[controller_server-2] [INFO] [1797845987.724225620] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845988.765199663] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845989.505837703] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 365.960000 but the latest data is at time 365.950000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845989.505957300] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845989.506160197] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845989.506174364] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845989.532247209] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845989.532564343] [bt_navigator]: Goal failed
+[planner_server-4] [INFO] [1797845989.678051838] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 365.950 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845990.107806397] [bt_navigator]: Begin navigating from current location (-20.67, -21.44) to (-22.80, -22.42)
+[controller_server-2] [INFO] [1797845990.128603665] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-7] [ERROR] [1797845990.221882480] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845990.222048496] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845990.222540643] [bt_navigator]: Goal canceled
+[controller_server-2] [ERROR] [1797845990.236335595] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 366.680000 but the latest data is at time 366.550000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845990.236449993] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845990.236660674] [controller_server]: Optimizer reset
+[controller_server-2] [INFO] [1797845990.236682856] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845990.789471583] [bt_navigator]: Begin navigating from current location (-20.74, -21.42) to (-24.40, -20.72)
+[controller_server-2] [INFO] [1797845990.810220699] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [WARN] [1797845990.912709043] [controller_server]: Control loop missed its desired rate of 12.5000 Hz. Current loop rate is 10.0000 Hz.
+[controller_server-2] [INFO] [1797845990.912780349] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [INFO] [1797845990.912788855] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845990.912973025] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845990.913811983] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845990.914090444] [bt_navigator]: Goal canceled
+[bt_navigator-7] [INFO] [1797845991.497482587] [bt_navigator]: Begin navigating from current location (-20.72, -21.42) to (-23.50, -20.92)
+[controller_server-2] [INFO] [1797845991.519018140] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845992.559247050] [controller_server]: Passing new path to controller.
+[controller_server-2] [ERROR] [1797845993.060795709] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 369.520000 but the latest data is at time 369.450000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845993.060903515] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845993.061097163] [controller_server]: Optimizer reset
+[controller_server-2] [WARN] [1797845993.061118925] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-7] [WARN] [1797845993.087691490] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-7] [ERROR] [1797845993.088040064] [bt_navigator]: Goal failed
+[planner_server-4] [INFO] [1797845993.178211597] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 369.450 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-7] [INFO] [1797845993.707191661] [bt_navigator]: Begin navigating from current location (-21.60, -21.25) to (-25.30, -20.62)
+[controller_server-2] [INFO] [1797845993.728294379] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-7] [ERROR] [1797845993.818387674] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-7] [INFO] [1797845993.818530375] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845993.818800860] [bt_navigator]: Goal canceled
+[controller_server-2] [ERROR] [1797845993.829537738] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 370.280000 but the latest data is at time 370.150000, when looking up transform from frame [map] to frame [odom]
+[controller_server-2] [ERROR] [1797845993.829651084] [controller_server]: Unable to transform goal pose into costmap frame
+[controller_server-2] [INFO] [1797845993.829851536] [controller_server]: Optimizer reset
+[controller_server-2] [INFO] [1797845993.829874139] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845994.384605769] [bt_navigator]: Begin navigating from current location (-21.62, -21.24) to (-25.35, -20.62)
+[controller_server-2] [INFO] [1797845994.405495932] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-2] [INFO] [1797845995.445641434] [controller_server]: Passing new path to controller.
+[controller_server-2] [INFO] [1797845996.486974232] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-2] [WARN] [1797845996.487024147] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-2] [INFO] [1797845996.487141921] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-2] [INFO] [1797845996.487339969] [controller_server]: Optimizer reset
+[bt_navigator-7] [INFO] [1797845996.490940666] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-7] [INFO] [1797845996.491755097] [bt_navigator]: Goal canceled
+[planner_server-4] [INFO] [1797845996.786754113] [global_costmap.global_costmap]: Message Filter dropping message: frame 'scan_link' at time 373.000 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1797845998.376167048] [slam_toolbox]: Message Filter dropping message: frame 'scan_link' at time 374.700 for reason 'discarding message because the queue is full'
+[parameter_bridge-3] [INFO] [1797846020.118786135] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 261]
+[lifecycle_manager-12] [INFO] [1797846020.240880811] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-12] [INFO] [1797846020.241012411] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[behavior_server-6] [INFO] [1797846020.240905137] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-6] [INFO] [1797846020.241407714] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-6] [INFO] [1797846020.241047959] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[route_server-5] [INFO] [1797846020.240900648] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[route_server-5] [INFO] [1797846020.241009065] [route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[route_server-5] [INFO] [1797846020.241091963] [route_server]: Deactivating
+[smoother_server-3] [INFO] [1797846020.240916519] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-3] [INFO] [1797846020.241014355] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-3] [INFO] [1797846020.241091532] [smoother_server]: Deactivating
+[controller_server-2] [INFO] [1797846020.240924925] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-2] [INFO] [1797846020.240995208] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-2] [INFO] [1797846020.241091702] [controller_server]: Deactivating
+[velocity_smoother-9] [INFO] [1797846020.240945624] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-9] [INFO] [1797846020.241030716] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-9] [INFO] [1797846020.241102022] [velocity_smoother]: Deactivating
+[lifecycle_manager-12] [INFO] [1797846020.241066594] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[behavior_server-6] [INFO] [1797846020.241110067] [behavior_server]: Deactivating
+[behavior_server-6] [INFO] [1797846020.241139343] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[route_server-5] [INFO] [1797846020.241111149] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[relay-5] [INFO] [1797846020.242202667] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-3] [INFO] [1797846020.241111760] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[planner_server-4] [INFO] [1797846020.241004767] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-4] [INFO] [1797846020.241066634] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-4] [INFO] [1797846020.241184078] [planner_server]: Deactivating
+[planner_server-4] [INFO] [1797846020.241217111] [global_costmap.global_costmap]: Deactivating
+[velocity_smoother-9] [INFO] [1797846020.241125517] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[controller_server-2] [INFO] [1797846020.241126358] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-2] [INFO] [1797846020.241152157] [local_costmap.local_costmap]: Deactivating
+[waypoint_follower-8] [INFO] [1797846020.241112271] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-8] [INFO] [1797846020.241175231] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-8] [INFO] [1797846020.241240055] [waypoint_follower]: Deactivating
+[waypoint_follower-8] [INFO] [1797846020.241266365] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[collision_monitor-10] [INFO] [1797846020.241201662] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-10] [INFO] [1797846020.241320899] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-10] [INFO] [1797846020.241382275] [collision_monitor]: Deactivating
+[collision_monitor-10] [INFO] [1797846020.241403125] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[ekf_node-7] [INFO] [1797846020.243797424] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-7] [INFO] [1797846020.241683489] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-7] [INFO] [1797846020.241742561] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-7] [INFO] [1797846020.241822644] [bt_navigator]: Deactivating
+[bt_navigator-7] [INFO] [1797846020.241849655] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[image_bridge-4] [INFO] [1797846020.244580655] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[opennav_docking-11] [INFO] [1797846020.241790633] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[opennav_docking-11] [INFO] [1797846020.241916613] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[image_bridge-4] [FATAL] [1797846020.245274777] [ros_gz_image]: Call to publish() on an invalid image_transport::Publisher
+[opennav_docking-11] [INFO] [1797846020.241981787] [docking_server]: Deactivating docking_server
+[async_slam_toolbox_node-1] [INFO] [1797846020.244862832] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-9] [INFO] [1797846020.251517974] [velocity_smoother]: Cleaning up
+[velocity_smoother-9] [INFO] [1797846020.251571136] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[behavior_server-6] [INFO] [1797846020.251517844] [behavior_server]: Cleaning up
+[route_server-5] [INFO] [1797846020.251537892] [route_server]: Cleaning up
+[waypoint_follower-8] [INFO] [1797846020.251595081] [waypoint_follower]: Cleaning up
+[smoother_server-3] [INFO] [1797846020.252005613] [smoother_server]: Cleaning up
+[collision_monitor-10] [INFO] [1797846020.253289127] [collision_monitor]: Cleaning up
+[collision_monitor-10] [INFO] [1797846020.253337288] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[collision_monitor-10] [INFO] [1797846020.253355333] [collision_monitor]: [scan]: Destroying Scan
+[behavior_server-6] [INFO] [1797846020.259750620] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[bt_navigator-7] [INFO] [1797846020.262212207] [bt_navigator]: Cleaning up
+[velocity_smoother-9] [INFO] [1797846020.263065812] [velocity_smoother]: Destroying
+[collision_monitor-10] [INFO] [1797846020.265746827] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[opennav_docking-11] [INFO] [1797846020.281068861] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[smoother_server-3] [INFO] [1797846020.288906294] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[waypoint_follower-8] [INFO] [1797846020.292696961] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[opennav_docking-11] [INFO] [1797846020.297609275] [docking_server]: Cleaning up docking_server
+[collision_monitor-10] [INFO] [1797846020.298339605] [collision_monitor]: Destroying
+[smoother_server-3] [INFO] [1797846020.303049513] [smoother_server]: Destroying
+[planner_server-4] [INFO] [1797846020.307334833] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-4] [INFO] [1797846020.307393194] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-4] [INFO] [1797846020.318149445] [planner_server]: Cleaning up
+[route_server-5] [INFO] [1797846020.339547488] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[waypoint_follower-8] [INFO] [1797846020.340122933] [waypoint_follower]: Destroying
+[controller_server-2] [INFO] [1797846020.340886708] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-2] [INFO] [1797846020.351357585] [controller_server]: Cleaning up
+[controller_server-2] [INFO] [1797846020.354666044] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-2] [INFO] [1797846020.354982968] [local_costmap.local_costmap]: Cleaning up
+[opennav_docking-11] [INFO] [1797846020.359018892] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[route_server-5] [INFO] [1797846020.366439912] [route_server]: Destroying
+[planner_server-4] [INFO] [1797846020.368092028] [global_costmap.global_costmap]: Cleaning up
+[behavior_server-6] [INFO] [1797846020.374650025] [behavior_server]: Destroying
+[opennav_docking-11] [INFO] [1797846020.387663113] [docking_server]: Destroying
+[planner_server-4] [INFO] [1797846020.388414824] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-4] [INFO] [1797846020.389842582] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[controller_server-2] [INFO] [1797846020.417285255] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[planner_server-4] [INFO] [1797846020.420925546] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[controller_server-2] [INFO] [1797846020.422447704] [local_costmap.local_costmap]: Destroying
+[INFO] [relay-5]: process has finished cleanly [pid 263]
+[planner_server-4] [INFO] [1797846020.425088964] [global_costmap.global_costmap]: Destroying
+[INFO] [robot_state_publisher-6]: process has finished cleanly [pid 264]
+[controller_server-2] [INFO] [1797846020.436894512] [controller_server]: Destroying
+[planner_server-4] [INFO] [1797846020.441558022] [planner_server]: Destroying
+[bt_navigator-7] [INFO] [1797846020.465147838] [bt_navigator]: Completed Cleaning up
+[bt_navigator-7] [INFO] [1797846020.465210918] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [ekf_node-7]: process has finished cleanly [pid 265]
+[INFO] [velocity_smoother-9]: process has finished cleanly [pid 466]
+[bt_navigator-7] [INFO] [1797846020.472335263] [bt_navigator]: Destroying
+[INFO] [image_bridge-4]: process has finished cleanly [pid 262]
+[INFO] [collision_monitor-10]: process has finished cleanly [pid 467]
+[INFO] [smoother_server-3]: process has finished cleanly [pid 460]
+[lifecycle_manager-12] [INFO] [1797846020.486792220] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [waypoint_follower-8]: process has finished cleanly [pid 465]
+[INFO] [route_server-5]: process has finished cleanly [pid 462]
+[INFO] [behavior_server-6]: process has finished cleanly [pid 463]
+[INFO] [opennav_docking-11]: process has finished cleanly [pid 468]
+[INFO] [gazebo-1]: process has finished cleanly [pid 259]
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
+[async_slam_toolbox_node-1] Unregistering sensor: Custom Described Lidar
+[INFO] [controller_server-2]: process has finished cleanly [pid 459]
+[INFO] [planner_server-4]: process has finished cleanly [pid 461]
+[INFO] [bt_navigator-7]: process has finished cleanly [pid 464]
+[INFO] [lifecycle_manager-12]: process has finished cleanly [pid 469]
+[INFO] [async_slam_toolbox_node-1]: process has finished cleanly [pid 458]
