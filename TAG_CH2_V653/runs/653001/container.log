@@ -1,0 +1,22 @@
+[WARN] [1797960655.608060662] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1797960655.608078675] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+Traceback (most recent call last):
+  File "/src/scripts/eval49/episode.py", line 29, in main
+    benchmark(stack,r,cfg)
+  File "/src/scripts/eval49/runtime.py", line 73, in benchmark
+    sp.run(['python3',E1/'persistent_lifecycle_gate.py','--run-id',ep,
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', PosixPath('/src/scripts/e1/persistent_lifecycle_gate.py'), '--run-id', 'CH2_V653_J_NODA_653001', '--output', PosixPath('/episode/persistent_lifecycle_gate.jsonl'), '--summary', PosixPath('/episode/persistent_lifecycle_gate_summary.json'), '--benchmark-pid', '53', '--benchmark-pgid', '53', '--initial-deadline-s', '180', '--final-deadline-s', '30', '--request-timeout-s', '3']' returned non-zero exit status 1.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/src/scripts/eval49/episode.py", line 65, in main
+    stack.close()
+  File "/src/scripts/eval49/runtime.py", line 61, in close
+    require(not failed,'CLEANUP_FAILED:'+str(failed))
+  File "/src/scripts/eval53/contracts.py", line 16, in require
+    raise ValueError(reason)
+ValueError: CLEANUP_FAILED:['benchmark']
