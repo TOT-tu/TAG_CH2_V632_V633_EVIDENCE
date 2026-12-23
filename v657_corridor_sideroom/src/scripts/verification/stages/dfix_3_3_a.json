@@ -1,0 +1,41 @@
+{
+  "stage_id": "dfix_3_3_a",
+  "build_type": "Debug",
+  "packages": ["frontier_exploration_ros2", "tag_ch2_path_refinement", "tag_ch2_ros_adapter"],
+  "required_ctest": {
+    "tag_ch2_path_refinement": [
+      "test_tag_ch2_decision_cycle",
+      "test_tag_ch2_query_selection"
+    ],
+    "tag_ch2_ros_adapter": [
+      "test_tag_ch2_real_decision_oracle",
+      "test_tag_ch2_real_decision_probe_support",
+      "test_tag_ch2_selection_trace_json",
+      "test_tag_ch2_planner_action_executor",
+      "test_tag_ch2_online_admission",
+      "test_tag_ch2_currency_diagnostics_json"
+    ]
+  },
+  "required_cases": [
+    {"case_id":"A1", "producer_test":"test_tag_ch2_real_decision_oracle", "verifier_test":"test_tag_ch2_real_decision_oracle", "artifact":"tag_ch2_ros_adapter/tag_ch2_dfix_3_3_a_cases.json", "assertions":[{"path":"/cases/0/status","op":"equals","value":"PASS"},{"path":"/cases/0/submissions","op":"equals","value":2},{"path":"/cases/0/admissions","op":"equals","value":2}]},
+    {"case_id":"A2", "producer_test":"test_tag_ch2_real_decision_oracle", "verifier_test":"test_tag_ch2_real_decision_oracle", "artifact":"tag_ch2_ros_adapter/tag_ch2_dfix_3_3_a_cases.json", "assertions":[{"path":"/cases/1/status","op":"equals","value":"PASS"},{"path":"/cases/1/submissions","op":"equals","value":2},{"path":"/cases/1/initial_sequence","op":"type","value":"array"},{"path":"/cases/1/updated_sequence","op":"type","value":"array"},{"path":"/cases/1/matrix_revision_before","op":"equals","value":1},{"path":"/cases/1/matrix_revision_after","op":"equals","value":1}]},
+    {"case_id":"A3", "producer_test":"test_tag_ch2_real_decision_oracle", "verifier_test":"test_tag_ch2_real_decision_oracle", "artifact":"tag_ch2_ros_adapter/tag_ch2_dfix_3_3_a_cases.json", "assertions":[{"path":"/cases/2/status","op":"equals","value":"PASS"},{"path":"/cases/2/phase2","op":"equals","value":true},{"path":"/cases/2/phase2_candidate_count","op":"type","value":"integer"},{"path":"/cases/2/ranking_verified","op":"equals","value":true}]},
+    {"case_id":"A3-R", "producer_test":"test_tag_ch2_query_selection", "verifier_test":"test_tag_ch2_query_selection", "artifact":"tag_ch2_path_refinement/tag_ch2_dfix_3_3_a_selection_cases.json", "assertions":[{"path":"/A3-R/phase2_reached","op":"equals","value":true},{"path":"/A3-R/risk_sensitivity","op":"equals","value":true},{"path":"/A3-R/ranking_verified","op":"equals","value":true},{"path":"/A3-R/risk_flip_verified","op":"equals","value":true},{"path":"/A3-R/candidate_edges/0/risk_score","op":"equals","value":0.9},{"path":"/A3-R/candidate_edges/1/risk_score","op":"equals","value":0.2},{"path":"/A3-R/selected_edge/source","op":"equals","value":3},{"path":"/A3-R/selected_edge/target","op":"equals","value":4},{"path":"/A3-R/flipped_selected_edge/source","op":"equals","value":2},{"path":"/A3-R/flipped_selected_edge/target","op":"equals","value":3}]},
+    {"case_id":"A3-S", "producer_test":"test_tag_ch2_query_selection", "verifier_test":"test_tag_ch2_query_selection", "artifact":"tag_ch2_path_refinement/tag_ch2_dfix_3_3_a_selection_cases.json", "assertions":[{"path":"/A3-S/phase2_reached","op":"equals","value":true},{"path":"/A3-S/sensitivity_only","op":"equals","value":true},{"path":"/A3-S/ranking_verified","op":"equals","value":true},{"path":"/A3-S/missing_risk_preserved","op":"equals","value":true},{"path":"/A3-S/candidate_edges/1/risk_score","op":"equals","value":null},{"path":"/A3-S/selected_edge/source","op":"equals","value":3},{"path":"/A3-S/selected_edge/target","op":"equals","value":4}]},
+    {"case_id":"A4", "producer_test":"test_tag_ch2_real_decision_oracle", "verifier_test":"test_tag_ch2_real_decision_oracle", "artifact":"tag_ch2_ros_adapter/tag_ch2_dfix_3_3_a_cases.json", "assertions":[{"path":"/cases/3/status","op":"equals","value":"PASS"},{"path":"/cases/3/submissions","op":"equals","value":1},{"path":"/cases/3/admissions","op":"equals","value":0}]},
+    {"case_id":"A5", "producer_test":"test_tag_ch2_real_decision_oracle", "verifier_test":"test_tag_ch2_real_decision_oracle", "artifact":"tag_ch2_ros_adapter/tag_ch2_dfix_3_3_a_cases.json", "assertions":[{"path":"/cases/6/status","op":"equals","value":"PASS"},{"path":"/cases/6/submissions","op":"equals","value":1}]}
+    ,{"case_id":"A4-F", "producer_test":"test_tag_ch2_real_decision_oracle", "verifier_test":"test_tag_ch2_real_decision_oracle", "artifact":"tag_ch2_ros_adapter/tag_ch2_dfix_3_3_a_cases.json", "assertions":[{"path":"/cases/4/status","op":"equals","value":"PASS"},{"path":"/cases/4/submissions","op":"equals","value":2},{"path":"/cases/4/admissions","op":"equals","value":0}]}
+    ,{"case_id":"A4-S", "producer_test":"test_tag_ch2_real_decision_oracle", "verifier_test":"test_tag_ch2_real_decision_oracle", "artifact":"tag_ch2_ros_adapter/tag_ch2_dfix_3_3_a_cases.json", "assertions":[{"path":"/cases/5/status","op":"equals","value":"PASS"},{"path":"/cases/5/submissions","op":"equals","value":1},{"path":"/cases/5/admissions","op":"equals","value":0}]}
+    ,{"case_id":"A5-delay", "producer_test":"test_tag_ch2_real_decision_oracle", "verifier_test":"test_tag_ch2_real_decision_oracle", "artifact":"tag_ch2_ros_adapter/tag_ch2_dfix_3_3_a_cases.json", "assertions":[{"path":"/cases/7/status","op":"equals","value":"PASS"},{"path":"/cases/7/submissions","op":"equals","value":2},{"path":"/cases/7/completion_count","op":"equals","value":2},{"path":"/cases/7/max_inflight","op":"equals","value":1},{"path":"/cases/7/sent_query_ids","op":"type","value":"array"},{"path":"/cases/7/completed_query_ids","op":"type","value":"array"}]}
+  ],
+  "environment": {"type":"docker_ros", "image":"autonomous-exploration-benchmark:jazzy-harmonic", "image_id":"sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59", "ros_distro":"jazzy"},
+  "fingerprint_paths": [
+    {"repo":"algorithm","path":"src/tag_ch2_path_refinement"},
+    {"repo":"algorithm","path":"src/tag_ch2_ros_adapter"},
+    {"repo":"algorithm","path":"scripts/verification"},
+    {"repo":"explorer","path":"CMakeLists.txt"},
+    {"repo":"explorer","path":"include"},
+    {"repo":"explorer","path":"msg"},
+    {"repo":"explorer","path":"src"}
+  ]
+}

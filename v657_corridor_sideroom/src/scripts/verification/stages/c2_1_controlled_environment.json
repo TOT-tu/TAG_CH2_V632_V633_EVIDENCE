@@ -1,0 +1,26 @@
+{
+  "stage_id": "c2_1_controlled_environment",
+  "build_type": "Debug",
+  "packages": ["frontier_exploration_ros2", "tag_ch2_path_refinement", "tag_ch2_ros_adapter"],
+  "required_ctest": {"tag_ch2_ros_adapter": [
+    "test_tag_ch2_fixed_problem_io", "test_tag_ch2_fixed_problem_validation",
+    "test_tag_ch2_map_snapshot", "test_tag_ch2_joint_snapshot",
+    "test_tag_ch2_controlled_environment"
+  ]},
+  "required_cases": [
+    {"case_id":"E1","producer_test":"test_tag_ch2_fixed_problem_io","verifier_test":"test_tag_ch2_controlled_environment","artifact":"tag_ch2_ros_adapter/tag_ch2_c2_1_cases.json","assertions":[{"path":"/cases/E1","op":"equals","value":"PASS"}]},
+    {"case_id":"E2","producer_test":"test_tag_ch2_fixed_problem_io","verifier_test":"test_tag_ch2_controlled_environment","artifact":"tag_ch2_ros_adapter/tag_ch2_c2_1_cases.json","assertions":[{"path":"/cases/E2","op":"equals","value":"PASS"}]},
+    {"case_id":"E3","producer_test":"test_tag_ch2_fixed_problem_io","verifier_test":"test_tag_ch2_controlled_environment","artifact":"tag_ch2_ros_adapter/tag_ch2_c2_1_cases.json","assertions":[{"path":"/cases/E3","op":"equals","value":"PASS"}]},
+    {"case_id":"E4","producer_test":"test_tag_ch2_fixed_problem_io","verifier_test":"test_tag_ch2_controlled_environment","artifact":"tag_ch2_ros_adapter/tag_ch2_c2_1_cases.json","assertions":[{"path":"/cases/E4","op":"equals","value":"PASS"}]},
+    {"case_id":"E5","producer_test":"test_tag_ch2_fixed_problem_io","verifier_test":"test_tag_ch2_controlled_environment","artifact":"tag_ch2_ros_adapter/tag_ch2_c2_1_cases.json","assertions":[{"path":"/cases/E5","op":"equals","value":"PASS"}]}
+  ],
+  "environment": {"type":"docker_ros", "image":"autonomous-exploration-benchmark:jazzy-harmonic", "image_id":"sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59", "ros_distro":"jazzy"},
+  "fingerprint_paths": [
+    {"repo":"algorithm","path":"scripts/c2"},
+    {"repo":"algorithm","path":"scripts/verification"},
+    {"repo":"algorithm","path":"src/tag_ch2_ros_adapter"},
+    {"repo":"algorithm","path":"src/tag_ch2_path_refinement"},
+    {"repo":"explorer","path":"src"}, {"repo":"explorer","path":"include"},
+    {"repo":"explorer","path":"msg"}, {"repo":"explorer","path":"CMakeLists.txt"}
+  ]
+}

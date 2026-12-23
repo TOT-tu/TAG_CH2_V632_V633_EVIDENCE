@@ -1,0 +1,17 @@
+{
+  "schema": "tag_ch2_bookstore_roi_definition_draft_v1",
+  "scene_id": "bookstore",
+  "world_sha256": "ff40af6491f64be438fbf6d40298d981ef7a5f5ffb7f4489aeee00d885121498",
+  "coordinate_frame": "bookstore_world_xy",
+  "resolution_m": 0.05,
+  "generator": "scripts/e2/build_simple_bookstore_roi.py",
+  "geometry_source": "Frozen Bookstore SDF collision projection via bookstore_coverage_reference.generate",
+  "robot_footprint_m": [[0.22, 0.19], [0.22, -0.19], [-0.22, -0.19], [-0.22, 0.19]],
+  "footprint_padding_m": 0.01,
+  "additional_clearance_margin_m": 0.04,
+  "start_invariance_method": "Generate from each configured start and compare world-grid origin, dimensions, and mask values",
+  "registration_method": "Four or more non-collinear world/map landmarks with rigid SE(2) transform and bidirectional residual checks",
+  "reference_admission": "NOT_VERIFIED",
+  "coverage_threshold": "NOT_FROZEN",
+  "qualification_limit": "Offline static geometry and synthetic registration only; no live TF, map, or deployed-resource identity"
+}

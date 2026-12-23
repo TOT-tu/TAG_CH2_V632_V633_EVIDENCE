@@ -1,0 +1,74 @@
+{
+  "stage_id": "diag2_json_closeout",
+  "build_type": "Debug",
+  "packages": [
+    "frontier_exploration_ros2",
+    "tag_ch2_path_refinement",
+    "tag_ch2_ros_adapter"
+  ],
+  "required_ctest": {
+    "tag_ch2_path_refinement": [
+      "test_tag_ch2_decision_cycle"
+    ],
+    "tag_ch2_ros_adapter": [
+      "test_tag_ch2_real_decision_oracle",
+      "test_tag_ch2_real_decision_probe_support",
+      "test_tag_ch2_currency_diagnostics_json"
+    ]
+  },
+  "required_cases": [
+    {
+      "case_id": "E1-A",
+      "producer_test": "test_tag_ch2_real_decision_oracle",
+      "verifier_test": "test_tag_ch2_currency_diagnostics_json",
+      "artifact": "tag_ch2_ros_adapter/tag_ch2_e1_current.json",
+      "assertions": [
+        {"path": "/currency_diagnostics/0/full_currency_observed", "op": "equals", "value": true},
+        {"path": "/currency_diagnostics/0/full_currency_status", "op": "equals", "value": "CURRENT"},
+        {"path": "/currency_diagnostics/0/decision_hard_invalid", "op": "equals", "value": false},
+        {"path": "/currency_diagnostics/0/steady_offset_from_freeze_ns", "op": "type", "value": "integer"}
+      ]
+    },
+    {
+      "case_id": "E1-B",
+      "producer_test": "test_tag_ch2_real_decision_oracle",
+      "verifier_test": "test_tag_ch2_currency_diagnostics_json",
+      "artifact": "tag_ch2_ros_adapter/tag_ch2_e1_raw_cost.json",
+      "assertions": [
+        {"path": "/currency_diagnostics/-1/raw_cost_changed", "op": "equals", "value": true},
+        {"path": "/currency_diagnostics/-1/decision_hard_invalid", "op": "equals", "value": true},
+        {"path": "/currency_diagnostics/-1/reasons", "op": "contains", "value": "raw_cost_changed"},
+        {"path": "/currency_diagnostics/-1/before_cost_content", "op": "type", "value": "integer"},
+        {"path": "/currency_diagnostics/-1/after_cost_content", "op": "type", "value": "integer"}
+      ]
+    },
+    {
+      "case_id": "E2",
+      "producer_test": "test_tag_ch2_real_decision_oracle",
+      "verifier_test": "test_tag_ch2_currency_diagnostics_json",
+      "artifact": "tag_ch2_ros_adapter/tag_ch2_e2_identity_mismatch.json",
+      "assertions": [
+        {"path": "/currency_diagnostics/0/event", "op": "equals", "value": "CURRENCY_IDENTITY_MISMATCH"},
+        {"path": "/currency_diagnostics/0/full_currency_observed", "op": "equals", "value": false},
+        {"path": "/currency_diagnostics/0/full_currency_status", "op": "equals", "value": null},
+        {"path": "/currency_diagnostics/0/decision_hard_invalid", "op": "equals", "value": true},
+        {"path": "/currency_diagnostics/0/before_epoch", "op": "absent"}
+      ]
+    }
+  ],
+  "environment": {
+    "type": "docker_ros",
+    "image": "autonomous-exploration-benchmark:jazzy-harmonic",
+    "image_id": "sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59",
+    "ros_distro": "jazzy"
+  },
+  "fingerprint_paths": [
+    {"repo": "algorithm", "path": "src/tag_ch2_path_refinement"},
+    {"repo": "algorithm", "path": "src/tag_ch2_ros_adapter"},
+    {"repo": "algorithm", "path": "scripts/verification"},
+    {"repo": "explorer", "path": "CMakeLists.txt"},
+    {"repo": "explorer", "path": "include"},
+    {"repo": "explorer", "path": "msg"},
+    {"repo": "explorer", "path": "src"}
+  ]
+}

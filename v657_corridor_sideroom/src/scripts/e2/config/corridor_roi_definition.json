@@ -1,0 +1,19 @@
+{
+  "schema": "tag_ch2_corridor_roi_definition_draft_v1",
+  "scene_id": "corridor",
+  "world_sha256": "2b52a0ad88202c2f2b72f39a9101340ae9b9443c4245356c7a2c6ea11a5c07de",
+  "coordinate_frame": "corridor_world_xy",
+  "resolution_m": 0.05,
+  "floor_model": "floor",
+  "floor_box_size_m": [22.0, 18.0, 0.05],
+  "floor_box_pose_world": [0.0, 0.0, -0.025, 0.0, 0.0, 0.0],
+  "collision_geometry_policy": "Parse every in-world collision box that intersects z=[0.08,0.55]; reject unsupported geometry or relative poses",
+  "robot_footprint_m": [[0.22, 0.19], [0.22, -0.19], [-0.22, -0.19], [-0.22, 0.19]],
+  "footprint_padding_m": 0.01,
+  "additional_clearance_margin_m": 0.04,
+  "start_invariance_method": "Generate from each configured start and compare world-grid origin, dimensions, and mask values",
+  "registration_method": "Four or more non-collinear world/map landmarks with rigid SE(2) transform and bidirectional residual checks",
+  "reference_admission": "NOT_VERIFIED",
+  "coverage_threshold": "NOT_FROZEN",
+  "qualification_limit": "Offline static geometry and synthetic registration only; no live TF, map, or deployed-resource identity"
+}

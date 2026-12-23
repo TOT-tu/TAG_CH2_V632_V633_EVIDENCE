@@ -1,0 +1,77 @@
+{
+  "schema": "tag_ch2_experiment1_capture_v1",
+  "configuration_id": "eac7d7baf8b02792936667bc9581ee793ee0814edcb16d27180584314eabfc33",
+  "algorithm_mode": "TWO_STAGE_OURS_OFFLINE_EVALUATION",
+  "algorithm_source_revision": "091e9ac32179fff18a33b3e22f27abfabfa1294f",
+  "explorer_source_revision": "11bf6c2a542d05c924d1902e1e72588f9932ece2",
+  "capture_state_generation_strategy": "COMMON_EXPLORER_CANDIDATE_BATCH_CAPTURE",
+  "capture_explorer_decision_mode": "COMMON_EXPLORER_RUNTIME_NOT_OURS_EVALUATION",
+  "offline_evaluation_method": "OURS_RISK_SENSITIVITY_ON_FROZEN_C1",
+  "runtime_parameter_contract": {
+    "frontier_explorer": {
+      "autostart": false,
+      "control_service_enabled": true,
+      "tag_ch2_candidate_export_enabled": true,
+      "dp_solver_candidate_limit": 12,
+      "dp_planning_horizon": 8
+    }
+  },
+  "planning": {
+    "max_candidates": 12,
+    "configured_planning_horizon": 8,
+    "effective_horizon_rule": "min(configured_planning_horizon,candidate_count)",
+    "relation_rule": "M_squared_directed_with_robot_source_and_no_frontier_self_loops"
+  },
+  "selection": {
+    "max_selected_problems_per_episode": 2,
+    "min_candidate_count": 2,
+    "selection_policy": "FIRST_TWO_DISTINCT_ELIGIBLE_DECISION_STATES",
+    "reference_results_allowed_for_selection": false,
+    "risk_results_allowed_for_selection": false,
+    "sensitivity_results_allowed_for_selection": false
+  },
+  "capture_limits": {
+    "capture_duration_limit_s": 90.0,
+    "max_exported_problems": 3,
+    "max_navigate_goals": 3,
+    "stop_required": true,
+    "cleanup_required": true
+  },
+  "scenes": {
+    "bookstore": {
+      "world_path": "/home/robot/autonomous-exploration-demo-benchmark/simulation/worlds/bookstore/bookstore.world",
+      "world_sha256": "ff40af6491f64be438fbf6d40298d981ef7a5f5ffb7f4489aeee00d885121498",
+      "benchmark_launch_path": "/home/robot/autonomous-exploration-demo-benchmark/launch.sh",
+      "benchmark_launch_sha256": "8813cea52654d9c1c880886f18f6007addbf59a55d0bdce9c29f7862dc829fdb",
+      "start_id": "BOOKSTORE_S0",
+      "start_status": "HISTORICAL_S0_NOT_CURRENTLY_RUNTIME_VERIFIED"
+    },
+    "corridor": {
+      "world_path": "/home/robot/autonomous-exploration-demo-benchmark/simulation/worlds/corridor/corridor.world",
+      "world_sha256": "2b52a0ad88202c2f2b72f39a9101340ae9b9443c4245356c7a2c6ea11a5c07de",
+      "benchmark_launch_path": "/home/robot/autonomous-exploration-demo-benchmark/launch.sh",
+      "benchmark_launch_sha256": "8813cea52654d9c1c880886f18f6007addbf59a55d0bdce9c29f7862dc829fdb",
+      "start_id": null,
+      "start_status": "CORRIDOR_START_NOT_VERIFIED"
+    }
+  },
+  "evidence": {
+    "result_directory_pattern": "EXPERIMENT1_RUN_<RUN_ID>",
+    "required_subdirectories": ["runtime_identity", "deployment_manifest", "capture_configuration", "scene_evidence", "candidate_batches", "exported_problems", "selection", "stop_cleanup"],
+    "source_map_association_required": true,
+    "thesis_sample_admission_default": "NOT_GRANTED"
+  },
+  "real_execution": {
+    "enabled_in_this_task": true,
+    "requires_explicit_flag": "--real-execution-authorized",
+    "gates": ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"]
+  },
+  "production_entrypoints": {
+    "c1_runner": "scripts/c3/run_c4_1_c1_real_capture.py",
+    "c1_loader": "scripts/verification/validate_c1_problem.py",
+    "c1_exporter_launch": "src/tag_ch2_ros_adapter/launch/tag_ch2_fixed_problem_exporter.launch.py",
+    "c1_exporter_source": "src/tag_ch2_ros_adapter/src/tag_ch2_fixed_problem_exporter.cpp",
+    "c2_context": "scripts/c2/reference_context.py",
+    "c3_reference_data": "scripts/c3/reference_data.py"
+  }
+}
