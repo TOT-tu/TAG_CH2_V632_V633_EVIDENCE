@@ -1,0 +1,33 @@
+{
+  "stage_id": "c2_2_controlled_query",
+  "build_type": "Debug",
+  "packages": ["frontier_exploration_ros2", "tag_ch2_path_refinement", "tag_ch2_ros_adapter"],
+  "required_ctest": {
+    "tag_ch2_ros_adapter": [
+      "test_tag_ch2_planner_query_contract",
+      "test_tag_ch2_planner_action_executor",
+      "test_tag_ch2_online_admission",
+      "test_tag_ch2_decision_ros_bridge"
+    ]
+  },
+  "required_cases": [
+    {"case_id":"Q1","producer_test":"test_tag_ch2_planner_action_executor","verifier_test":"test_tag_ch2_planner_action_executor","artifact":"tag_ch2_ros_adapter/c2_2_executor_cases.json","assertions":[{"path":"/Q1","op":"equals","value":"PASS"}]},
+    {"case_id":"Q2","producer_test":"test_tag_ch2_planner_action_executor","verifier_test":"test_tag_ch2_planner_action_executor","artifact":"tag_ch2_ros_adapter/c2_2_executor_cases.json","assertions":[{"path":"/Q2","op":"equals","value":"PASS"}]},
+    {"case_id":"Q4","producer_test":"test_tag_ch2_planner_action_executor","verifier_test":"test_tag_ch2_planner_action_executor","artifact":"tag_ch2_ros_adapter/c2_2_executor_cases.json","assertions":[{"path":"/Q4","op":"equals","value":"PASS"}]},
+    {"case_id":"Q5","producer_test":"test_tag_ch2_planner_action_executor","verifier_test":"test_tag_ch2_planner_action_executor","artifact":"tag_ch2_ros_adapter/c2_2_executor_cases.json","assertions":[{"path":"/Q5","op":"equals","value":"PASS"}]},
+    {"case_id":"Q7","producer_test":"test_tag_ch2_planner_action_executor","verifier_test":"test_tag_ch2_planner_action_executor","artifact":"tag_ch2_ros_adapter/c2_2_executor_cases.json","assertions":[{"path":"/Q7","op":"equals","value":"PASS"}]}
+  ],
+  "environment": {
+    "type": "docker_ros",
+    "image": "autonomous-exploration-benchmark:jazzy-harmonic",
+    "image_id": "sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59",
+    "assertions": "NDEBUG_UNDEFINED",
+    "real_evidence": "/home/robot/TAG_CH2_C2_2_CLOSEOUT_1_VERIFY_20261117"
+  },
+  "fingerprint_paths": [
+    {"repo": "algorithm", "path": "src/tag_ch2_ros_adapter"},
+    {"repo": "algorithm", "path": "scripts/c2"},
+    {"repo": "algorithm", "path": "scripts/verification/stages/c2_2_controlled_query.json"},
+    {"repo": "explorer", "path": "package.xml"}
+  ]
+}

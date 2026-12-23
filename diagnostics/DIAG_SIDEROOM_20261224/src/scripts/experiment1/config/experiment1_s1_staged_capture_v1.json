@@ -1,0 +1,138 @@
+{
+  "schema": "tag_ch2_s1_full_exploration_staged_c1_v1",
+  "configuration_family": "TAG_CH2_S1_FULL_EXPLORATION_STAGED_C1_V1",
+  "configuration_version": "V1",
+  "configuration_id": "dfd185d7db609213cdfc98cfe5c17d770a262eb57c1292554f51d4bf2ae9dc61",
+  "algorithm_mode": "TWO_STAGE_OURS_OFFLINE_EVALUATION",
+  "algorithm_source_revision": "d9b73d0c204a5f7b255246f3d387109a31a72554",
+  "explorer_source_revision": "11bf6c2a542d05c924d1902e1e72588f9932ece2",
+  "capture_state_generation_strategy": "COMMON_EXPLORER_CANDIDATE_BATCH_CAPTURE",
+  "capture_explorer_decision_mode": "COMMON_EXPLORER_RUNTIME_NOT_OURS_EVALUATION",
+  "offline_evaluation_method": "OURS_RISK_SENSITIVITY_ON_FROZEN_C1",
+  "planning": {
+    "max_candidates": 12,
+    "configured_planning_horizon": 8,
+    "effective_horizon_rule": "min(configured_planning_horizon,candidate_count)",
+    "relation_rule": "M_squared_directed_with_robot_source_and_no_frontier_self_loops"
+  },
+  "runtime_parameter_contract": {
+    "frontier_explorer": {
+      "autostart": false,
+      "control_service_enabled": true,
+      "tag_ch2_candidate_export_enabled": true,
+      "dp_solver_candidate_limit": 12,
+      "dp_planning_horizon": 8,
+      "tag_ch2_decision_mode": "original_mrtsp"
+    }
+  },
+  "capture_limits": {
+    "full_exploration_wall_limit_s": 900,
+    "max_navigate_goals": 30,
+    "max_selected_problems": 6,
+    "max_frozen_snapshot_pool": 24,
+    "capture_duration_limit_s": 900.0,
+    "max_exported_problems": 24,
+    "stop_required": true,
+    "cleanup_required": true
+  },
+  "snapshot_pool": {
+    "early_reserved": 2,
+    "middle_reservoir_capacity": 18,
+    "latest_reserved": 4,
+    "reservoir_seed": 20261213,
+    "selection_basis": "EVENT_ORDER_ONLY",
+    "method_results_used": false
+  },
+  "stage_definition": {
+    "basis": "COMPLETE_EXPLORATION_DECISION_EVENT_SEQUENCE",
+    "rule": "Early=1..ceil(N/3), Middle=ceil(N/3)+1..ceil(2N/3), Late=ceil(2N/3)+1..N",
+    "per_stage_limit": 2,
+    "shortage_status": "NO_ELIGIBLE_STAGED_PROBLEM",
+    "pool_shortage_status": "STAGE_SNAPSHOT_COVERAGE_INCOMPLETE"
+  },
+  "selection": {
+    "min_candidate_count": 2,
+    "max_candidate_count": 12,
+    "reference_results_allowed_for_selection": false,
+    "risk_results_allowed_for_selection": false,
+    "sensitivity_results_allowed_for_selection": false,
+    "selection_policy": "EARLIEST_ELIGIBLE_DISTINCT_BATCH_PER_COMPLETE_EVENT_STAGE"
+  },
+  "scenes": {
+    "bookstore": {
+      "world_path": "/home/robot/autonomous-exploration-demo-benchmark/simulation/worlds/bookstore/bookstore.world",
+      "world_sha256": "ff40af6491f64be438fbf6d40298d981ef7a5f5ffb7f4489aeee00d885121498",
+      "benchmark_launch_path": "/home/robot/tag_ch2_ws/scripts/experiment1/s1_benchmark_launch.sh",
+      "benchmark_launch_sha256": "d778d15102a94e80cb383b02a8583aa56609885c829bf8d012fc178d77358088",
+      "start_id": "BOOKSTORE_S1",
+      "start_pose": {
+        "x": 5.2,
+        "y": 5.6,
+        "z": 0.11,
+        "yaw": -1.5707963267948966
+      },
+      "start_selection_reason": "OPEN_NORTH_EAST_FLOOR_AREA_DISTINCT_FROM_BOOKSTORE_S0",
+      "start_geometry_validation": "STATIC_CLEARANCE_REVIEW_PASS_RUNTIME_READINESS_REQUIRED"
+    },
+    "corridor": {
+      "world_path": "/home/robot/autonomous-exploration-demo-benchmark/simulation/worlds/corridor/corridor.world",
+      "world_sha256": "2b52a0ad88202c2f2b72f39a9101340ae9b9443c4245356c7a2c6ea11a5c07de",
+      "benchmark_launch_path": "/home/robot/tag_ch2_ws/scripts/experiment1/s1_benchmark_launch.sh",
+      "benchmark_launch_sha256": "d778d15102a94e80cb383b02a8583aa56609885c829bf8d012fc178d77358088",
+      "start_id": "CORRIDOR_S1",
+      "start_pose": {
+        "x": 8.11,
+        "y": -0.31,
+        "z": 0.1,
+        "yaw": 3.141592653589793
+      },
+      "start_selection_reason": "MIRRORED_OPEN_CORRIDOR_END_DISTINCT_FROM_CORRIDOR_S0",
+      "start_geometry_validation": "STATIC_CLEARANCE_REVIEW_PASS_RUNTIME_READINESS_REQUIRED"
+    }
+  },
+  "evidence": {
+    "result_directory_pattern": "TAG_CH2_S1_FULL_EXPLORATION_<SCENE>_<EPISODE>",
+    "raw_c1_evidence_external": true,
+    "required_outputs": [
+      "TAG_CH2_S1_FULL_EXPLORATION_STAGED_C1_FIRST_PILOT_REPORT.md",
+      "TAG_CH2_S1_START_CONFIGURATION_V1.json",
+      "TAG_CH2_S1_STAGED_CAPTURE_CONFIGURATION_V1.json",
+      "TAG_CH2_S1_FULL_EXPLORATION_PILOT_RESULT.json",
+      "TAG_CH2_S1_DECISION_EVENT_INDEX.csv",
+      "TAG_CH2_S1_SNAPSHOT_POOL_MANIFEST.json",
+      "TAG_CH2_S1_SELECTED_PROBLEM_MANIFEST.json",
+      "TAG_CH2_S1_C1_STRICT_VALIDATION.json",
+      "TAG_CH2_S1_C2C3_COMPATIBILITY_PREFLIGHT.json",
+      "TAG_CH2_S1_REFERENCE_QUERY_WORKLOAD_PLAN.json"
+    ],
+    "thesis_sample_admission_default": "NOT_GRANTED"
+  },
+  "real_execution": {
+    "enabled_in_this_task": true,
+    "requires_explicit_flag": "--real-execution-authorized",
+    "compute_path_to_pose_submissions": 0,
+    "c2_formal_queries": 0,
+    "c3_formal_queries": 0,
+    "gates": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8"
+    ]
+  },
+  "production_entrypoints": {
+    "s1_runner": "scripts/experiment1/experiment1_real_runner.py",
+    "c1_runner": "scripts/c3/run_c4_1_c1_real_capture.py",
+    "c1_loader": "scripts/verification/validate_c1_problem.py",
+    "c1_exporter_launch": "src/tag_ch2_ros_adapter/launch/tag_ch2_fixed_problem_exporter.launch.py",
+    "c1_exporter_source": "src/tag_ch2_ros_adapter/src/tag_ch2_fixed_problem_exporter.cpp",
+    "s1_benchmark_launch": "scripts/experiment1/s1_benchmark_launch.sh",
+    "c2_context": "scripts/c2/reference_context.py",
+    "c3_reference_data": "scripts/c3/reference_data.py"
+  }
+}

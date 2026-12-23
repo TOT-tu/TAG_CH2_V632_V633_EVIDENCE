@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+IMAGE_NAME=autonomous-exploration-benchmark:jazzy-harmonic
+IMAGE_ID=sha256:8a4fb7bc31bc7ea81893e34e5d979acd02bf8f220ed95f17c56500242c2a1e59
+ALGORITHM_REPO=/home/robot/tag_ch2_ws
+FRONTIER_REPO=/home/robot/frontier_exploration_ros2
+FRONTIER_SHA=37db975e0ec26cba504a194b0d5dad2a22d6d012
+ROS_DOMAIN_ID_VALUE=198
+usage() { echo "usage: $0 --problem DIR --deployment-root DIR --output DIR --controlled-probe-sha SHA --passive-probe-sha SHA" >&2; }
+problem=; deployment=; output=; controlled_sha=; passive_sha=
+while (($#)); do
+  case "$1" in
+    --problem) problem=$2; shift 2 ;;
+    --deployment-root) deployment=$2; shift 2 ;;
+    --output) output=$2; shift 2 ;;
+    --controlled-probe-sha) controlled_sha=$2; shift 2 ;;
+    --passive-probe-sha) passive_sha=$2; shift 2 ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "unknown argument: $1" >&2; usage; exit 2 ;;
+  esac
+done
+[[ -n "$problem" && -d "$problem" && ! -L "$problem" ]] || { echo PROBLEM_INVALID >&2; exit 2; }
+[[ -n "$deployment" && -d "$deployment" && ! -L "$deployment" ]] || { echo DEPLOYMENT_INVALID >&2; exit 2; }
+[[ -n "$output" && "$output" = /* && ! -e "$output" && ! -L "$output" ]] || { echo OUTPUT_MUST_BE_NEW >&2; exit 2; }
+actual_image=$(docker image inspect "$IMAGE_NAME" --format '{{.Id}}')
+[[ "$actual_image" == "$IMAGE_ID" ]] || { echo IMAGE_ID_MISMATCH >&2; exit 3; }
+controlled="$deployment/deployment_ws/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_controlled_query_probe"
+passive="$deployment/deployment_ws/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_graph_discovery_probe"
+[[ -x "$controlled" && ! -L "$controlled" && -x "$passive" && ! -L "$passive" ]] || { echo PROBE_MISSING_OR_UNSAFE >&2; exit 3; }
+[[ "$(sha256sum "$controlled" | awk '{print $1}')" == "$controlled_sha" ]] || { echo CONTROLLED_SHA_MISMATCH >&2; exit 3; }
+[[ "$(sha256sum "$passive" | awk '{print $1}')" == "$passive_sha" ]] || { echo PASSIVE_SHA_MISMATCH >&2; exit 3; }
+frontier_sha=$(git -C "$FRONTIER_REPO" rev-parse HEAD)
+[[ "$frontier_sha" == "$FRONTIER_SHA" ]] || { echo FRONTIER_SHA_MISMATCH >&2; exit 3; }
+algorithm_sha=$(git -C "$ALGORITHM_REPO" rev-parse HEAD)
+mkdir "$output"
+container="tag_ch2_c4_1_c2_graph_fix_1_prepare_${$}_$(date +%s)"; created=false
+cleanup() { if [[ "$created" == true ]] && docker inspect "$container" >/dev/null 2>&1; then docker rm -f "$container" >/dev/null || true; fi; }
+trap cleanup EXIT
+docker create --name "$container" --network none \
+  -e ROS_DISTRO=jazzy -e ROS_DOMAIN_ID="$ROS_DOMAIN_ID_VALUE" -e ROS_LOCALHOST_ONLY=1 \
+  -e TAG_CH2_IMAGE_ID="$IMAGE_ID" -e GIT_CONFIG_COUNT=1 \
+  -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/workspace/tag_ch2_ws \
+  -v "$ALGORITHM_REPO":/workspace/tag_ch2_ws:ro -v "$FRONTIER_REPO":/workspace/frontier_exploration_ros2:ro \
+  -v "$problem":/input/c1_problem:ro -v "$deployment":/evidence:ro -v "$output":/verify \
+  "$IMAGE_NAME" bash -lc 'set -eo pipefail; set +u; source /opt/ros/jazzy/setup.bash; source /evidence/deployment_ws/install/setup.bash; set -u; export PYTHONPATH=/workspace/tag_ch2_ws/scripts/c2:/workspace/tag_ch2_ws/scripts/c3:/workspace/tag_ch2_ws/scripts/verification:$PYTHONPATH; exec /usr/bin/python3 /workspace/tag_ch2_ws/scripts/c3/c4_1_c2_verify_1_single_action.py "$@"' bash \
+  --problem /input/c1_problem --output /verify/run --probe /evidence/deployment_ws/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_controlled_query_probe \
+  --expected-probe-sha "$controlled_sha" --passive-probe /evidence/deployment_ws/install/tag_ch2_ros_adapter/lib/tag_ch2_ros_adapter/tag_ch2_graph_discovery_probe \
+  --expected-passive-probe-sha "$passive_sha" --algorithm-repo /workspace/tag_ch2_ws --algorithm-sha "$algorithm_sha" \
+  --frontier-repo /workspace/frontier_exploration_ros2 --frontier-sha "$frontier_sha" --deployment-image-id "$IMAGE_ID" > "$output/container_id.txt"
+created=true
+docker inspect "$container" > "$output/container_inspect.json"
+set +e
+docker start -a "$container" > "$output/execution.log" 2>&1
+exit_code=$?
+set -e
+docker inspect "$container" > "$output/container_state.json"
+printf '%s\n' "$exit_code" > "$output/container_exit_code.txt"
+if [[ "$exit_code" -eq 0 ]]; then printf 'PASS\n' > "$output/container_cleanup_status.txt"; else printf 'FAIL\n' > "$output/container_cleanup_status.txt"; fi
+cleanup; created=false
+exit "$exit_code"

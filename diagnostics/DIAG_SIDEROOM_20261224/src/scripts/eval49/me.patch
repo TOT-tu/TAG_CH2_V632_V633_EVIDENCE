@@ -1,0 +1,45 @@
+diff --git a/explore/include/explore/explore.h b/explore/include/explore/explore.h
+index 8799783..c17c2e3 100644
+--- a/explore/include/explore/explore.h
++++ b/explore/include/explore/explore.h
+@@ -87,0 +88,2 @@ private:
++  bool released_{false};
++  bool closed_{false};
+diff --git a/explore/src/explore.cpp b/explore/src/explore.cpp
+index d72fb18..88a4e83 100644
+--- a/explore/src/explore.cpp
++++ b/explore/src/explore.cpp
+@@ -135,5 +135,2 @@ Explore::Explore()
+-  // Start exploration right away
+-  auto status_msg = explore_lite_msgs::msg::ExploreStatus();
+-  status_msg.status = explore_lite_msgs::msg::ExploreStatus::EXPLORATION_STARTED;
+-  status_pub_->publish(status_msg);
+-  makePlan();
++  exploring_timer_->cancel();
++  RCLCPP_INFO(logger_, "ME_WAITING_FOR_START");
+@@ -144 +141 @@ Explore::~Explore()
+-  stop();
++  if (released_ && !closed_ && rclcpp::ok()) stop();
+@@ -148,0 +146 @@ void Explore::resumeCallback(const std_msgs::msg::Bool::SharedPtr msg)
++  if (closed_ || (msg->data && released_)) return;
+@@ -149,0 +148 @@ void Explore::resumeCallback(const std_msgs::msg::Bool::SharedPtr msg)
++    released_ = true;
+@@ -230,0 +230 @@ void Explore::makePlan()
++  if (!released_ || closed_) return;
+@@ -243,0 +244 @@ void Explore::makePlan()
++    RCLCPP_INFO(logger_, "ME_END EMPTY_VALID");
+@@ -263,0 +265 @@ void Explore::makePlan()
++    RCLCPP_INFO(logger_, "ME_END ALL_BLACKLISTED");
+@@ -319,0 +322 @@ void Explore::makePlan()
++          RCLCPP_INFO(logger_, "ME_ACCEPT %s", rclcpp_action::to_string(active_goal_id_).c_str());
+@@ -327,0 +331 @@ void Explore::makePlan()
++        RCLCPP_INFO(logger_, "ME_TERMINAL %s %d", rclcpp_action::to_string(result.goal_id).c_str(), static_cast<int>(result.code));
+@@ -329,0 +334 @@ void Explore::makePlan()
++  RCLCPP_INFO(logger_, "ME_SUBMIT %.9f %.9f", target_position.x, target_position.y);
+@@ -438,0 +444,2 @@ void Explore::stop(bool finished_exploring)
++  if (closed_) return;
++  closed_ = true;
+@@ -449 +456,2 @@ void Explore::stop(bool finished_exploring)
+-  move_base_client_->async_cancel_all_goals();
++  move_base_client_->async_cancel_all_goals(
++    [this](auto response) { RCLCPP_INFO(logger_, "ME_CANCEL_ACK %d", static_cast<int>(response->return_code)); });
